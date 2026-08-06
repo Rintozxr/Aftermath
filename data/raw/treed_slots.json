@@ -1,0 +1,3870 @@
+{
+  "schema_version": "0.2.0",
+  "exported_at_utc": "2026-08-04T14:00:37.737Z",
+  "source": {
+    "figma_file_name": "Untitled",
+    "page_name": "7*4",
+    "frame_id": "120:539",
+    "frame_name": "treed-slots",
+    "frame_node_type": "FRAME"
+  },
+  "units": {
+    "figma_unit": "px",
+    "world_unit": "m",
+    "px_per_metre": 100,
+    "coordinate_origin": "top-left of selected scene frame",
+    "x_direction": "right",
+    "y_direction": "down"
+  },
+  "scene": {
+    "id": "treed_slots",
+    "topology": "tree",
+    "width_px": 900,
+    "height_px": 900,
+    "width_m": 9,
+    "height_m": 9,
+    "boundary_fallback_px": [
+      [
+        0,
+        0
+      ],
+      [
+        900,
+        0
+      ],
+      [
+        900,
+        900
+      ],
+      [
+        0,
+        900
+      ]
+    ],
+    "boundary_fallback_m": [
+      [
+        0,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        0,
+        9
+      ]
+    ]
+  },
+  "counts": {
+    "rooms": 1,
+    "obstacles": 0,
+    "entrances": 0,
+    "exits": 0,
+    "pickups": 0,
+    "boxes": 0,
+    "slots": 0,
+    "robot_starts": 1,
+    "goals": 0,
+    "route_references": 0,
+    "unknown": 27
+  },
+  "elements": [
+    {
+      "id": "120:540",
+      "name": "Room",
+      "kind": "room",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 197,
+        "y": 200,
+        "width": 500,
+        "height": 500
+      },
+      "center_px": [
+        447,
+        450
+      ],
+      "polygon_px": [
+        [
+          197,
+          200
+        ],
+        [
+          697,
+          200
+        ],
+        [
+          697,
+          700
+        ],
+        [
+          197,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.97,
+        "y": 2,
+        "width": 5,
+        "height": 5
+      },
+      "center_m": [
+        4.47,
+        4.5
+      ],
+      "polygon_m": [
+        [
+          1.97,
+          2
+        ],
+        [
+          6.97,
+          2
+        ],
+        [
+          6.97,
+          7
+        ],
+        [
+          1.97,
+          7
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:541",
+      "name": "lwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 192,
+        "y": 200,
+        "width": 10,
+        "height": 500
+      },
+      "center_px": [
+        197,
+        450
+      ],
+      "polygon_px": [
+        [
+          192,
+          200
+        ],
+        [
+          202,
+          200
+        ],
+        [
+          202,
+          700
+        ],
+        [
+          192,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.92,
+        "y": 2,
+        "width": 0.1,
+        "height": 5
+      },
+      "center_m": [
+        1.97,
+        4.5
+      ],
+      "polygon_m": [
+        [
+          1.92,
+          2
+        ],
+        [
+          2.02,
+          2
+        ],
+        [
+          2.02,
+          7
+        ],
+        [
+          1.92,
+          7
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:542",
+      "name": "dwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 197,
+        "y": 695,
+        "width": 200,
+        "height": 10
+      },
+      "center_px": [
+        297,
+        700
+      ],
+      "polygon_px": [
+        [
+          197,
+          695
+        ],
+        [
+          397,
+          695
+        ],
+        [
+          397,
+          705
+        ],
+        [
+          197,
+          705
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.97,
+        "y": 6.95,
+        "width": 2,
+        "height": 0.1
+      },
+      "center_m": [
+        2.97,
+        7
+      ],
+      "polygon_m": [
+        [
+          1.97,
+          6.95
+        ],
+        [
+          3.97,
+          6.95
+        ],
+        [
+          3.97,
+          7.05
+        ],
+        [
+          1.97,
+          7.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:543",
+      "name": "dwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 497,
+        "y": 695,
+        "width": 200,
+        "height": 10
+      },
+      "center_px": [
+        597,
+        700
+      ],
+      "polygon_px": [
+        [
+          497,
+          695
+        ],
+        [
+          697,
+          695
+        ],
+        [
+          697,
+          705
+        ],
+        [
+          497,
+          705
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.97,
+        "y": 6.95,
+        "width": 2,
+        "height": 0.1
+      },
+      "center_m": [
+        5.97,
+        7
+      ],
+      "polygon_m": [
+        [
+          4.97,
+          6.95
+        ],
+        [
+          6.97,
+          6.95
+        ],
+        [
+          6.97,
+          7.05
+        ],
+        [
+          4.97,
+          7.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:544",
+      "name": "rwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 692,
+        "y": 200,
+        "width": 10,
+        "height": 500
+      },
+      "center_px": [
+        697,
+        450
+      ],
+      "polygon_px": [
+        [
+          692,
+          200
+        ],
+        [
+          702,
+          200
+        ],
+        [
+          702,
+          700
+        ],
+        [
+          692,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 6.92,
+        "y": 2,
+        "width": 0.1,
+        "height": 5
+      },
+      "center_m": [
+        6.97,
+        4.5
+      ],
+      "polygon_m": [
+        [
+          6.92,
+          2
+        ],
+        [
+          7.02,
+          2
+        ],
+        [
+          7.02,
+          7
+        ],
+        [
+          6.92,
+          7
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:545",
+      "name": "twall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 197,
+        "y": 195,
+        "width": 45,
+        "height": 10
+      },
+      "center_px": [
+        219.5,
+        200
+      ],
+      "polygon_px": [
+        [
+          197,
+          195
+        ],
+        [
+          242,
+          195
+        ],
+        [
+          242,
+          205
+        ],
+        [
+          197,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.97,
+        "y": 1.95,
+        "width": 0.45,
+        "height": 0.1
+      },
+      "center_m": [
+        2.195,
+        2
+      ],
+      "polygon_m": [
+        [
+          1.97,
+          1.95
+        ],
+        [
+          2.42,
+          1.95
+        ],
+        [
+          2.42,
+          2.05
+        ],
+        [
+          1.97,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:546",
+      "name": "twall2",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 332,
+        "y": 195,
+        "width": 70,
+        "height": 10
+      },
+      "center_px": [
+        367,
+        200
+      ],
+      "polygon_px": [
+        [
+          332,
+          195
+        ],
+        [
+          402,
+          195
+        ],
+        [
+          402,
+          205
+        ],
+        [
+          332,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.32,
+        "y": 1.95,
+        "width": 0.7,
+        "height": 0.1
+      },
+      "center_m": [
+        3.67,
+        2
+      ],
+      "polygon_m": [
+        [
+          3.32,
+          1.95
+        ],
+        [
+          4.02,
+          1.95
+        ],
+        [
+          4.02,
+          2.05
+        ],
+        [
+          3.32,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:547",
+      "name": "twall3",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 492,
+        "y": 195,
+        "width": 70,
+        "height": 10
+      },
+      "center_px": [
+        527,
+        200
+      ],
+      "polygon_px": [
+        [
+          492,
+          195
+        ],
+        [
+          562,
+          195
+        ],
+        [
+          562,
+          205
+        ],
+        [
+          492,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.92,
+        "y": 1.95,
+        "width": 0.7,
+        "height": 0.1
+      },
+      "center_m": [
+        5.27,
+        2
+      ],
+      "polygon_m": [
+        [
+          4.92,
+          1.95
+        ],
+        [
+          5.62,
+          1.95
+        ],
+        [
+          5.62,
+          2.05
+        ],
+        [
+          4.92,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:548",
+      "name": "twall4",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 652,
+        "y": 195,
+        "width": 45,
+        "height": 10
+      },
+      "center_px": [
+        674.5,
+        200
+      ],
+      "polygon_px": [
+        [
+          652,
+          195
+        ],
+        [
+          697,
+          195
+        ],
+        [
+          697,
+          205
+        ],
+        [
+          652,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 6.52,
+        "y": 1.95,
+        "width": 0.45,
+        "height": 0.1
+      },
+      "center_m": [
+        6.745,
+        2
+      ],
+      "polygon_m": [
+        [
+          6.52,
+          1.95
+        ],
+        [
+          6.97,
+          1.95
+        ],
+        [
+          6.97,
+          2.05
+        ],
+        [
+          6.52,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:549",
+      "name": "AE",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 397,
+        "y": 650,
+        "width": 100,
+        "height": 50
+      },
+      "center_px": [
+        447,
+        675
+      ],
+      "polygon_px": [
+        [
+          397,
+          650
+        ],
+        [
+          497,
+          650
+        ],
+        [
+          497,
+          700
+        ],
+        [
+          397,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.97,
+        "y": 6.5,
+        "width": 1,
+        "height": 0.5
+      },
+      "center_m": [
+        4.47,
+        6.75
+      ],
+      "polygon_m": [
+        [
+          3.97,
+          6.5
+        ],
+        [
+          4.97,
+          6.5
+        ],
+        [
+          4.97,
+          7
+        ],
+        [
+          3.97,
+          7
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:550",
+      "name": "AS",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 242,
+        "y": 200,
+        "width": 90,
+        "height": 50
+      },
+      "center_px": [
+        287,
+        225
+      ],
+      "polygon_px": [
+        [
+          242,
+          200
+        ],
+        [
+          332,
+          200
+        ],
+        [
+          332,
+          250
+        ],
+        [
+          242,
+          250
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.42,
+        "y": 2,
+        "width": 0.9,
+        "height": 0.5
+      },
+      "center_m": [
+        2.87,
+        2.25
+      ],
+      "polygon_m": [
+        [
+          2.42,
+          2
+        ],
+        [
+          3.32,
+          2
+        ],
+        [
+          3.32,
+          2.5
+        ],
+        [
+          2.42,
+          2.5
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:551",
+      "name": "AB",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 402,
+        "y": 200,
+        "width": 90,
+        "height": 50
+      },
+      "center_px": [
+        447,
+        225
+      ],
+      "polygon_px": [
+        [
+          402,
+          200
+        ],
+        [
+          492,
+          200
+        ],
+        [
+          492,
+          250
+        ],
+        [
+          402,
+          250
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.02,
+        "y": 2,
+        "width": 0.9,
+        "height": 0.5
+      },
+      "center_m": [
+        4.47,
+        2.25
+      ],
+      "polygon_m": [
+        [
+          4.02,
+          2
+        ],
+        [
+          4.92,
+          2
+        ],
+        [
+          4.92,
+          2.5
+        ],
+        [
+          4.02,
+          2.5
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:552",
+      "name": "AK",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 562,
+        "y": 200,
+        "width": 90,
+        "height": 50
+      },
+      "center_px": [
+        607,
+        225
+      ],
+      "polygon_px": [
+        [
+          562,
+          200
+        ],
+        [
+          652,
+          200
+        ],
+        [
+          652,
+          250
+        ],
+        [
+          562,
+          250
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.62,
+        "y": 2,
+        "width": 0.9,
+        "height": 0.5
+      },
+      "center_m": [
+        6.07,
+        2.25
+      ],
+      "polygon_m": [
+        [
+          5.62,
+          2
+        ],
+        [
+          6.52,
+          2
+        ],
+        [
+          6.52,
+          2.5
+        ],
+        [
+          5.62,
+          2.5
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:553",
+      "name": "E",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 397,
+        "y": 690,
+        "width": 100,
+        "height": 20
+      },
+      "center_px": [
+        447,
+        700
+      ],
+      "polygon_px": [
+        [
+          397,
+          690
+        ],
+        [
+          497,
+          690
+        ],
+        [
+          497,
+          710
+        ],
+        [
+          397,
+          710
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.97,
+        "y": 6.9,
+        "width": 1,
+        "height": 0.2
+      },
+      "center_m": [
+        4.47,
+        7
+      ],
+      "polygon_m": [
+        [
+          3.97,
+          6.9
+        ],
+        [
+          4.97,
+          6.9
+        ],
+        [
+          4.97,
+          7.1
+        ],
+        [
+          3.97,
+          7.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:554",
+      "name": "S",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 242,
+        "y": 190,
+        "width": 90,
+        "height": 20
+      },
+      "center_px": [
+        287,
+        200
+      ],
+      "polygon_px": [
+        [
+          242,
+          190
+        ],
+        [
+          332,
+          190
+        ],
+        [
+          332,
+          210
+        ],
+        [
+          242,
+          210
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.42,
+        "y": 1.9,
+        "width": 0.9,
+        "height": 0.2
+      },
+      "center_m": [
+        2.87,
+        2
+      ],
+      "polygon_m": [
+        [
+          2.42,
+          1.9
+        ],
+        [
+          3.32,
+          1.9
+        ],
+        [
+          3.32,
+          2.1
+        ],
+        [
+          2.42,
+          2.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:555",
+      "name": "B",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 402,
+        "y": 190,
+        "width": 90,
+        "height": 20
+      },
+      "center_px": [
+        447,
+        200
+      ],
+      "polygon_px": [
+        [
+          402,
+          190
+        ],
+        [
+          492,
+          190
+        ],
+        [
+          492,
+          210
+        ],
+        [
+          402,
+          210
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.02,
+        "y": 1.9,
+        "width": 0.9,
+        "height": 0.2
+      },
+      "center_m": [
+        4.47,
+        2
+      ],
+      "polygon_m": [
+        [
+          4.02,
+          1.9
+        ],
+        [
+          4.92,
+          1.9
+        ],
+        [
+          4.92,
+          2.1
+        ],
+        [
+          4.02,
+          2.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:556",
+      "name": "K",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 562,
+        "y": 190,
+        "width": 90,
+        "height": 20
+      },
+      "center_px": [
+        607,
+        200
+      ],
+      "polygon_px": [
+        [
+          562,
+          190
+        ],
+        [
+          652,
+          190
+        ],
+        [
+          652,
+          210
+        ],
+        [
+          562,
+          210
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.62,
+        "y": 1.9,
+        "width": 0.9,
+        "height": 0.2
+      },
+      "center_m": [
+        6.07,
+        2
+      ],
+      "polygon_m": [
+        [
+          5.62,
+          1.9
+        ],
+        [
+          6.52,
+          1.9
+        ],
+        [
+          6.52,
+          2.1
+        ],
+        [
+          5.62,
+          2.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:557",
+      "name": "OB1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 220,
+        "y": 610,
+        "width": 90,
+        "height": 80
+      },
+      "center_px": [
+        265,
+        650
+      ],
+      "polygon_px": [
+        [
+          220,
+          610
+        ],
+        [
+          310,
+          610
+        ],
+        [
+          310,
+          690
+        ],
+        [
+          220,
+          690
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.2,
+        "y": 6.1,
+        "width": 0.9,
+        "height": 0.8
+      },
+      "center_m": [
+        2.65,
+        6.5
+      ],
+      "polygon_m": [
+        [
+          2.2,
+          6.1
+        ],
+        [
+          3.1,
+          6.1
+        ],
+        [
+          3.1,
+          6.9
+        ],
+        [
+          2.2,
+          6.9
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:558",
+      "name": "OB5",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 455,
+        "y": 459,
+        "width": 90,
+        "height": 80
+      },
+      "center_px": [
+        500,
+        499
+      ],
+      "polygon_px": [
+        [
+          455,
+          459
+        ],
+        [
+          545,
+          459
+        ],
+        [
+          545,
+          539
+        ],
+        [
+          455,
+          539
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.55,
+        "y": 4.59,
+        "width": 0.9,
+        "height": 0.8
+      },
+      "center_m": [
+        5,
+        4.99
+      ],
+      "polygon_m": [
+        [
+          4.55,
+          4.59
+        ],
+        [
+          5.45,
+          4.59
+        ],
+        [
+          5.45,
+          5.39
+        ],
+        [
+          4.55,
+          5.39
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:559",
+      "name": "OB2",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 237,
+        "y": 529,
+        "width": 60,
+        "height": 70
+      },
+      "center_px": [
+        267,
+        564
+      ],
+      "polygon_px": [
+        [
+          237,
+          529
+        ],
+        [
+          297,
+          529
+        ],
+        [
+          297,
+          599
+        ],
+        [
+          237,
+          599
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.37,
+        "y": 5.29,
+        "width": 0.6,
+        "height": 0.7
+      },
+      "center_m": [
+        2.67,
+        5.64
+      ],
+      "polygon_m": [
+        [
+          2.37,
+          5.29
+        ],
+        [
+          2.97,
+          5.29
+        ],
+        [
+          2.97,
+          5.99
+        ],
+        [
+          2.37,
+          5.99
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:560",
+      "name": "OB6",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 334,
+        "y": 205,
+        "width": 60,
+        "height": 70
+      },
+      "center_px": [
+        364,
+        240
+      ],
+      "polygon_px": [
+        [
+          334,
+          205
+        ],
+        [
+          394,
+          205
+        ],
+        [
+          394,
+          275
+        ],
+        [
+          334,
+          275
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.34,
+        "y": 2.05,
+        "width": 0.6,
+        "height": 0.7
+      },
+      "center_m": [
+        3.64,
+        2.4
+      ],
+      "polygon_m": [
+        [
+          3.34,
+          2.05
+        ],
+        [
+          3.94,
+          2.05
+        ],
+        [
+          3.94,
+          2.75
+        ],
+        [
+          3.34,
+          2.75
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:561",
+      "name": "OB3",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 512,
+        "y": 205,
+        "width": 50,
+        "height": 100
+      },
+      "center_px": [
+        537,
+        255
+      ],
+      "polygon_px": [
+        [
+          512,
+          205
+        ],
+        [
+          562,
+          205
+        ],
+        [
+          562,
+          305
+        ],
+        [
+          512,
+          305
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.12,
+        "y": 2.05,
+        "width": 0.5,
+        "height": 1
+      },
+      "center_m": [
+        5.37,
+        2.55
+      ],
+      "polygon_m": [
+        [
+          5.12,
+          2.05
+        ],
+        [
+          5.62,
+          2.05
+        ],
+        [
+          5.62,
+          3.05
+        ],
+        [
+          5.12,
+          3.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:562",
+      "name": "OB4",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 348,
+        "y": 459,
+        "width": 80,
+        "height": 80
+      },
+      "center_px": [
+        388,
+        499
+      ],
+      "polygon_px": [
+        [
+          348,
+          459
+        ],
+        [
+          428,
+          459
+        ],
+        [
+          428,
+          539
+        ],
+        [
+          348,
+          539
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.48,
+        "y": 4.59,
+        "width": 0.8,
+        "height": 0.8
+      },
+      "center_m": [
+        3.88,
+        4.99
+      ],
+      "polygon_m": [
+        [
+          3.48,
+          4.59
+        ],
+        [
+          4.28,
+          4.59
+        ],
+        [
+          4.28,
+          5.39
+        ],
+        [
+          3.48,
+          5.39
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:563",
+      "name": "B1",
+      "kind": "unknown",
+      "node_type": "VECTOR",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 363,
+        "y": 603,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        388,
+        620.5
+      ],
+      "polygon_px": [
+        [
+          363,
+          603
+        ],
+        [
+          413,
+          603
+        ],
+        [
+          413,
+          638
+        ],
+        [
+          363,
+          638
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.63,
+        "y": 6.03,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        3.88,
+        6.205
+      ],
+      "polygon_m": [
+        [
+          3.63,
+          6.03
+        ],
+        [
+          4.13,
+          6.03
+        ],
+        [
+          4.13,
+          6.38
+        ],
+        [
+          3.63,
+          6.38
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:564",
+      "name": "B2",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 419,
+        "y": 603,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        444,
+        620.5
+      ],
+      "polygon_px": [
+        [
+          419,
+          603
+        ],
+        [
+          469,
+          603
+        ],
+        [
+          469,
+          638
+        ],
+        [
+          419,
+          638
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.19,
+        "y": 6.03,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        4.44,
+        6.205
+      ],
+      "polygon_m": [
+        [
+          4.19,
+          6.03
+        ],
+        [
+          4.69,
+          6.03
+        ],
+        [
+          4.69,
+          6.38
+        ],
+        [
+          4.19,
+          6.38
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:565",
+      "name": "B3",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 475,
+        "y": 603,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        500,
+        620.5
+      ],
+      "polygon_px": [
+        [
+          475,
+          603
+        ],
+        [
+          525,
+          603
+        ],
+        [
+          525,
+          638
+        ],
+        [
+          475,
+          638
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.75,
+        "y": 6.03,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        5,
+        6.205
+      ],
+      "polygon_m": [
+        [
+          4.75,
+          6.03
+        ],
+        [
+          5.25,
+          6.03
+        ],
+        [
+          5.25,
+          6.38
+        ],
+        [
+          4.75,
+          6.38
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:566",
+      "name": "B4",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 390,
+        "y": 642,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        415,
+        659.5
+      ],
+      "polygon_px": [
+        [
+          390,
+          642
+        ],
+        [
+          440,
+          642
+        ],
+        [
+          440,
+          677
+        ],
+        [
+          390,
+          677
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.9,
+        "y": 6.42,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        4.15,
+        6.595
+      ],
+      "polygon_m": [
+        [
+          3.9,
+          6.42
+        ],
+        [
+          4.4,
+          6.42
+        ],
+        [
+          4.4,
+          6.77
+        ],
+        [
+          3.9,
+          6.77
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:567",
+      "name": "B5",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 448,
+        "y": 642,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        473,
+        659.5
+      ],
+      "polygon_px": [
+        [
+          448,
+          642
+        ],
+        [
+          498,
+          642
+        ],
+        [
+          498,
+          677
+        ],
+        [
+          448,
+          677
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.48,
+        "y": 6.42,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        4.73,
+        6.595
+      ],
+      "polygon_m": [
+        [
+          4.48,
+          6.42
+        ],
+        [
+          4.98,
+          6.42
+        ],
+        [
+          4.98,
+          6.77
+        ],
+        [
+          4.48,
+          6.77
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:568",
+      "name": "robot",
+      "kind": "robot_start",
+      "node_type": "ELLIPSE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 579,
+        "y": 632,
+        "width": 10,
+        "height": 10
+      },
+      "center_px": [
+        584,
+        637
+      ],
+      "polygon_px": [
+        [
+          579,
+          632
+        ],
+        [
+          589,
+          632
+        ],
+        [
+          589,
+          642
+        ],
+        [
+          579,
+          642
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.79,
+        "y": 6.32,
+        "width": 0.1,
+        "height": 0.1
+      },
+      "center_m": [
+        5.84,
+        6.37
+      ],
+      "polygon_m": [
+        [
+          5.79,
+          6.32
+        ],
+        [
+          5.89,
+          6.32
+        ],
+        [
+          5.89,
+          6.42
+        ],
+        [
+          5.79,
+          6.42
+        ]
+      ],
+      "opacity": 1
+    }
+  ],
+  "rooms": [
+    {
+      "id": "120:540",
+      "name": "Room",
+      "kind": "room",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 197,
+        "y": 200,
+        "width": 500,
+        "height": 500
+      },
+      "center_px": [
+        447,
+        450
+      ],
+      "polygon_px": [
+        [
+          197,
+          200
+        ],
+        [
+          697,
+          200
+        ],
+        [
+          697,
+          700
+        ],
+        [
+          197,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.97,
+        "y": 2,
+        "width": 5,
+        "height": 5
+      },
+      "center_m": [
+        4.47,
+        4.5
+      ],
+      "polygon_m": [
+        [
+          1.97,
+          2
+        ],
+        [
+          6.97,
+          2
+        ],
+        [
+          6.97,
+          7
+        ],
+        [
+          1.97,
+          7
+        ]
+      ],
+      "opacity": 1
+    }
+  ],
+  "obstacles": [],
+  "entrances": [],
+  "exits": [],
+  "pickups": [],
+  "boxes": [],
+  "slots": [],
+  "robot_starts": [
+    {
+      "id": "120:568",
+      "name": "robot",
+      "kind": "robot_start",
+      "node_type": "ELLIPSE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 579,
+        "y": 632,
+        "width": 10,
+        "height": 10
+      },
+      "center_px": [
+        584,
+        637
+      ],
+      "polygon_px": [
+        [
+          579,
+          632
+        ],
+        [
+          589,
+          632
+        ],
+        [
+          589,
+          642
+        ],
+        [
+          579,
+          642
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.79,
+        "y": 6.32,
+        "width": 0.1,
+        "height": 0.1
+      },
+      "center_m": [
+        5.84,
+        6.37
+      ],
+      "polygon_m": [
+        [
+          5.79,
+          6.32
+        ],
+        [
+          5.89,
+          6.32
+        ],
+        [
+          5.89,
+          6.42
+        ],
+        [
+          5.79,
+          6.42
+        ]
+      ],
+      "opacity": 1
+    }
+  ],
+  "goals": [],
+  "route_references": [],
+  "unknown": [
+    {
+      "id": "120:541",
+      "name": "lwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 192,
+        "y": 200,
+        "width": 10,
+        "height": 500
+      },
+      "center_px": [
+        197,
+        450
+      ],
+      "polygon_px": [
+        [
+          192,
+          200
+        ],
+        [
+          202,
+          200
+        ],
+        [
+          202,
+          700
+        ],
+        [
+          192,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.92,
+        "y": 2,
+        "width": 0.1,
+        "height": 5
+      },
+      "center_m": [
+        1.97,
+        4.5
+      ],
+      "polygon_m": [
+        [
+          1.92,
+          2
+        ],
+        [
+          2.02,
+          2
+        ],
+        [
+          2.02,
+          7
+        ],
+        [
+          1.92,
+          7
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:542",
+      "name": "dwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 197,
+        "y": 695,
+        "width": 200,
+        "height": 10
+      },
+      "center_px": [
+        297,
+        700
+      ],
+      "polygon_px": [
+        [
+          197,
+          695
+        ],
+        [
+          397,
+          695
+        ],
+        [
+          397,
+          705
+        ],
+        [
+          197,
+          705
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.97,
+        "y": 6.95,
+        "width": 2,
+        "height": 0.1
+      },
+      "center_m": [
+        2.97,
+        7
+      ],
+      "polygon_m": [
+        [
+          1.97,
+          6.95
+        ],
+        [
+          3.97,
+          6.95
+        ],
+        [
+          3.97,
+          7.05
+        ],
+        [
+          1.97,
+          7.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:543",
+      "name": "dwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 497,
+        "y": 695,
+        "width": 200,
+        "height": 10
+      },
+      "center_px": [
+        597,
+        700
+      ],
+      "polygon_px": [
+        [
+          497,
+          695
+        ],
+        [
+          697,
+          695
+        ],
+        [
+          697,
+          705
+        ],
+        [
+          497,
+          705
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.97,
+        "y": 6.95,
+        "width": 2,
+        "height": 0.1
+      },
+      "center_m": [
+        5.97,
+        7
+      ],
+      "polygon_m": [
+        [
+          4.97,
+          6.95
+        ],
+        [
+          6.97,
+          6.95
+        ],
+        [
+          6.97,
+          7.05
+        ],
+        [
+          4.97,
+          7.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:544",
+      "name": "rwall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 692,
+        "y": 200,
+        "width": 10,
+        "height": 500
+      },
+      "center_px": [
+        697,
+        450
+      ],
+      "polygon_px": [
+        [
+          692,
+          200
+        ],
+        [
+          702,
+          200
+        ],
+        [
+          702,
+          700
+        ],
+        [
+          692,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 6.92,
+        "y": 2,
+        "width": 0.1,
+        "height": 5
+      },
+      "center_m": [
+        6.97,
+        4.5
+      ],
+      "polygon_m": [
+        [
+          6.92,
+          2
+        ],
+        [
+          7.02,
+          2
+        ],
+        [
+          7.02,
+          7
+        ],
+        [
+          6.92,
+          7
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:545",
+      "name": "twall1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 197,
+        "y": 195,
+        "width": 45,
+        "height": 10
+      },
+      "center_px": [
+        219.5,
+        200
+      ],
+      "polygon_px": [
+        [
+          197,
+          195
+        ],
+        [
+          242,
+          195
+        ],
+        [
+          242,
+          205
+        ],
+        [
+          197,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 1.97,
+        "y": 1.95,
+        "width": 0.45,
+        "height": 0.1
+      },
+      "center_m": [
+        2.195,
+        2
+      ],
+      "polygon_m": [
+        [
+          1.97,
+          1.95
+        ],
+        [
+          2.42,
+          1.95
+        ],
+        [
+          2.42,
+          2.05
+        ],
+        [
+          1.97,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:546",
+      "name": "twall2",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 332,
+        "y": 195,
+        "width": 70,
+        "height": 10
+      },
+      "center_px": [
+        367,
+        200
+      ],
+      "polygon_px": [
+        [
+          332,
+          195
+        ],
+        [
+          402,
+          195
+        ],
+        [
+          402,
+          205
+        ],
+        [
+          332,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.32,
+        "y": 1.95,
+        "width": 0.7,
+        "height": 0.1
+      },
+      "center_m": [
+        3.67,
+        2
+      ],
+      "polygon_m": [
+        [
+          3.32,
+          1.95
+        ],
+        [
+          4.02,
+          1.95
+        ],
+        [
+          4.02,
+          2.05
+        ],
+        [
+          3.32,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:547",
+      "name": "twall3",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 492,
+        "y": 195,
+        "width": 70,
+        "height": 10
+      },
+      "center_px": [
+        527,
+        200
+      ],
+      "polygon_px": [
+        [
+          492,
+          195
+        ],
+        [
+          562,
+          195
+        ],
+        [
+          562,
+          205
+        ],
+        [
+          492,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.92,
+        "y": 1.95,
+        "width": 0.7,
+        "height": 0.1
+      },
+      "center_m": [
+        5.27,
+        2
+      ],
+      "polygon_m": [
+        [
+          4.92,
+          1.95
+        ],
+        [
+          5.62,
+          1.95
+        ],
+        [
+          5.62,
+          2.05
+        ],
+        [
+          4.92,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:548",
+      "name": "twall4",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 652,
+        "y": 195,
+        "width": 45,
+        "height": 10
+      },
+      "center_px": [
+        674.5,
+        200
+      ],
+      "polygon_px": [
+        [
+          652,
+          195
+        ],
+        [
+          697,
+          195
+        ],
+        [
+          697,
+          205
+        ],
+        [
+          652,
+          205
+        ]
+      ],
+      "bounds_m": {
+        "x": 6.52,
+        "y": 1.95,
+        "width": 0.45,
+        "height": 0.1
+      },
+      "center_m": [
+        6.745,
+        2
+      ],
+      "polygon_m": [
+        [
+          6.52,
+          1.95
+        ],
+        [
+          6.97,
+          1.95
+        ],
+        [
+          6.97,
+          2.05
+        ],
+        [
+          6.52,
+          2.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:549",
+      "name": "AE",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 397,
+        "y": 650,
+        "width": 100,
+        "height": 50
+      },
+      "center_px": [
+        447,
+        675
+      ],
+      "polygon_px": [
+        [
+          397,
+          650
+        ],
+        [
+          497,
+          650
+        ],
+        [
+          497,
+          700
+        ],
+        [
+          397,
+          700
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.97,
+        "y": 6.5,
+        "width": 1,
+        "height": 0.5
+      },
+      "center_m": [
+        4.47,
+        6.75
+      ],
+      "polygon_m": [
+        [
+          3.97,
+          6.5
+        ],
+        [
+          4.97,
+          6.5
+        ],
+        [
+          4.97,
+          7
+        ],
+        [
+          3.97,
+          7
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:550",
+      "name": "AS",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 242,
+        "y": 200,
+        "width": 90,
+        "height": 50
+      },
+      "center_px": [
+        287,
+        225
+      ],
+      "polygon_px": [
+        [
+          242,
+          200
+        ],
+        [
+          332,
+          200
+        ],
+        [
+          332,
+          250
+        ],
+        [
+          242,
+          250
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.42,
+        "y": 2,
+        "width": 0.9,
+        "height": 0.5
+      },
+      "center_m": [
+        2.87,
+        2.25
+      ],
+      "polygon_m": [
+        [
+          2.42,
+          2
+        ],
+        [
+          3.32,
+          2
+        ],
+        [
+          3.32,
+          2.5
+        ],
+        [
+          2.42,
+          2.5
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:551",
+      "name": "AB",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 402,
+        "y": 200,
+        "width": 90,
+        "height": 50
+      },
+      "center_px": [
+        447,
+        225
+      ],
+      "polygon_px": [
+        [
+          402,
+          200
+        ],
+        [
+          492,
+          200
+        ],
+        [
+          492,
+          250
+        ],
+        [
+          402,
+          250
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.02,
+        "y": 2,
+        "width": 0.9,
+        "height": 0.5
+      },
+      "center_m": [
+        4.47,
+        2.25
+      ],
+      "polygon_m": [
+        [
+          4.02,
+          2
+        ],
+        [
+          4.92,
+          2
+        ],
+        [
+          4.92,
+          2.5
+        ],
+        [
+          4.02,
+          2.5
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:552",
+      "name": "AK",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 562,
+        "y": 200,
+        "width": 90,
+        "height": 50
+      },
+      "center_px": [
+        607,
+        225
+      ],
+      "polygon_px": [
+        [
+          562,
+          200
+        ],
+        [
+          652,
+          200
+        ],
+        [
+          652,
+          250
+        ],
+        [
+          562,
+          250
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.62,
+        "y": 2,
+        "width": 0.9,
+        "height": 0.5
+      },
+      "center_m": [
+        6.07,
+        2.25
+      ],
+      "polygon_m": [
+        [
+          5.62,
+          2
+        ],
+        [
+          6.52,
+          2
+        ],
+        [
+          6.52,
+          2.5
+        ],
+        [
+          5.62,
+          2.5
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:553",
+      "name": "E",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 397,
+        "y": 690,
+        "width": 100,
+        "height": 20
+      },
+      "center_px": [
+        447,
+        700
+      ],
+      "polygon_px": [
+        [
+          397,
+          690
+        ],
+        [
+          497,
+          690
+        ],
+        [
+          497,
+          710
+        ],
+        [
+          397,
+          710
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.97,
+        "y": 6.9,
+        "width": 1,
+        "height": 0.2
+      },
+      "center_m": [
+        4.47,
+        7
+      ],
+      "polygon_m": [
+        [
+          3.97,
+          6.9
+        ],
+        [
+          4.97,
+          6.9
+        ],
+        [
+          4.97,
+          7.1
+        ],
+        [
+          3.97,
+          7.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:554",
+      "name": "S",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 242,
+        "y": 190,
+        "width": 90,
+        "height": 20
+      },
+      "center_px": [
+        287,
+        200
+      ],
+      "polygon_px": [
+        [
+          242,
+          190
+        ],
+        [
+          332,
+          190
+        ],
+        [
+          332,
+          210
+        ],
+        [
+          242,
+          210
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.42,
+        "y": 1.9,
+        "width": 0.9,
+        "height": 0.2
+      },
+      "center_m": [
+        2.87,
+        2
+      ],
+      "polygon_m": [
+        [
+          2.42,
+          1.9
+        ],
+        [
+          3.32,
+          1.9
+        ],
+        [
+          3.32,
+          2.1
+        ],
+        [
+          2.42,
+          2.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:555",
+      "name": "B",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 402,
+        "y": 190,
+        "width": 90,
+        "height": 20
+      },
+      "center_px": [
+        447,
+        200
+      ],
+      "polygon_px": [
+        [
+          402,
+          190
+        ],
+        [
+          492,
+          190
+        ],
+        [
+          492,
+          210
+        ],
+        [
+          402,
+          210
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.02,
+        "y": 1.9,
+        "width": 0.9,
+        "height": 0.2
+      },
+      "center_m": [
+        4.47,
+        2
+      ],
+      "polygon_m": [
+        [
+          4.02,
+          1.9
+        ],
+        [
+          4.92,
+          1.9
+        ],
+        [
+          4.92,
+          2.1
+        ],
+        [
+          4.02,
+          2.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:556",
+      "name": "K",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 562,
+        "y": 190,
+        "width": 90,
+        "height": 20
+      },
+      "center_px": [
+        607,
+        200
+      ],
+      "polygon_px": [
+        [
+          562,
+          190
+        ],
+        [
+          652,
+          190
+        ],
+        [
+          652,
+          210
+        ],
+        [
+          562,
+          210
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.62,
+        "y": 1.9,
+        "width": 0.9,
+        "height": 0.2
+      },
+      "center_m": [
+        6.07,
+        2
+      ],
+      "polygon_m": [
+        [
+          5.62,
+          1.9
+        ],
+        [
+          6.52,
+          1.9
+        ],
+        [
+          6.52,
+          2.1
+        ],
+        [
+          5.62,
+          2.1
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:557",
+      "name": "OB1",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 220,
+        "y": 610,
+        "width": 90,
+        "height": 80
+      },
+      "center_px": [
+        265,
+        650
+      ],
+      "polygon_px": [
+        [
+          220,
+          610
+        ],
+        [
+          310,
+          610
+        ],
+        [
+          310,
+          690
+        ],
+        [
+          220,
+          690
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.2,
+        "y": 6.1,
+        "width": 0.9,
+        "height": 0.8
+      },
+      "center_m": [
+        2.65,
+        6.5
+      ],
+      "polygon_m": [
+        [
+          2.2,
+          6.1
+        ],
+        [
+          3.1,
+          6.1
+        ],
+        [
+          3.1,
+          6.9
+        ],
+        [
+          2.2,
+          6.9
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:558",
+      "name": "OB5",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 455,
+        "y": 459,
+        "width": 90,
+        "height": 80
+      },
+      "center_px": [
+        500,
+        499
+      ],
+      "polygon_px": [
+        [
+          455,
+          459
+        ],
+        [
+          545,
+          459
+        ],
+        [
+          545,
+          539
+        ],
+        [
+          455,
+          539
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.55,
+        "y": 4.59,
+        "width": 0.9,
+        "height": 0.8
+      },
+      "center_m": [
+        5,
+        4.99
+      ],
+      "polygon_m": [
+        [
+          4.55,
+          4.59
+        ],
+        [
+          5.45,
+          4.59
+        ],
+        [
+          5.45,
+          5.39
+        ],
+        [
+          4.55,
+          5.39
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:559",
+      "name": "OB2",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 237,
+        "y": 529,
+        "width": 60,
+        "height": 70
+      },
+      "center_px": [
+        267,
+        564
+      ],
+      "polygon_px": [
+        [
+          237,
+          529
+        ],
+        [
+          297,
+          529
+        ],
+        [
+          297,
+          599
+        ],
+        [
+          237,
+          599
+        ]
+      ],
+      "bounds_m": {
+        "x": 2.37,
+        "y": 5.29,
+        "width": 0.6,
+        "height": 0.7
+      },
+      "center_m": [
+        2.67,
+        5.64
+      ],
+      "polygon_m": [
+        [
+          2.37,
+          5.29
+        ],
+        [
+          2.97,
+          5.29
+        ],
+        [
+          2.97,
+          5.99
+        ],
+        [
+          2.37,
+          5.99
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:560",
+      "name": "OB6",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 334,
+        "y": 205,
+        "width": 60,
+        "height": 70
+      },
+      "center_px": [
+        364,
+        240
+      ],
+      "polygon_px": [
+        [
+          334,
+          205
+        ],
+        [
+          394,
+          205
+        ],
+        [
+          394,
+          275
+        ],
+        [
+          334,
+          275
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.34,
+        "y": 2.05,
+        "width": 0.6,
+        "height": 0.7
+      },
+      "center_m": [
+        3.64,
+        2.4
+      ],
+      "polygon_m": [
+        [
+          3.34,
+          2.05
+        ],
+        [
+          3.94,
+          2.05
+        ],
+        [
+          3.94,
+          2.75
+        ],
+        [
+          3.34,
+          2.75
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:561",
+      "name": "OB3",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 512,
+        "y": 205,
+        "width": 50,
+        "height": 100
+      },
+      "center_px": [
+        537,
+        255
+      ],
+      "polygon_px": [
+        [
+          512,
+          205
+        ],
+        [
+          562,
+          205
+        ],
+        [
+          562,
+          305
+        ],
+        [
+          512,
+          305
+        ]
+      ],
+      "bounds_m": {
+        "x": 5.12,
+        "y": 2.05,
+        "width": 0.5,
+        "height": 1
+      },
+      "center_m": [
+        5.37,
+        2.55
+      ],
+      "polygon_m": [
+        [
+          5.12,
+          2.05
+        ],
+        [
+          5.62,
+          2.05
+        ],
+        [
+          5.62,
+          3.05
+        ],
+        [
+          5.12,
+          3.05
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:562",
+      "name": "OB4",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 348,
+        "y": 459,
+        "width": 80,
+        "height": 80
+      },
+      "center_px": [
+        388,
+        499
+      ],
+      "polygon_px": [
+        [
+          348,
+          459
+        ],
+        [
+          428,
+          459
+        ],
+        [
+          428,
+          539
+        ],
+        [
+          348,
+          539
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.48,
+        "y": 4.59,
+        "width": 0.8,
+        "height": 0.8
+      },
+      "center_m": [
+        3.88,
+        4.99
+      ],
+      "polygon_m": [
+        [
+          3.48,
+          4.59
+        ],
+        [
+          4.28,
+          4.59
+        ],
+        [
+          4.28,
+          5.39
+        ],
+        [
+          3.48,
+          5.39
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:563",
+      "name": "B1",
+      "kind": "unknown",
+      "node_type": "VECTOR",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 363,
+        "y": 603,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        388,
+        620.5
+      ],
+      "polygon_px": [
+        [
+          363,
+          603
+        ],
+        [
+          413,
+          603
+        ],
+        [
+          413,
+          638
+        ],
+        [
+          363,
+          638
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.63,
+        "y": 6.03,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        3.88,
+        6.205
+      ],
+      "polygon_m": [
+        [
+          3.63,
+          6.03
+        ],
+        [
+          4.13,
+          6.03
+        ],
+        [
+          4.13,
+          6.38
+        ],
+        [
+          3.63,
+          6.38
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:564",
+      "name": "B2",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 419,
+        "y": 603,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        444,
+        620.5
+      ],
+      "polygon_px": [
+        [
+          419,
+          603
+        ],
+        [
+          469,
+          603
+        ],
+        [
+          469,
+          638
+        ],
+        [
+          419,
+          638
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.19,
+        "y": 6.03,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        4.44,
+        6.205
+      ],
+      "polygon_m": [
+        [
+          4.19,
+          6.03
+        ],
+        [
+          4.69,
+          6.03
+        ],
+        [
+          4.69,
+          6.38
+        ],
+        [
+          4.19,
+          6.38
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:565",
+      "name": "B3",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 475,
+        "y": 603,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        500,
+        620.5
+      ],
+      "polygon_px": [
+        [
+          475,
+          603
+        ],
+        [
+          525,
+          603
+        ],
+        [
+          525,
+          638
+        ],
+        [
+          475,
+          638
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.75,
+        "y": 6.03,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        5,
+        6.205
+      ],
+      "polygon_m": [
+        [
+          4.75,
+          6.03
+        ],
+        [
+          5.25,
+          6.03
+        ],
+        [
+          5.25,
+          6.38
+        ],
+        [
+          4.75,
+          6.38
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:566",
+      "name": "B4",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 390,
+        "y": 642,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        415,
+        659.5
+      ],
+      "polygon_px": [
+        [
+          390,
+          642
+        ],
+        [
+          440,
+          642
+        ],
+        [
+          440,
+          677
+        ],
+        [
+          390,
+          677
+        ]
+      ],
+      "bounds_m": {
+        "x": 3.9,
+        "y": 6.42,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        4.15,
+        6.595
+      ],
+      "polygon_m": [
+        [
+          3.9,
+          6.42
+        ],
+        [
+          4.4,
+          6.42
+        ],
+        [
+          4.4,
+          6.77
+        ],
+        [
+          3.9,
+          6.77
+        ]
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "120:567",
+      "name": "B5",
+      "kind": "unknown",
+      "node_type": "RECTANGLE",
+      "visible": true,
+      "rotation_deg": 0,
+      "bounds_px": {
+        "x": 448,
+        "y": 642,
+        "width": 50,
+        "height": 35
+      },
+      "center_px": [
+        473,
+        659.5
+      ],
+      "polygon_px": [
+        [
+          448,
+          642
+        ],
+        [
+          498,
+          642
+        ],
+        [
+          498,
+          677
+        ],
+        [
+          448,
+          677
+        ]
+      ],
+      "bounds_m": {
+        "x": 4.48,
+        "y": 6.42,
+        "width": 0.5,
+        "height": 0.35
+      },
+      "center_m": [
+        4.73,
+        6.595
+      ],
+      "polygon_m": [
+        [
+          4.48,
+          6.42
+        ],
+        [
+          4.98,
+          6.42
+        ],
+        [
+          4.98,
+          6.77
+        ],
+        [
+          4.48,
+          6.77
+        ]
+      ],
+      "opacity": 1
+    }
+  ],
+  "warnings": [
+    "No obstacle_* / furniture_* / wall_* layers found.",
+    "No entrance_* layer found.",
+    "No exit_* / door_* layers found.",
+    "No pickup / box_start layer found.",
+    "No box_* layers found.",
+    "No slot_* layers found. This is fine before slot design."
+  ]
+}

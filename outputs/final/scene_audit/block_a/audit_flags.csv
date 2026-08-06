@@ -1,0 +1,6 @@
+severity,scene,metric,value,reference,message
+WARN,ringa_slots,skeleton_width_p10_m,0.2,0.1,Deviation 100.0% exceeds tolerance 15.0%.
+WARN,lineara_slots,robot_cost_median_m,4.888477631085015,3.556586399182261,Deviation 37.4% exceeds tolerance 15.0%.
+WARN,lineara_slots,adult_baseline_mean_m,6.016295090390216,4.962047857124567,Deviation 21.2% exceeds tolerance 15.0%.
+WARN,lineara_slots,limited_baseline_mean_m,5.980592829994698,4.84942520190989,Deviation 23.3% exceeds tolerance 15.0%.
+WARN,lineara_slots,wheelchair_baseline_mean_m,5.992031021678286,4.8132323206556595,Deviation 24.5% exceeds tolerance 15.0%.

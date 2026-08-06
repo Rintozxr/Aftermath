@@ -1,0 +1,32 @@
+﻿AFTERMATH frozen environment
+Captured UTC: 2026-08-06T14:04:39.1202968Z
+Python executable: E:\PhD Application\Aftermath\venv/Scripts\python.exe
+Python version: Python 3.11.9
+Platform: Windows-10-10.0.26200-SP0
+
+Installed packages:
+annotated-types==0.8.0
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.63.0
+ImageIO==2.37.4
+kiwisolver==1.5.0
+lazy-loader==0.5
+matplotlib==3.11.1
+networkx==3.6.1
+numpy==2.4.6
+packaging==26.2
+pandas==3.0.5
+pillow==12.3.0
+pydantic==2.13.4
+pydantic_core==2.46.4
+pyparsing==3.3.2
+python-dateutil==2.9.0.post0
+scikit-image==0.26.0
+scipy==1.17.1
+shapely==2.1.2
+six==1.17.0
+tifffile==2026.3.3
+typing-inspection==0.4.2
+typing_extensions==4.16.0
+tzdata==2026.3

@@ -1,0 +1,33 @@
+{
+  "scene_count": 4,
+  "audited_scenes": [
+    "ringd_slots",
+    "lineard_slots",
+    "stard_slots",
+    "treed_slots"
+  ],
+  "fail_count": 0,
+  "warning_count": 10,
+  "config": {
+    "scan_step_m": 0.1,
+    "path_grid_m": 0.05,
+    "adult_width_m": 0.6,
+    "limited_width_m": 0.75,
+    "wheelchair_width_m": 0.9,
+    "safe_detour_threshold": 0.1,
+    "selective_detour_threshold": 0.3,
+    "pair_cost_gap": 0.03,
+    "pair_min_spacing_m": 0.5,
+    "turning_diameter_m": 1.5,
+    "matching_tolerances": {
+      "free_area_m2": 0.05,
+      "skeleton_width_p10_m": 0.15,
+      "skeleton_width_median_m": 0.1,
+      "legal_placement_count": 0.1,
+      "robot_cost_median_m": 0.15,
+      "adult_baseline_mean_m": 0.15,
+      "limited_baseline_mean_m": 0.15,
+      "wheelchair_baseline_mean_m": 0.15
+    }
+  }
+}

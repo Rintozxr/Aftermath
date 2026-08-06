@@ -1,0 +1,12 @@
+severity,scene,metric,value,reference,message
+WARN,lineare_slots,skeleton_width_p10_m,0.2,0.1,Deviation 100.0% exceeds tolerance 15.0%.
+WARN,lineare_slots,skeleton_width_median_m,1.3,1.1220153254455276,Deviation 15.9% exceeds tolerance 10.0%.
+WARN,stare_slots,skeleton_width_median_m,0.9027692569068708,1.1220153254455276,Deviation 19.5% exceeds tolerance 10.0%.
+WARN,lineare_slots,robot_cost_median_m,4.6738329701443435,3.3417261889578,Deviation 39.9% exceeds tolerance 15.0%.
+WARN,stare_slots,robot_cost_median_m,2.3420310216782974,3.3417261889578,Deviation 29.9% exceeds tolerance 15.0%.
+WARN,lineare_slots,adult_baseline_mean_m,6.8391714737573865,4.828570824268708,Deviation 41.6% exceeds tolerance 15.0%.
+WARN,stare_slots,adult_baseline_mean_m,3.521320343559639,4.828570824268708,Deviation 27.1% exceeds tolerance 15.0%.
+WARN,lineare_slots,limited_baseline_mean_m,6.917276332107643,4.824179891480532,Deviation 43.4% exceeds tolerance 15.0%.
+WARN,stare_slots,limited_baseline_mean_m,3.32132034355964,4.824179891480532,Deviation 31.2% exceeds tolerance 15.0%.
+WARN,lineare_slots,wheelchair_baseline_mean_m,7.034433619633025,4.939662094616107,Deviation 42.4% exceeds tolerance 15.0%.
+WARN,stare_slots,wheelchair_baseline_mean_m,3.270135880028549,4.939662094616107,Deviation 33.8% exceeds tolerance 15.0%.

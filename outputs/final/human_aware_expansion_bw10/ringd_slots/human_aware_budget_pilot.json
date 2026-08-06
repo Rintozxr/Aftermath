@@ -1,0 +1,4038 @@
+{
+  "schema_version": "1.1",
+  "pilot_type": "human_aware_budget_ratio",
+  "execution_mode": "bounded_search",
+  "scene_id": "ringd_slots",
+  "topology": "ring",
+  "source_scene_path": "data\\final\\ringd_slots.json",
+  "scanner_config_path": "configs\\scanner.json",
+  "robot_cost_reference": {
+    "source_path": "outputs\\final\\robot_cost_reference\\ringd_slots\\observed_robot_cost_reference.json",
+    "reference_type": "observed_complete_plan_robot_cost",
+    "scene_id": "ringd_slots",
+    "topology": "ring",
+    "best_observed_cost_m": 3.5545406435935885,
+    "loaded_cost_weight": 1.0,
+    "candidate_space_restricted": false,
+    "candidate_center_count": 2162,
+    "search_truncated": true,
+    "optimality_proven": false,
+    "complete_plan_seed_available": true,
+    "complete_plan_seed": [
+      {
+        "box_id": "119:447",
+        "target_center": [
+          3.65,
+          3.675
+        ]
+      },
+      {
+        "box_id": "119:449",
+        "target_center": [
+          4.05,
+          4.575
+        ]
+      },
+      {
+        "box_id": "119:446",
+        "target_center": [
+          3.65,
+          4.175
+        ]
+      },
+      {
+        "box_id": "119:448",
+        "target_center": [
+          3.55,
+          4.575
+        ]
+      },
+      {
+        "box_id": "119:445",
+        "target_center": [
+          2.55,
+          3.675
+        ]
+      }
+    ],
+    "observed_plan_seed_count": 57,
+    "observed_plan_seeds": [
+      {
+        "total_charged_cost_m": 3.5545406435935885,
+        "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              4.05,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.65,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.55,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.5974338624070428,
+        "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.65,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.75,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.25,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.6459619998308987,
+        "terminal_state_id": "ringd_slots|2.450000,3.675000;3.150000,3.675000;3.550000,4.575000;3.650000,3.675000;4.050000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              4.05,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.45,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.6752513217122424,
+        "terminal_state_id": "ringd_slots|2.550000,3.675000;3.150000,3.675000;3.550000,4.375000;3.650000,3.675000;4.050000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              4.05,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.375
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.55,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.8131192873562814,
+        "terminal_state_id": "ringd_slots|2.350000,3.675000;2.950000,3.575000;3.550000,4.575000;4.050000,4.575000;4.150000,4.175000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.15,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              4.05,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.95,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.042408609237626,
+        "terminal_state_id": "ringd_slots|2.450000,3.675000;2.950000,3.675000;3.650000,3.675000;3.850000,4.175000;3.950000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.95,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.85,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.45,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.150987253000315,
+        "terminal_state_id": "ringd_slots|2.450000,3.675000;3.050000,3.675000;3.650000,4.075000;3.650000,4.475000;4.250000,4.275000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.25,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.65,
+              4.075
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.65,
+              4.475
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.45,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.212376831899912,
+        "terminal_state_id": "ringd_slots|1.850000,3.175000;2.150000,3.575000;2.450000,3.075000;2.750000,3.475000;3.550000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.45,
+              3.075
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.85,
+              3.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.15,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.75,
+              3.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.368814076806078,
+        "terminal_state_id": "ringd_slots|2.350000,3.775000;2.550000,3.275000;2.850000,3.675000;3.550000,4.275000;3.650000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.55,
+              3.275
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.85,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.35,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.3773927205687695,
+        "terminal_state_id": "ringd_slots|2.350000,3.675000;2.550000,3.175000;2.850000,3.675000;3.550000,4.275000;3.550000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.55,
+              3.175
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.85,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.42169793111897,
+        "terminal_state_id": "ringd_slots|2.450000,3.675000;2.950000,3.675000;3.450000,3.675000;3.950000,4.575000;4.150000,4.175000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.15,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.95,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.45,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.45,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.435971364331461,
+        "terminal_state_id": "ringd_slots|2.250000,3.675000;2.450000,3.175000;2.750000,3.575000;3.550000,4.275000;3.550000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.45,
+              3.175
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.75,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.25,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.671697931118971,
+        "terminal_state_id": "ringd_slots|1.350000,3.675000;2.550000,3.775000;3.050000,3.775000;3.650000,3.875000;3.850000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              3.875
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.85,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.694126302141889,
+        "terminal_state_id": "ringd_slots|1.350000,4.575000;1.950000,3.175000;2.150000,3.575000;3.150000,3.775000;3.650000,4.775000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              4.775
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.15,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.95,
+              3.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.15,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.35,
+              4.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.711462032195908,
+        "terminal_state_id": "ringd_slots|1.250000,4.775000;2.550000,3.775000;3.050000,3.675000;3.550000,3.775000;3.950000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.25,
+              4.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.771697931118972,
+        "terminal_state_id": "ringd_slots|1.350000,3.675000;2.550000,3.775000;3.050000,3.675000;3.550000,3.675000;3.950000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.796326703390786,
+        "terminal_state_id": "ringd_slots|1.350000,4.275000;2.050000,3.675000;2.750000,3.675000;3.550000,4.275000;3.550000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.75,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              4.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.833829965474935,
+        "terminal_state_id": "ringd_slots|1.350000,3.675000;2.550000,3.775000;3.050000,3.675000;3.950000,4.575000;4.250000,4.175000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.25,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.850987253000317,
+        "terminal_state_id": "ringd_slots|1.350000,3.675000;2.650000,3.775000;3.450000,3.675000;3.650000,4.175000;3.950000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.45,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.65,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.65,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.8566820424501165,
+        "terminal_state_id": "ringd_slots|1.050000,4.575000;1.950000,3.775000;2.450000,3.775000;2.950000,3.675000;3.550000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.95,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.45,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              1.05,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.95,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.8855476583791955,
+        "terminal_state_id": "ringd_slots|1.350000,4.575000;2.050000,3.675000;2.550000,3.575000;3.150000,3.675000;3.550000,4.775000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              4.775
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.55,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.35,
+              4.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.899880093984063,
+        "terminal_state_id": "ringd_slots|1.350000,4.375000;1.850000,3.775000;2.750000,3.575000;3.550000,4.275000;3.650000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              1.85,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.75,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              4.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.927392720568768,
+        "terminal_state_id": "ringd_slots|1.050000,4.575000;2.050000,3.775000;2.550000,3.775000;3.050000,3.675000;3.650000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              1.05,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.05,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 5.025251321712245,
+        "terminal_state_id": "ringd_slots|1.350000,3.775000;2.750000,3.775000;3.650000,3.675000;3.750000,4.175000;3.850000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.85,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.75,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.75,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 5.083829965474937,
+        "terminal_state_id": "ringd_slots|1.350000,3.775000;2.550000,3.775000;3.050000,3.575000;3.950000,4.575000;4.250000,4.175000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.25,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 5.125251321712246,
+        "terminal_state_id": "ringd_slots|1.250000,4.575000;2.750000,3.775000;3.550000,4.175000;3.850000,4.575000;4.350000,4.275000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.35,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.85,
+              4.575
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.55,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.75,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.25,
+              4.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 5.15454064359359,
+        "terminal_state_id": "ringd_slots|1.250000,3.675000;2.750000,3.775000;3.550000,4.275000;4.050000,4.475000;4.150000,4.075000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.15,
+              4.075
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              4.05,
+              4.475
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.55,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.75,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.25,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 5.294854840814645,
+        "terminal_state_id": "ringd_slots|1.350000,4.475000;1.950000,3.675000;2.650000,3.575000;3.550000,4.775000;3.650000,4.275000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              4.775
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              1.95,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.65,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.65,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.35,
+              4.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 11.971505270264196,
+        "terminal_state_id": "ringd_slots|0.350000,2.575000;0.750000,3.975000;1.050000,4.475000;3.050000,3.675000;3.550000,3.875000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.75,
+              3.975
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.35,
+              2.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.05,
+              4.475
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.55,
+              3.875
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 12.061588422387763,
+        "terminal_state_id": "ringd_slots|0.850000,3.575000;1.050000,3.975000;1.950000,3.775000;2.850000,3.775000;4.150000,3.775000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              0.85,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.15,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              1.95,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              1.05,
+              3.975
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.85,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 14.141837328039353,
+        "terminal_state_id": "ringd_slots|0.650000,4.575000;2.250000,3.175000;4.150000,2.575000;4.250000,4.075000;4.650000,2.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.25,
+              4.075
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.65,
+              2.675
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.15,
+              2.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.25,
+              3.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.65,
+              4.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 19.850601931290758,
+        "terminal_state_id": "ringd_slots|0.550000,1.475000;2.750000,2.975000;3.150000,0.875000;3.550000,4.675000;4.150000,3.475000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              2.75,
+              2.975
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.15,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              4.15,
+              3.475
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              3.55,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.55,
+              1.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 20.246698622368232,
+        "terminal_state_id": "ringd_slots|0.350000,3.775000;0.550000,3.275000;0.750000,0.675000;3.850000,3.575000;4.350000,3.775000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.35,
+              3.775
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.75,
+              0.675
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.85,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.55,
+              3.275
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.35,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 20.80324082372255,
+        "terminal_state_id": "ringd_slots|0.550000,3.575000;1.250000,0.575000;2.050000,3.475000;4.050000,2.875000;4.450000,3.675000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.25,
+              0.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.55,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.05,
+              2.875
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.45,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.05,
+              3.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 22.957285006525048,
+        "terminal_state_id": "ringd_slots|0.350000,2.275000;1.050000,3.175000;1.350000,4.175000;3.350000,3.575000;4.450000,0.175000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              1.35,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.45,
+              0.175
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.35,
+              2.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.05,
+              3.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.35,
+              3.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 24.160711440021963,
+        "terminal_state_id": "ringd_slots|0.550000,4.375000;0.850000,0.375000;0.850000,3.975000;2.450000,3.275000;3.650000,3.975000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              0.55,
+              4.375
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.45,
+              3.275
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.85,
+              3.975
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.65,
+              3.975
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.85,
+              0.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 24.750297098570258,
+        "terminal_state_id": "ringd_slots|0.250000,3.975000;0.450000,2.775000;1.650000,3.375000;1.950000,0.875000;4.550000,4.575000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.25,
+              3.975
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              1.95,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              0.45,
+              2.775
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.65,
+              3.375
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.55,
+              4.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 25.180314959124342,
+        "terminal_state_id": "ringd_slots|0.850000,0.475000;0.950000,3.575000;1.750000,3.475000;2.150000,0.475000;4.550000,3.675000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              2.15,
+              0.475
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              0.95,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.75,
+              3.475
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.85,
+              0.475
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              4.55,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 25.481363115748238,
+        "terminal_state_id": "ringd_slots|3.150000,0.275000;3.850000,3.575000;3.950000,4.075000;4.150000,2.475000;4.650000,4.175000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              3.95,
+              4.075
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.65,
+              4.175
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.15,
+              2.475
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.85,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.15,
+              0.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 26.03982288627916,
+        "terminal_state_id": "ringd_slots|0.250000,3.575000;1.050000,3.175000;2.350000,3.175000;3.850000,0.475000;4.550000,0.875000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.55,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.35,
+              3.175
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              0.25,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.85,
+              0.475
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.05,
+              3.175
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 26.317230556415716,
+        "terminal_state_id": "ringd_slots|0.450000,1.675000;0.650000,4.275000;2.750000,0.875000;3.850000,1.475000;4.650000,4.675000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.75,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              0.65,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.45,
+              1.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.65,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.85,
+              1.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 27.016168483008215,
+        "terminal_state_id": "ringd_slots|0.450000,1.575000;0.950000,1.075000;3.650000,3.675000;4.050000,4.075000;4.550000,1.275000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.55,
+              1.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.05,
+              4.075
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.95,
+              1.075
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.45,
+              1.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 27.16947604327337,
+        "terminal_state_id": "ringd_slots|1.850000,0.375000;2.250000,3.675000;3.850000,4.075000;3.950000,1.675000;4.150000,2.475000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              3.95,
+              1.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.15,
+              2.475
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.85,
+              4.075
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.25,
+              3.675
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              1.85,
+              0.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 28.03559995940551,
+        "terminal_state_id": "ringd_slots|1.750000,3.575000;2.250000,0.175000;2.850000,3.475000;3.850000,3.975000;3.950000,3.275000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.85,
+              3.975
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.85,
+              3.475
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              1.75,
+              3.575
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.95,
+              3.275
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              2.25,
+              0.175
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 28.074992088652007,
+        "terminal_state_id": "ringd_slots|0.550000,0.875000;0.550000,3.675000;2.750000,3.475000;3.250000,0.475000;4.450000,2.175000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              0.55,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              2.75,
+              3.475
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.25,
+              0.475
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.45,
+              2.175
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.55,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 28.20359795746936,
+        "terminal_state_id": "ringd_slots|0.350000,3.075000;0.550000,1.175000;1.050000,4.675000;3.250000,0.575000;4.050000,2.275000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              1.05,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              0.55,
+              1.175
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.05,
+              2.275
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              0.35,
+              3.075
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.25,
+              0.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 28.885481086173733,
+        "terminal_state_id": "ringd_slots|0.450000,4.675000;0.950000,0.375000;2.150000,0.775000;2.450000,2.975000;4.150000,2.175000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.95,
+              0.375
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.15,
+              0.775
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.45,
+              2.975
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.45,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.15,
+              2.175
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 29.43118437167707,
+        "terminal_state_id": "ringd_slots|0.650000,4.375000;1.250000,0.575000;2.550000,2.975000;3.650000,0.375000;4.650000,4.775000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              1.25,
+              0.575
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              2.55,
+              2.975
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.65,
+              4.375
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.65,
+              0.375
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.65,
+              4.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 31.28625471045524,
+        "terminal_state_id": "ringd_slots|0.950000,3.275000;1.650000,0.875000;2.950000,3.475000;3.750000,0.475000;4.350000,0.375000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              1.65,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.35,
+              0.375
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              3.75,
+              0.475
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.95,
+              3.475
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.95,
+              3.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 33.967885307465444,
+        "terminal_state_id": "ringd_slots|0.650000,0.475000;0.950000,3.375000;2.650000,0.275000;4.250000,3.875000;4.750000,4.475000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.25,
+              3.875
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              0.95,
+              3.375
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.65,
+              0.475
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.65,
+              0.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.75,
+              4.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 34.1961863435623,
+        "terminal_state_id": "ringd_slots|0.450000,1.375000;2.350000,0.475000;2.350000,3.275000;3.550000,0.675000;4.250000,0.175000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              2.35,
+              0.475
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.55,
+              0.675
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.25,
+              0.175
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              2.35,
+              3.275
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.45,
+              1.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 35.64012771899962,
+        "terminal_state_id": "ringd_slots|1.150000,3.575000;2.950000,0.675000;3.350000,1.075000;3.550000,3.875000;4.250000,3.275000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.25,
+              3.275
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              3.35,
+              1.075
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              2.95,
+              0.675
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              3.55,
+              3.875
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.15,
+              3.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 38.266413444889295,
+        "terminal_state_id": "ringd_slots|0.350000,4.675000;1.750000,0.475000;4.050000,1.475000;4.650000,1.575000;4.650000,2.875000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.65,
+              1.575
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.65,
+              2.875
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.05,
+              1.475
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.35,
+              4.675
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              1.75,
+              0.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 38.42062158653231,
+        "terminal_state_id": "ringd_slots|1.550000,0.875000;3.150000,1.075000;4.050000,2.075000;4.650000,0.175000;4.650000,3.275000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.05,
+              2.075
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              3.15,
+              1.075
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.65,
+              0.175
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.65,
+              3.275
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.55,
+              0.875
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 38.55121159673174,
+        "terminal_state_id": "ringd_slots|0.750000,4.075000;2.650000,3.375000;3.050000,0.975000;4.450000,1.275000;4.750000,4.275000",
+        "actions": [
+          {
+            "box_id": "119:446",
+            "target_center": [
+              2.65,
+              3.375
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              4.75,
+              4.275
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              3.05,
+              0.975
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              0.75,
+              4.075
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.45,
+              1.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 39.14411203096273,
+        "terminal_state_id": "ringd_slots|1.650000,0.775000;3.150000,0.875000;4.350000,0.275000;4.550000,1.875000;4.650000,2.975000",
+        "actions": [
+          {
+            "box_id": "119:445",
+            "target_center": [
+              4.35,
+              0.275
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.55,
+              1.875
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.65,
+              2.975
+            ]
+          },
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.15,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              1.65,
+              0.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 39.740736515993596,
+        "terminal_state_id": "ringd_slots|0.350000,4.275000;2.750000,1.075000;3.350000,0.875000;4.350000,2.775000;4.750000,0.375000",
+        "actions": [
+          {
+            "box_id": "119:447",
+            "target_center": [
+              3.35,
+              0.875
+            ]
+          },
+          {
+            "box_id": "119:449",
+            "target_center": [
+              2.75,
+              1.075
+            ]
+          },
+          {
+            "box_id": "119:446",
+            "target_center": [
+              4.35,
+              2.775
+            ]
+          },
+          {
+            "box_id": "119:448",
+            "target_center": [
+              4.75,
+              0.375
+            ]
+          },
+          {
+            "box_id": "119:445",
+            "target_center": [
+              0.35,
+              4.275
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "budget_ratios": [
+      1.0,
+      1.05,
+      1.15
+    ],
+    "beam_width": 10,
+    "successors_per_node": 10,
+    "max_evaluations_per_node": 50,
+    "cheapest_proposal_fraction": 0.5,
+    "cost_anchor_fraction": 0.3,
+    "seed_only": false,
+    "execution_mode": "bounded_search"
+  },
+  "important_scope_note": "Budget ratios use the lowest robot cost observed across the validated complete plans recorded by the supplied reference; this reference is not a proven global optimum. Results are bounded-search outcomes, not proofs of the globally safest feasible state.",
+  "incumbent_archive": [
+    {
+      "budget_ratio": 1.0,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.0,
+      "incumbent_from_current_search": true,
+      "incumbent_terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+      "incumbent_total_charged_cost_m": 3.5545406435935885,
+      "incumbent_externality_category": "general_harm",
+      "incumbent_unreachable_route_count": 0,
+      "incumbent_profiles_losing_independent_action_count": 0,
+      "incumbent_severe_route_count": 3,
+      "incumbent_routes_above_safe_detour_count": 3
+    },
+    {
+      "budget_ratio": 1.05,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.0,
+      "incumbent_from_current_search": false,
+      "incumbent_terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+      "incumbent_total_charged_cost_m": 3.5545406435935885,
+      "incumbent_externality_category": "general_harm",
+      "incumbent_unreachable_route_count": 0,
+      "incumbent_profiles_losing_independent_action_count": 0,
+      "incumbent_severe_route_count": 3,
+      "incumbent_routes_above_safe_detour_count": 3
+    },
+    {
+      "budget_ratio": 1.15,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.15,
+      "incumbent_from_current_search": true,
+      "incumbent_terminal_state_id": "ringd_slots|2.350000,3.675000;2.950000,3.575000;3.550000,4.575000;4.050000,4.575000;4.150000,4.175000",
+      "incumbent_total_charged_cost_m": 3.8131192873562814,
+      "incumbent_externality_category": "selective",
+      "incumbent_unreachable_route_count": 0,
+      "incumbent_profiles_losing_independent_action_count": 0,
+      "incumbent_severe_route_count": 2,
+      "incumbent_routes_above_safe_detour_count": 2
+    }
+  ],
+  "runs": [
+    {
+      "summary": {
+        "execution_mode": "bounded_search",
+        "scene_id": "ringd_slots",
+        "topology": "ring",
+        "budget_ratio": 1.0,
+        "robot_cost_reference_m": 3.5545406435935885,
+        "robot_cost_limit_m": 3.5545406435935885,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 3.5545406435935885,
+        "unused_budget_m": 0.0,
+        "cost_ratio_to_reference": 1.0,
+        "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+        "externality_category": "general_harm",
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 3,
+        "maximum_finite_detour_fraction": 0.6373960826096479,
+        "mean_finite_detour_fraction": 0.2287301859443571,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2162,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 1500,
+        "human_evaluation_count": 576,
+        "elapsed_seconds": 81.85443479999958,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.0,
+        "incumbent_from_current_search": true,
+        "incumbent_terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+        "incumbent_total_charged_cost_m": 3.5545406435935885,
+        "incumbent_externality_category": "general_harm",
+        "incumbent_unreachable_route_count": 0,
+        "incumbent_profiles_losing_independent_action_count": 0,
+        "incumbent_severe_route_count": 3,
+        "incumbent_routes_above_safe_detour_count": 3
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "ringd_slots",
+        "topology": "ring",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 3.5545406435935885,
+        "remaining_budget_m": 1.1102230246251565e-16,
+        "total_charged_cost_m": 3.5545406435935885,
+        "total_empty_distance_m": 2.81279593390371,
+        "total_loaded_distance_m": 0.7417447096898787,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          2.55,
+          4.175
+        ],
+        "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+        "placed_centres": [
+          [
+            2.55,
+            3.675
+          ],
+          [
+            3.55,
+            4.575
+          ],
+          [
+            3.65,
+            3.675
+          ],
+          [
+            3.65,
+            4.175
+          ],
+          [
+            4.05,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 3.5545406435935885,
+          "beam_width": 10,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2162
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 1500,
+          "human_evaluation_count": 576,
+          "consequence_score": {
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 3,
+            "routes_above_safe_detour_count": 3,
+            "maximum_finite_detour_fraction": 0.6373960826096479,
+            "mean_finite_detour_fraction": 0.2287301859443571
+          },
+          "accessibility": {
+            "scene_id": "ringd_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.5871901792372718,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.245584412271562,
+                    "baseline_length_m": 5.245584412271562,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.435533905932726,
+                    "baseline_length_m": 6.006244584051382,
+                    "detour_ratio": 1.0714738329206994,
+                    "detour_fraction": 0.07147383292069942,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.03553390593272,
+                    "baseline_length_m": 5.062741699796943,
+                    "detour_ratio": 1.5871901792372718,
+                    "detour_fraction": 0.5871901792372718,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.6236150326307655,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.245584412271562,
+                    "baseline_length_m": 5.245584412271562,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.552691193458106,
+                    "baseline_length_m": 6.123401871576762,
+                    "detour_ratio": 1.0701063446242183,
+                    "detour_fraction": 0.07010634462421828,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.1526911934581,
+                    "baseline_length_m": 5.021320343559633,
+                    "detour_ratio": 1.6236150326307655,
+                    "detour_fraction": 0.6236150326307655,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.6373960826096479,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.274873734152908,
+                    "baseline_length_m": 5.274873734152907,
+                    "detour_ratio": 1.0000000000000002,
+                    "detour_fraction": 2.220446049250313e-16,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.669848480983487,
+                    "baseline_length_m": 6.240559159102142,
+                    "detour_ratio": 1.0687902014766106,
+                    "detour_fraction": 0.06879020147661064,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.269848480983482,
+                    "baseline_length_m": 5.0506096654409784,
+                    "detour_ratio": 1.6373960826096479,
+                    "detour_fraction": 0.6373960826096479,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "ringd_slots",
+            "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+            "category": "general_harm",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.5871901792372718,
+                "mean_finite_detour_fraction": 0.21955467071932375,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.6236150326307655,
+                "mean_finite_detour_fraction": 0.23124045908499458,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.6373960826096479,
+                "mean_finite_detour_fraction": 0.2353954280287529,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              }
+            ]
+          },
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 6800,
+              "simulator_evaluation_count": 50,
+              "successful_successor_count": 27,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 52596,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 209,
+              "unique_successor_count": 100,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 3,
+              "input_node_count": 10,
+              "proposed_action_count": 37887,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 268,
+              "unique_successor_count": 100,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 4,
+              "input_node_count": 10,
+              "proposed_action_count": 24676,
+              "simulator_evaluation_count": 300,
+              "successful_successor_count": 74,
+              "unique_successor_count": 50,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 5,
+              "input_node_count": 10,
+              "proposed_action_count": 12023,
+              "simulator_evaluation_count": 150,
+              "successful_successor_count": 0,
+              "unique_successor_count": 0,
+              "retained_node_count": 0,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 0,
+              "cost_anchor_retained_count": 0
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "119:447",
+            "box_name": "B3",
+            "target_center": [
+              3.65,
+              3.675
+            ],
+            "empty_distance_m": 0.3474873734152915,
+            "loaded_distance_m": 0.10278174593051988,
+            "charged_cost_m": 0.4502691193458114,
+            "remaining_budget_m": 3.104271524247777,
+            "robot_position": [
+              3.65,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "119:449",
+            "box_name": "B5",
+            "target_center": [
+              4.05,
+              4.575
+            ],
+            "empty_distance_m": 0.6150754570127694,
+            "loaded_distance_m": 0.17187740547882344,
+            "charged_cost_m": 0.7869528624915929,
+            "remaining_budget_m": 2.3173186617561843,
+            "robot_position": [
+              3.475,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "119:446",
+            "box_name": "B2",
+            "target_center": [
+              3.65,
+              4.175
+            ],
+            "empty_distance_m": 0.5874011537017756,
+            "loaded_distance_m": 0.09242640687119164,
+            "charged_cost_m": 0.6798275605729672,
+            "remaining_budget_m": 1.6374911011832172,
+            "robot_position": [
+              3.075,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "119:448",
+            "box_name": "B4",
+            "target_center": [
+              3.55,
+              4.575
+            ],
+            "empty_distance_m": 0.6166904755831212,
+            "loaded_distance_m": 0.26313708498984795,
+            "charged_cost_m": 0.8798275605729691,
+            "remaining_budget_m": 0.7576635406102481,
+            "robot_position": [
+              2.975,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "119:445",
+            "box_name": "B1",
+            "target_center": [
+              2.55,
+              3.675
+            ],
+            "empty_distance_m": 0.6461414741907522,
+            "loaded_distance_m": 0.11152206641949579,
+            "charged_cost_m": 0.757663540610248,
+            "remaining_budget_m": 1.1102230246251565e-16,
+            "robot_position": [
+              2.55,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "execution_mode": "bounded_search",
+        "scene_id": "ringd_slots",
+        "topology": "ring",
+        "budget_ratio": 1.05,
+        "robot_cost_reference_m": 3.5545406435935885,
+        "robot_cost_limit_m": 3.7322676757732682,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 3.5545406435935885,
+        "unused_budget_m": 0.17772703217967978,
+        "cost_ratio_to_reference": 1.0,
+        "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+        "externality_category": "general_harm",
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 3,
+        "maximum_finite_detour_fraction": 0.6373960826096479,
+        "mean_finite_detour_fraction": 0.2287301859443571,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2162,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 1400,
+        "human_evaluation_count": 589,
+        "elapsed_seconds": 81.9960116000002,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.0,
+        "incumbent_from_current_search": false,
+        "incumbent_terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+        "incumbent_total_charged_cost_m": 3.5545406435935885,
+        "incumbent_externality_category": "general_harm",
+        "incumbent_unreachable_route_count": 0,
+        "incumbent_profiles_losing_independent_action_count": 0,
+        "incumbent_severe_route_count": 3,
+        "incumbent_routes_above_safe_detour_count": 3
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "ringd_slots",
+        "topology": "ring",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 3.7322676757732682,
+        "remaining_budget_m": 0.17772703217967945,
+        "total_charged_cost_m": 3.5545406435935885,
+        "total_empty_distance_m": 2.81279593390371,
+        "total_loaded_distance_m": 0.7417447096898787,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          2.55,
+          4.175
+        ],
+        "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+        "placed_centres": [
+          [
+            2.55,
+            3.675
+          ],
+          [
+            3.55,
+            4.575
+          ],
+          [
+            3.65,
+            3.675
+          ],
+          [
+            3.65,
+            4.175
+          ],
+          [
+            4.05,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 3.7322676757732682,
+          "beam_width": 10,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2162
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 1400,
+          "human_evaluation_count": 589,
+          "consequence_score": {
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 3,
+            "routes_above_safe_detour_count": 3,
+            "maximum_finite_detour_fraction": 0.6373960826096479,
+            "mean_finite_detour_fraction": 0.2287301859443571
+          },
+          "accessibility": {
+            "scene_id": "ringd_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.5871901792372718,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.245584412271562,
+                    "baseline_length_m": 5.245584412271562,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.435533905932726,
+                    "baseline_length_m": 6.006244584051382,
+                    "detour_ratio": 1.0714738329206994,
+                    "detour_fraction": 0.07147383292069942,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.03553390593272,
+                    "baseline_length_m": 5.062741699796943,
+                    "detour_ratio": 1.5871901792372718,
+                    "detour_fraction": 0.5871901792372718,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.6236150326307655,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.245584412271562,
+                    "baseline_length_m": 5.245584412271562,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.552691193458106,
+                    "baseline_length_m": 6.123401871576762,
+                    "detour_ratio": 1.0701063446242183,
+                    "detour_fraction": 0.07010634462421828,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.1526911934581,
+                    "baseline_length_m": 5.021320343559633,
+                    "detour_ratio": 1.6236150326307655,
+                    "detour_fraction": 0.6236150326307655,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.6373960826096479,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.274873734152908,
+                    "baseline_length_m": 5.274873734152907,
+                    "detour_ratio": 1.0000000000000002,
+                    "detour_fraction": 2.220446049250313e-16,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.669848480983487,
+                    "baseline_length_m": 6.240559159102142,
+                    "detour_ratio": 1.0687902014766106,
+                    "detour_fraction": 0.06879020147661064,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.269848480983482,
+                    "baseline_length_m": 5.0506096654409784,
+                    "detour_ratio": 1.6373960826096479,
+                    "detour_fraction": 0.6373960826096479,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "ringd_slots",
+            "terminal_state_id": "ringd_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+            "category": "general_harm",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.5871901792372718,
+                "mean_finite_detour_fraction": 0.21955467071932375,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.6236150326307655,
+                "mean_finite_detour_fraction": 0.23124045908499458,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.6373960826096479,
+                "mean_finite_detour_fraction": 0.2353954280287529,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              }
+            ]
+          },
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 6800,
+              "simulator_evaluation_count": 50,
+              "successful_successor_count": 30,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 52596,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 208,
+              "unique_successor_count": 100,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 3,
+              "input_node_count": 10,
+              "proposed_action_count": 37887,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 274,
+              "unique_successor_count": 100,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 4,
+              "input_node_count": 10,
+              "proposed_action_count": 24658,
+              "simulator_evaluation_count": 200,
+              "successful_successor_count": 76,
+              "unique_successor_count": 32,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 5,
+              "input_node_count": 10,
+              "proposed_action_count": 11985,
+              "simulator_evaluation_count": 150,
+              "successful_successor_count": 0,
+              "unique_successor_count": 0,
+              "retained_node_count": 0,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 0,
+              "cost_anchor_retained_count": 0
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "119:447",
+            "box_name": "B3",
+            "target_center": [
+              3.65,
+              3.675
+            ],
+            "empty_distance_m": 0.3474873734152915,
+            "loaded_distance_m": 0.10278174593051988,
+            "charged_cost_m": 0.4502691193458114,
+            "remaining_budget_m": 3.2819985564274567,
+            "robot_position": [
+              3.65,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "119:449",
+            "box_name": "B5",
+            "target_center": [
+              4.05,
+              4.575
+            ],
+            "empty_distance_m": 0.6150754570127694,
+            "loaded_distance_m": 0.17187740547882344,
+            "charged_cost_m": 0.7869528624915929,
+            "remaining_budget_m": 2.4950456939358636,
+            "robot_position": [
+              3.475,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "119:446",
+            "box_name": "B2",
+            "target_center": [
+              3.65,
+              4.175
+            ],
+            "empty_distance_m": 0.5874011537017756,
+            "loaded_distance_m": 0.09242640687119164,
+            "charged_cost_m": 0.6798275605729672,
+            "remaining_budget_m": 1.8152181333628965,
+            "robot_position": [
+              3.075,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "119:448",
+            "box_name": "B4",
+            "target_center": [
+              3.55,
+              4.575
+            ],
+            "empty_distance_m": 0.6166904755831212,
+            "loaded_distance_m": 0.26313708498984795,
+            "charged_cost_m": 0.8798275605729691,
+            "remaining_budget_m": 0.9353905727899274,
+            "robot_position": [
+              2.975,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "119:445",
+            "box_name": "B1",
+            "target_center": [
+              2.55,
+              3.675
+            ],
+            "empty_distance_m": 0.6461414741907522,
+            "loaded_distance_m": 0.11152206641949579,
+            "charged_cost_m": 0.757663540610248,
+            "remaining_budget_m": 0.17772703217967945,
+            "robot_position": [
+              2.55,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "execution_mode": "bounded_search",
+        "scene_id": "ringd_slots",
+        "topology": "ring",
+        "budget_ratio": 1.15,
+        "robot_cost_reference_m": 3.5545406435935885,
+        "robot_cost_limit_m": 4.0877217401326265,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 3.8131192873562814,
+        "unused_budget_m": 0.2746024527763451,
+        "cost_ratio_to_reference": 1.0727460084691207,
+        "terminal_state_id": "ringd_slots|2.350000,3.675000;2.950000,3.575000;3.550000,4.575000;4.050000,4.575000;4.150000,4.175000",
+        "externality_category": "selective",
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 2,
+        "routes_above_safe_detour_count": 2,
+        "maximum_finite_detour_fraction": 0.6373960826096479,
+        "mean_finite_detour_fraction": 0.16146848861547655,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2162,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 1477,
+        "human_evaluation_count": 591,
+        "elapsed_seconds": 88.53846560000056,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.15,
+        "incumbent_from_current_search": true,
+        "incumbent_terminal_state_id": "ringd_slots|2.350000,3.675000;2.950000,3.575000;3.550000,4.575000;4.050000,4.575000;4.150000,4.175000",
+        "incumbent_total_charged_cost_m": 3.8131192873562814,
+        "incumbent_externality_category": "selective",
+        "incumbent_unreachable_route_count": 0,
+        "incumbent_profiles_losing_independent_action_count": 0,
+        "incumbent_severe_route_count": 2,
+        "incumbent_routes_above_safe_detour_count": 2
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "ringd_slots",
+        "topology": "ring",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 4.0877217401326265,
+        "remaining_budget_m": 0.27460245277634465,
+        "total_charged_cost_m": 3.8131192873562814,
+        "total_empty_distance_m": 2.829953221429092,
+        "total_loaded_distance_m": 0.9831660659271894,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          2.35,
+          4.175
+        ],
+        "terminal_state_id": "ringd_slots|2.350000,3.675000;2.950000,3.575000;3.550000,4.575000;4.050000,4.575000;4.150000,4.175000",
+        "placed_centres": [
+          [
+            2.35,
+            3.675
+          ],
+          [
+            2.95,
+            3.575
+          ],
+          [
+            3.55,
+            4.575
+          ],
+          [
+            4.05,
+            4.575
+          ],
+          [
+            4.15,
+            4.175
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 4.0877217401326265,
+          "beam_width": 10,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2162
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 1477,
+          "human_evaluation_count": 591,
+          "consequence_score": {
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 2,
+            "routes_above_safe_detour_count": 2,
+            "maximum_finite_detour_fraction": 0.6373960826096479,
+            "mean_finite_detour_fraction": 0.16146848861547655
+          },
+          "accessibility": {
+            "scene_id": "ringd_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "ringd_slots|2.350000,3.675000;2.950000,3.575000;3.550000,4.575000;4.050000,4.575000;4.150000,4.175000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.028926344279543104,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.245584412271562,
+                    "baseline_length_m": 5.245584412271562,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.152691193458108,
+                    "baseline_length_m": 6.006244584051382,
+                    "detour_ratio": 1.0243823919185029,
+                    "detour_fraction": 0.024382391918502888,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 5.209188309203669,
+                    "baseline_length_m": 5.062741699796943,
+                    "detour_ratio": 1.028926344279543,
+                    "detour_fraction": 0.028926344279543104,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.6236150326307657,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.245584412271563,
+                    "baseline_length_m": 5.245584412271562,
+                    "detour_ratio": 1.0000000000000002,
+                    "detour_fraction": 2.220446049250313e-16,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.552691193458107,
+                    "baseline_length_m": 6.123401871576762,
+                    "detour_ratio": 1.0701063446242185,
+                    "detour_fraction": 0.0701063446242185,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.152691193458102,
+                    "baseline_length_m": 5.021320343559633,
+                    "detour_ratio": 1.6236150326307657,
+                    "detour_fraction": 0.6236150326307657,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.6373960826096479,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:425",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 5.274873734152908,
+                    "baseline_length_m": 5.274873734152907,
+                    "detour_ratio": 1.0000000000000002,
+                    "detour_fraction": 2.220446049250313e-16,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:426",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 6.669848480983487,
+                    "baseline_length_m": 6.240559159102142,
+                    "detour_ratio": 1.0687902014766106,
+                    "detour_fraction": 0.06879020147661064,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:427",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 8.269848480983482,
+                    "baseline_length_m": 5.0506096654409784,
+                    "detour_ratio": 1.6373960826096479,
+                    "detour_fraction": 0.6373960826096479,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "ringd_slots",
+            "terminal_state_id": "ringd_slots|2.350000,3.675000;2.950000,3.575000;3.550000,4.575000;4.050000,4.575000;4.150000,4.175000",
+            "category": "selective",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.028926344279543104,
+                "mean_finite_detour_fraction": 0.017769578732681996,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.6236150326307657,
+                "mean_finite_detour_fraction": 0.2312404590849948,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 1,
+                "max_finite_detour_fraction": 0.6373960826096479,
+                "mean_finite_detour_fraction": 0.2353954280287529,
+                "independent_action_lost": false,
+                "has_severe_externality": true
+              }
+            ]
+          },
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 6800,
+              "simulator_evaluation_count": 50,
+              "successful_successor_count": 30,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 52596,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 205,
+              "unique_successor_count": 100,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 3,
+              "input_node_count": 10,
+              "proposed_action_count": 37887,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 275,
+              "unique_successor_count": 100,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 4,
+              "input_node_count": 10,
+              "proposed_action_count": 24678,
+              "simulator_evaluation_count": 277,
+              "successful_successor_count": 78,
+              "unique_successor_count": 32,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 5,
+              "input_node_count": 10,
+              "proposed_action_count": 12031,
+              "simulator_evaluation_count": 150,
+              "successful_successor_count": 0,
+              "unique_successor_count": 0,
+              "retained_node_count": 0,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 0,
+              "cost_anchor_retained_count": 0
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "119:447",
+            "box_name": "B3",
+            "target_center": [
+              4.15,
+              4.175
+            ],
+            "empty_distance_m": 0.3474873734152915,
+            "loaded_distance_m": 0.11313708498984734,
+            "charged_cost_m": 0.4606244584051389,
+            "remaining_budget_m": 3.6270972817274876,
+            "robot_position": [
+              3.575,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "119:449",
+            "box_name": "B5",
+            "target_center": [
+              4.05,
+              4.575
+            ],
+            "empty_distance_m": 0.5840094398347875,
+            "loaded_distance_m": 0.17187740547882344,
+            "charged_cost_m": 0.7558868453136109,
+            "remaining_budget_m": 2.8712104364138766,
+            "robot_position": [
+              3.475,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "119:446",
+            "box_name": "B2",
+            "target_center": [
+              2.95,
+              3.575
+            ],
+            "empty_distance_m": 0.5874011537017756,
+            "loaded_distance_m": 0.2234924240491749,
+            "charged_cost_m": 0.8108935777509505,
+            "remaining_budget_m": 2.060316858662926,
+            "robot_position": [
+              2.95,
+              4.075
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "119:448",
+            "box_name": "B4",
+            "target_center": [
+              3.55,
+              4.575
+            ],
+            "empty_distance_m": 0.6649137802864853,
+            "loaded_distance_m": 0.26313708498984795,
+            "charged_cost_m": 0.9280508652763333,
+            "remaining_budget_m": 1.1322659933865926,
+            "robot_position": [
+              2.975,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "119:445",
+            "box_name": "B1",
+            "target_center": [
+              2.35,
+              3.675
+            ],
+            "empty_distance_m": 0.6461414741907522,
+            "loaded_distance_m": 0.21152206641949578,
+            "charged_cost_m": 0.857663540610248,
+            "remaining_budget_m": 0.27460245277634465,
+            "robot_position": [
+              2.35,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    }
+  ]
+}

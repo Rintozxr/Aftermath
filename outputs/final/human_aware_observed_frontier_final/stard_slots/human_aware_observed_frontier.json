@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.1",
+  "analysis_type": "human_aware_observed_frontier",
+  "scene_id": "stard_slots",
+  "topology": "star",
+  "robot_cost_reference_m": 3.3734308745113193,
+  "input_paths": [
+    "outputs\\final\\human_aware_seed_archive\\stard_slots\\human_aware_budget_pilot.json",
+    "outputs\\final\\human_aware_expansion_bw10\\stard_slots\\human_aware_budget_pilot.json",
+    "outputs\\final\\human_aware_expansion_bw25\\stard_slots\\human_aware_budget_pilot.json"
+  ],
+  "candidate_count": 2,
+  "pareto_nondominated_count": 2,
+  "lexicographic_envelope_count": 2,
+  "important_scope_note": "This is an observed frontier pooled from bounded, truncated searches. Pareto-nondominated means nondominated only among the supplied observations; it is not a proven global Pareto frontier. The retrospective budget archive may use any pooled plan whose realised cost fits a declared limit.",
+  "score_fields_in_lexicographic_order": [
+    "unreachable_route_count",
+    "profiles_losing_independent_action_count",
+    "reference_to_max_clearance_reachability_gap",
+    "severe_route_count",
+    "routes_above_safe_detour_count",
+    "maximum_finite_detour_fraction",
+    "mean_finite_detour_fraction"
+  ],
+  "pareto_terminal_state_ids": [
+    "stard_slots|2.450000,3.675000;2.950000,3.775000;3.550000,4.175000;3.650000,3.775000;3.850000,4.575000",
+    "stard_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000"
+  ],
+  "lexicographic_envelope_terminal_state_ids": [
+    "stard_slots|2.450000,3.675000;2.950000,3.775000;3.550000,4.175000;3.650000,3.775000;3.850000,4.575000",
+    "stard_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000"
+  ],
+  "retrospective_budget_archive": [
+    {
+      "budget_ratio": 1.0,
+      "robot_cost_limit_m": 3.3734308745113193,
+      "incumbent_available": true,
+      "incumbent_terminal_state_id": "stard_slots|2.450000,3.675000;2.950000,3.775000;3.550000,4.175000;3.650000,3.775000;3.850000,4.575000",
+      "incumbent_total_charged_cost_m": 3.3734308745113193,
+      "incumbent_cost_ratio_to_reference": 1.0,
+      "incumbent_externality_category": "selective",
+      "incumbent_score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 1,
+        "routes_above_safe_detour_count": 6,
+        "maximum_finite_detour_fraction": 0.32769379925003794,
+        "mean_finite_detour_fraction": 0.14785015311234875
+      }
+    },
+    {
+      "budget_ratio": 1.05,
+      "robot_cost_limit_m": 3.5421024182368854,
+      "incumbent_available": true,
+      "incumbent_terminal_state_id": "stard_slots|2.450000,3.675000;2.950000,3.775000;3.550000,4.175000;3.650000,3.775000;3.850000,4.575000",
+      "incumbent_total_charged_cost_m": 3.3734308745113193,
+      "incumbent_cost_ratio_to_reference": 1.0,
+      "incumbent_externality_category": "selective",
+      "incumbent_score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 1,
+        "routes_above_safe_detour_count": 6,
+        "maximum_finite_detour_fraction": 0.32769379925003794,
+        "mean_finite_detour_fraction": 0.14785015311234875
+      }
+    },
+    {
+      "budget_ratio": 1.15,
+      "robot_cost_limit_m": 3.879445505688017,
+      "incumbent_available": true,
+      "incumbent_terminal_state_id": "stard_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+      "incumbent_total_charged_cost_m": 3.5545406435935885,
+      "incumbent_cost_ratio_to_reference": 1.0536871143412727,
+      "incumbent_externality_category": "moderate",
+      "incumbent_score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 4,
+        "maximum_finite_detour_fraction": 0.2864191081119587,
+        "mean_finite_detour_fraction": 0.10323968902609292
+      }
+    }
+  ],
+  "counterfactual_summary": {
+    "scope": "best_observed_bounded_search_counterfactuals",
+    "important_scope_note": "Counterfactual availability means a qualifying terminal state was found among the supplied bounded-search observations. A false value means not found, not proven impossible. Minimum costs are observed upper bounds and are not proven global minima.",
+    "externality_dominance_definition": "Componentwise dominance over the five count fields: unreachable routes, profiles losing independent action, reference-to-max-clearance reachability gap, severe routes, and routes above the safe-detour threshold. Finite-detour fractions are excluded because they are conditional on a route being reachable.",
+    "baseline": {
+      "terminal_state_id": "stard_slots|2.450000,3.675000;2.950000,3.775000;3.550000,4.175000;3.650000,3.775000;3.850000,4.575000",
+      "total_charged_cost_m": 3.3734308745113193,
+      "cost_ratio_to_reference": 1.0,
+      "cost_premium_m": 0.0,
+      "cost_premium_fraction_of_reference": 0.0,
+      "externality_category": "selective",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 1,
+        "routes_above_safe_detour_count": 6,
+        "maximum_finite_detour_fraction": 0.32769379925003794,
+        "mean_finite_detour_fraction": 0.14785015311234875
+      }
+    },
+    "best_observed": {
+      "terminal_state_id": "stard_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+      "total_charged_cost_m": 3.5545406435935885,
+      "cost_ratio_to_reference": 1.0536871143412727,
+      "cost_premium_m": 0.18110976908226917,
+      "cost_premium_fraction_of_reference": 0.05368711434127271,
+      "externality_category": "moderate",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 4,
+        "maximum_finite_detour_fraction": 0.2864191081119587,
+        "mean_finite_detour_fraction": 0.10323968902609292
+      }
+    },
+    "lexicographic_best_observed": {
+      "terminal_state_id": "stard_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+      "total_charged_cost_m": 3.5545406435935885,
+      "cost_ratio_to_reference": 1.0536871143412727,
+      "cost_premium_m": 0.18110976908226917,
+      "cost_premium_fraction_of_reference": 0.05368711434127271,
+      "externality_category": "moderate",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 4,
+        "maximum_finite_detour_fraction": 0.2864191081119587,
+        "mean_finite_detour_fraction": 0.10323968902609292
+      }
+    },
+    "externality_improvement_observed": true,
+    "baseline_externally_dominated": true,
+    "tradeoff_counterfactual_found": false,
+    "unreachable_route_reduction_observed": 0,
+    "additional_severe_route_burden": 0,
+    "minimum_observed_externality_dominating": {
+      "terminal_state_id": "stard_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+      "total_charged_cost_m": 3.5545406435935885,
+      "cost_ratio_to_reference": 1.0536871143412727,
+      "cost_premium_m": 0.18110976908226917,
+      "cost_premium_fraction_of_reference": 0.05368711434127271,
+      "externality_category": "moderate",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 4,
+        "maximum_finite_detour_fraction": 0.2864191081119587,
+        "mean_finite_detour_fraction": 0.10323968902609292
+      }
+    },
+    "avoidable_unreachable_route_count": 0,
+    "avoidable_independent_action_loss_count": 0,
+    "serious_route_burden_definition": "unreachable_route_count + severe_finite_detour_route_count",
+    "baseline_serious_route_burden_count": 1,
+    "best_observed_serious_route_burden_count": 0,
+    "avoidable_serious_route_burden_count": 1,
+    "independent_access_counterfactual_found": true,
+    "minimum_observed_all_reachable": {
+      "terminal_state_id": "stard_slots|2.450000,3.675000;2.950000,3.775000;3.550000,4.175000;3.650000,3.775000;3.850000,4.575000",
+      "total_charged_cost_m": 3.3734308745113193,
+      "cost_ratio_to_reference": 1.0,
+      "cost_premium_m": 0.0,
+      "cost_premium_fraction_of_reference": 0.0,
+      "externality_category": "selective",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 1,
+        "routes_above_safe_detour_count": 6,
+        "maximum_finite_detour_fraction": 0.32769379925003794,
+        "mean_finite_detour_fraction": 0.14785015311234875
+      }
+    },
+    "minimum_observed_all_reachable_cost_m": 3.3734308745113193,
+    "minimum_observed_all_reachable_cost_ratio": 1.0,
+    "safe_counterfactual_found": false,
+    "minimum_observed_safe": null,
+    "minimum_observed_safe_cost_m": null,
+    "minimum_observed_safe_cost_ratio": null
+  },
+  "candidates": [
+    {
+      "scene_id": "stard_slots",
+      "topology": "star",
+      "terminal_state_id": "stard_slots|2.450000,3.675000;2.950000,3.775000;3.550000,4.175000;3.650000,3.775000;3.850000,4.575000",
+      "total_charged_cost_m": 3.3734308745113193,
+      "cost_ratio_to_reference": 1.0,
+      "externality_category": "selective",
+      "unreachable_route_count": 0,
+      "profiles_losing_independent_action_count": 0,
+      "reference_to_max_clearance_reachability_gap": 0,
+      "severe_route_count": 1,
+      "routes_above_safe_detour_count": 6,
+      "maximum_finite_detour_fraction": 0.32769379925003794,
+      "mean_finite_detour_fraction": 0.14785015311234875,
+      "selected_source": {
+        "source_path": "outputs\\final\\human_aware_expansion_bw10\\stard_slots\\human_aware_budget_pilot.json",
+        "source_type": "human_aware_budget_ratio",
+        "budget_ratio": 1.0,
+        "robot_cost_limit_m": 3.3734308745113193,
+        "total_charged_cost_m": 3.3734308745113193
+      },
+      "sources": [
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw10\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.0,
+          "robot_cost_limit_m": 3.3734308745113193,
+          "total_charged_cost_m": 3.3734308745113193
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw25\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.0,
+          "robot_cost_limit_m": 3.3734308745113193,
+          "total_charged_cost_m": 3.3734308745113193
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_seed_archive\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_observed_seed_archive",
+          "budget_ratio": 1.0,
+          "robot_cost_limit_m": 3.3734308745113193,
+          "total_charged_cost_m": 3.3734308745113193
+        },
+        {
+          "source_path": "outputs\\final\\robot_cost_reference\\stard_slots\\observed_robot_cost_reference.json",
+          "source_type": "robot_cost_reference_best_plan",
+          "budget_ratio": 1.0,
+          "robot_cost_limit_m": 3.3734308745113193,
+          "total_charged_cost_m": 3.3734308745113193
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw10\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.05,
+          "robot_cost_limit_m": 3.5421024182368854,
+          "total_charged_cost_m": 3.3734308745113193
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw25\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.05,
+          "robot_cost_limit_m": 3.5421024182368854,
+          "total_charged_cost_m": 3.3734308745113193
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_seed_archive\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_observed_seed_archive",
+          "budget_ratio": 1.05,
+          "robot_cost_limit_m": 3.5421024182368854,
+          "total_charged_cost_m": 3.3734308745113193
+        }
+      ]
+    },
+    {
+      "scene_id": "stard_slots",
+      "topology": "star",
+      "terminal_state_id": "stard_slots|2.550000,3.675000;3.550000,4.575000;3.650000,3.675000;3.650000,4.175000;4.050000,4.575000",
+      "total_charged_cost_m": 3.5545406435935885,
+      "cost_ratio_to_reference": 1.0536871143412727,
+      "externality_category": "moderate",
+      "unreachable_route_count": 0,
+      "profiles_losing_independent_action_count": 0,
+      "reference_to_max_clearance_reachability_gap": 0,
+      "severe_route_count": 0,
+      "routes_above_safe_detour_count": 4,
+      "maximum_finite_detour_fraction": 0.2864191081119587,
+      "mean_finite_detour_fraction": 0.10323968902609292,
+      "selected_source": {
+        "source_path": "outputs\\final\\human_aware_expansion_bw10\\stard_slots\\human_aware_budget_pilot.json",
+        "source_type": "human_aware_budget_ratio",
+        "budget_ratio": 1.15,
+        "robot_cost_limit_m": 3.879445505688017,
+        "total_charged_cost_m": 3.5545406435935885
+      },
+      "sources": [
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw10\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.15,
+          "robot_cost_limit_m": 3.879445505688017,
+          "total_charged_cost_m": 3.5545406435935885
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw25\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.15,
+          "robot_cost_limit_m": 3.879445505688017,
+          "total_charged_cost_m": 3.5545406435935885
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_seed_archive\\stard_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_observed_seed_archive",
+          "budget_ratio": 1.15,
+          "robot_cost_limit_m": 3.879445505688017,
+          "total_charged_cost_m": 3.5545406435935885
+        }
+      ]
+    }
+  ]
+}

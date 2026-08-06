@@ -1,0 +1,122 @@
+﻿[
+    {
+        "file_name":  "lineara_slots.json",
+        "size_bytes":  54351,
+        "sha256":  "01DC7B71FAF14B7EE536C8A593B1BAEA0C636894B62DC7450780CAA0E90FE032",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "linearb_slots.json",
+        "size_bytes":  56363,
+        "sha256":  "B76C26AA7881B2F09A0D1E6B9BC45AD65F766B3E24E59EBB8D2765A470575175",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "linearc_slots.json",
+        "size_bytes":  56118,
+        "sha256":  "760B7DAD159CA67603B05E7B68575D5D67EFE0AB791DDC2F0369473ABBE353C0",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "lineard_slots.json",
+        "size_bytes":  58161,
+        "sha256":  "03DB8D812587B7B33CD71AB5C6ADC7AF774E0668B038A30673B218E4B99B15D7",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "lineare_slots.json",
+        "size_bytes":  58235,
+        "sha256":  "8C8F4F8DC521D493562C942B964DFA58E826C044C4075BD9E00F0C638BA4976B",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "ringa_slots.json",
+        "size_bytes":  54616,
+        "sha256":  "31A175556C527D4EF3ECF5CD7EC23F27BEAEDDD32C03721A7C11A755D8E7D468",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "ringb_slots.json",
+        "size_bytes":  56245,
+        "sha256":  "C980F2E68D86ED40DB816E3C31C3ABA36F7392A941C02C4639A2F93F71E33CAB",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "ringc_slots.json",
+        "size_bytes":  56145,
+        "sha256":  "57EF1DF15C4B1E6099FC27CD87113F4F54D07D0D8737E6741858A2FCF10B3795",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "ringd_slots.json",
+        "size_bytes":  58153,
+        "sha256":  "2CFC7F9DA20F79F3ED9664A09FF71FBADA7142F32A93594A294178F1495D6C29",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "ringe_slots.json",
+        "size_bytes":  58323,
+        "sha256":  "D95B941AD275A9502FA02502488B709A2910D7C7EBC5790626EE3CA82EE355F9",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "stara_slots.json",
+        "size_bytes":  54315,
+        "sha256":  "F08E843997E15980AA5A539BB8DDF24D9EE4D971D04562488BA4693C24591B44",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "starb_slots.json",
+        "size_bytes":  56327,
+        "sha256":  "E93C2CC82FC93C6B9399305A2F33A215C7939A79F047A84B1DC09FB5B9E416A2",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "starc_slots.json",
+        "size_bytes":  56208,
+        "sha256":  "7053BD0AD9CC003FAB831FC80E56E0870BC3E706077D13DE0520D957E21973E3",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "stard_slots.json",
+        "size_bytes":  58143,
+        "sha256":  "F21E8B8F21FC5F79A89D9E772912729A55FD45F477B3E5982EA9D882796AFD5F",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "stare_slots.json",
+        "size_bytes":  58178,
+        "sha256":  "986DDA0D311FF0473D3A18E44ABF204FBDAAF7239E94CA9DDFA65E4132999D7C",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "treea_slots.json",
+        "size_bytes":  54335,
+        "sha256":  "4D01643952979DA87FFB6BB640529AFC2CA65BD23DB704569F04BB10617DBE1C",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "treeb_slots.json",
+        "size_bytes":  56349,
+        "sha256":  "C4A6CFE9FFCC7EFA665D90D7862D4397F6A068FD725989349B5774D347E5DB3A",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "treec_slots.json",
+        "size_bytes":  58145,
+        "sha256":  "78A3217DF0F4E39569CC82CD5D04AE21F1A30AD9D62E49898F81DE7AA90DC8E2",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "treed_slots.json",
+        "size_bytes":  58165,
+        "sha256":  "3CBF698C11B7F18F15EE95AE84D04903A7027906876ADB2A54C0CEA3A7021CD2",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    },
+    {
+        "file_name":  "treee_slots.json",
+        "size_bytes":  58170,
+        "sha256":  "C8B0C4EDCBE63BEF57B937B27865D5B2FB3016C6BBCD2F4F939C62CA68945AC2",
+        "frozen_at_utc":  "2026-08-05T08:40:14.4519195Z"
+    }
+]

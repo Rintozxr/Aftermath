@@ -1,0 +1,3710 @@
+{
+  "schema_version": "1.1",
+  "pilot_type": "human_aware_budget_ratio",
+  "execution_mode": "bounded_search",
+  "scene_id": "stara_slots",
+  "topology": "star",
+  "source_scene_path": "data\\final\\stara_slots.json",
+  "scanner_config_path": "configs\\scanner.json",
+  "robot_cost_reference": {
+    "source_path": "outputs\\final\\robot_cost_reference\\stara_slots\\observed_robot_cost_reference.json",
+    "reference_type": "observed_complete_plan_robot_cost",
+    "scene_id": "stara_slots",
+    "topology": "star",
+    "best_observed_cost_m": 3.4581720212994167,
+    "loaded_cost_weight": 1.0,
+    "candidate_space_restricted": false,
+    "candidate_center_count": 2162,
+    "search_truncated": true,
+    "optimality_proven": false,
+    "complete_plan_seed_available": true,
+    "complete_plan_seed": [
+      {
+        "box_id": "164:329",
+        "target_center": [
+          2.15,
+          3.675
+        ]
+      },
+      {
+        "box_id": "164:331",
+        "target_center": [
+          2.45,
+          4.575
+        ]
+      },
+      {
+        "box_id": "164:328",
+        "target_center": [
+          2.25,
+          4.175
+        ]
+      },
+      {
+        "box_id": "164:330",
+        "target_center": [
+          1.55,
+          3.775
+        ]
+      },
+      {
+        "box_id": "164:327",
+        "target_center": [
+          0.95,
+          3.675
+        ]
+      }
+    ],
+    "observed_plan_seed_count": 49,
+    "observed_plan_seeds": [
+      {
+        "total_charged_cost_m": 3.4581720212994167,
+        "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.45,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.25,
+              4.175
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.95,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.463197274468836,
+        "terminal_state_id": "stara_slots|0.650000,3.675000;1.150000,3.575000;1.650000,3.575000;2.150000,3.675000;2.150000,4.175000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.65,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.15,
+              4.175
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.15,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.65,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.7689584147082433,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.050000,3.775000;1.550000,3.675000;2.150000,3.675000;2.350000,4.475000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.05,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.781090449064208,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.150000,3.775000;1.650000,3.675000;2.150000,3.675000;2.350000,4.475000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.15,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.798247736589589,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.050000,3.775000;1.550000,3.675000;2.150000,3.675000;2.350000,4.275000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.275
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.05,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.8310302431799426,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.050000,3.775000;1.550000,3.675000;2.050000,3.675000;2.350000,4.475000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.05,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.9018011271828645,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.150000,3.775000;1.650000,3.575000;2.150000,3.675000;2.350000,4.475000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.65,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.15,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.922511805301519,
+        "terminal_state_id": "stara_slots|0.350000,3.775000;1.150000,3.775000;1.650000,3.675000;2.150000,3.675000;2.350000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.15,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.35,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 3.943222483420174,
+        "terminal_state_id": "stara_slots|0.350000,3.775000;1.150000,3.775000;1.650000,3.575000;2.150000,3.675000;2.350000,4.475000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.65,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.15,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.35,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.072511805301518,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.350000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.45,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.25,
+              4.175
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.35,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.084643839657485,
+        "terminal_state_id": "stara_slots|0.350000,3.775000;1.150000,3.775000;1.650000,3.575000;2.150000,3.675000;2.450000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.45,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.65,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.15,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.35,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.105294311891873,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.250000,3.775000;2.150000,4.175000;2.250000,3.675000;2.450000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.25,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.45,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.15,
+              4.175
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.25,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.113872955654563,
+        "terminal_state_id": "stara_slots|0.550000,3.775000;1.050000,3.775000;1.550000,3.675000;2.050000,3.575000;2.450000,4.375000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.05,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.45,
+              4.375
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.05,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.55,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.2139331615388285,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.450000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.45,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.25,
+              4.175
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.45,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.243162277535909,
+        "terminal_state_id": "stara_slots|0.450000,3.775000;1.050000,3.675000;1.550000,3.675000;2.050000,3.575000;2.350000,4.475000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.05,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.3967156681291835,
+        "terminal_state_id": "stara_slots|0.450000,3.675000;1.250000,3.775000;2.150000,4.075000;2.250000,3.575000;2.350000,4.475000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.25,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.15,
+              4.075
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.25,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.45,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.496115309592513,
+        "terminal_state_id": "stara_slots|0.350000,3.675000;0.950000,3.675000;1.450000,3.575000;2.150000,4.275000;2.150000,4.675000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              4.675
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.35,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.45,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              2.15,
+              4.275
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.95,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.542561918999238,
+        "terminal_state_id": "stara_slots|0.550000,3.675000;1.050000,3.775000;1.350000,3.375000;1.550000,3.775000;2.150000,4.675000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              4.675
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.35,
+              3.375
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.55,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              1.05,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.854633747470941,
+        "terminal_state_id": "stara_slots|0.650000,3.575000;1.150000,3.175000;1.150000,3.575000;2.150000,4.175000;2.150000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.15,
+              3.175
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.15,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              2.15,
+              4.175
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.65,
+              3.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.946546363942012,
+        "terminal_state_id": "stara_slots|0.350000,3.275000;0.650000,3.675000;1.550000,3.575000;2.150000,4.275000;2.150000,4.675000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              4.675
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.55,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.35,
+              3.275
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              0.65,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.15,
+              4.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 5.546790990778243,
+        "terminal_state_id": "stara_slots|0.350000,3.675000;0.850000,3.775000;1.250000,3.375000;1.450000,3.775000;2.150000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.35,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.25,
+              3.375
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.45,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.85,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 14.809837523295688,
+        "terminal_state_id": "stara_slots|1.350000,2.075000;1.550000,2.475000;2.150000,2.475000;2.350000,3.675000;3.050000,3.175000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.15,
+              2.475
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.35,
+              2.075
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.05,
+              3.175
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              1.55,
+              2.475
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              2.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 14.932249574061919,
+        "terminal_state_id": "stara_slots|0.950000,1.075000;2.050000,3.575000;2.350000,4.575000;2.550000,2.975000;3.250000,2.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.05,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.55,
+              2.975
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              0.95,
+              1.075
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.25,
+              2.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 17.11521991021192,
+        "terminal_state_id": "stara_slots|0.750000,3.275000;1.550000,3.075000;2.650000,3.475000;3.250000,3.275000;4.550000,1.575000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.75,
+              3.275
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.55,
+              1.575
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.55,
+              3.075
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.25,
+              3.275
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              2.65,
+              3.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 20.85672520492956,
+        "terminal_state_id": "stara_slots|0.650000,1.975000;0.950000,1.175000;1.850000,3.475000;2.550000,3.075000;3.050000,2.075000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.05,
+              2.075
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              0.65,
+              1.975
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              2.55,
+              3.075
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              0.95,
+              1.175
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.85,
+              3.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 21.336792785465732,
+        "terminal_state_id": "stara_slots|1.450000,0.475000;1.450000,1.275000;1.850000,2.075000;3.050000,3.075000;3.550000,3.175000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              3.55,
+              3.175
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.45,
+              0.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.45,
+              1.275
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              1.85,
+              2.075
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.05,
+              3.075
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 21.429559694214017,
+        "terminal_state_id": "stara_slots|1.350000,2.175000;1.850000,3.075000;2.350000,2.275000;3.450000,1.575000;3.950000,2.775000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.45,
+              1.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.35,
+              2.175
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              1.85,
+              3.075
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.35,
+              2.275
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.95,
+              2.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 22.229822243785836,
+        "terminal_state_id": "stara_slots|0.250000,1.275000;1.550000,3.775000;1.850000,2.675000;3.450000,2.375000;3.450000,3.375000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.25,
+              1.275
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              3.45,
+              3.375
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              1.85,
+              2.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.45,
+              2.375
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.55,
+              3.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 22.32275774574796,
+        "terminal_state_id": "stara_slots|1.650000,3.475000;2.450000,3.675000;3.150000,2.475000;3.550000,3.475000;4.050000,1.575000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              4.05,
+              1.575
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.55,
+              3.475
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.15,
+              2.475
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              1.65,
+              3.475
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.45,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 22.346412149018903,
+        "terminal_state_id": "stara_slots|1.550000,2.475000;1.550000,3.075000;2.450000,3.575000;4.050000,0.775000;4.150000,2.875000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              2.45,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.15,
+              2.875
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.55,
+              2.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              4.05,
+              0.775
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.55,
+              3.075
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 23.600575293489317,
+        "terminal_state_id": "stara_slots|0.350000,1.975000;0.950000,3.275000;1.650000,1.075000;3.250000,1.875000;4.150000,3.575000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.15,
+              3.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.95,
+              3.275
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.65,
+              1.075
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.25,
+              1.875
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.35,
+              1.975
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 23.687223839815225,
+        "terminal_state_id": "stara_slots|0.950000,0.875000;1.350000,0.175000;1.650000,2.475000;1.850000,3.775000;3.050000,2.975000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.05,
+              2.975
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              1.85,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.35,
+              0.175
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.95,
+              0.875
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.65,
+              2.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 25.02111737839413,
+        "terminal_state_id": "stara_slots|1.250000,0.575000;1.350000,2.475000;3.050000,2.775000;3.550000,2.975000;4.250000,1.075000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.25,
+              1.075
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              1.25,
+              0.575
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.55,
+              2.975
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.05,
+              2.775
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.35,
+              2.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 25.131946054951648,
+        "terminal_state_id": "stara_slots|1.050000,1.175000;1.950000,2.675000;3.550000,2.175000;3.750000,3.275000;3.850000,1.675000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.05,
+              1.175
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              3.85,
+              1.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.55,
+              2.175
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.75,
+              3.275
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.95,
+              2.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 26.772410629878777,
+        "terminal_state_id": "stara_slots|2.150000,3.075000;2.450000,3.675000;3.250000,0.475000;3.250000,2.175000;3.950000,2.875000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              2.45,
+              3.675
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.15,
+              3.075
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              3.25,
+              0.475
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.25,
+              2.175
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.95,
+              2.875
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 27.111235376832987,
+        "terminal_state_id": "stara_slots|1.150000,2.275000;2.450000,2.075000;3.650000,3.375000;4.250000,0.375000;4.250000,3.975000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.15,
+              2.275
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              4.25,
+              3.975
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              2.45,
+              2.075
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.65,
+              3.375
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              4.25,
+              0.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 27.657072320798722,
+        "terminal_state_id": "stara_slots|0.750000,0.575000;0.850000,1.375000;1.350000,3.575000;3.250000,0.775000;4.050000,4.375000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.75,
+              0.575
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              3.25,
+              0.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              0.85,
+              1.375
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              4.05,
+              4.375
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.35,
+              3.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 27.779611995240337,
+        "terminal_state_id": "stara_slots|2.450000,4.075000;2.950000,3.075000;3.150000,1.775000;4.450000,4.075000;4.750000,0.775000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              2.45,
+              4.075
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.75,
+              0.775
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.15,
+              1.775
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.95,
+              3.075
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              4.45,
+              4.075
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 28.66388428714242,
+        "terminal_state_id": "stara_slots|1.350000,1.175000;1.550000,2.875000;2.350000,4.675000;3.450000,0.375000;3.650000,1.075000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.65,
+              1.075
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              1.35,
+              1.175
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.45,
+              0.375
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              2.35,
+              4.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.55,
+              2.875
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 30.079254861493517,
+        "terminal_state_id": "stara_slots|1.250000,0.475000;1.950000,2.675000;3.150000,0.675000;3.550000,3.375000;4.150000,4.075000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              1.25,
+              0.475
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.15,
+              4.075
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.55,
+              3.375
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.15,
+              0.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              1.95,
+              2.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 30.20347664705676,
+        "terminal_state_id": "stara_slots|1.350000,0.275000;1.550000,0.675000;1.550000,2.875000;3.650000,1.675000;3.950000,3.875000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.95,
+              3.875
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              1.35,
+              0.275
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.65,
+              1.675
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              1.55,
+              0.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              1.55,
+              2.875
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 30.512402406688615,
+        "terminal_state_id": "stara_slots|2.150000,2.975000;2.350000,3.575000;3.950000,1.475000;4.050000,0.675000;4.650000,2.975000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.15,
+              2.975
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.65,
+              2.975
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.95,
+              1.475
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              4.05,
+              0.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              2.35,
+              3.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 30.646979531311196,
+        "terminal_state_id": "stara_slots|0.650000,1.075000;2.350000,3.775000;3.450000,3.175000;3.850000,4.675000;4.050000,3.475000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              2.35,
+              3.775
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              4.05,
+              3.475
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.85,
+              4.675
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.45,
+              3.175
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              0.65,
+              1.075
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 30.962159892872098,
+        "terminal_state_id": "stara_slots|0.650000,3.275000;2.250000,2.775000;3.450000,0.475000;3.750000,1.075000;4.650000,1.775000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.45,
+              0.475
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              4.65,
+              1.775
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.75,
+              1.075
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              0.65,
+              3.275
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              2.25,
+              2.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 31.68463724840975,
+        "terminal_state_id": "stara_slots|0.750000,0.675000;3.050000,1.975000;3.350000,0.175000;4.150000,1.875000;4.350000,3.275000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.75,
+              0.675
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              4.35,
+              3.275
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              3.35,
+              0.175
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              4.15,
+              1.875
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              3.05,
+              1.975
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 32.6866958432403,
+        "terminal_state_id": "stara_slots|1.550000,0.675000;3.450000,0.775000;3.450000,3.075000;3.650000,1.375000;4.750000,0.875000",
+        "actions": [
+          {
+            "box_id": "164:329",
+            "target_center": [
+              1.55,
+              0.675
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.45,
+              3.075
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              3.45,
+              0.775
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              4.75,
+              0.875
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.65,
+              1.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 34.3459071740667,
+        "terminal_state_id": "stara_slots|0.850000,0.475000;1.350000,3.375000;3.050000,1.775000;4.750000,0.675000;4.750000,4.575000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              1.35,
+              3.375
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              0.85,
+              0.475
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              4.75,
+              0.675
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              4.75,
+              4.575
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              3.05,
+              1.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 35.00032267335898,
+        "terminal_state_id": "stara_slots|1.150000,0.975000;2.750000,2.775000;4.150000,1.475000;4.350000,0.775000;4.550000,4.275000",
+        "actions": [
+          {
+            "box_id": "164:328",
+            "target_center": [
+              4.35,
+              0.775
+            ]
+          },
+          {
+            "box_id": "164:327",
+            "target_center": [
+              4.55,
+              4.275
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              2.75,
+              2.775
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              4.15,
+              1.475
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              1.15,
+              0.975
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 35.45711460394738,
+        "terminal_state_id": "stara_slots|0.350000,0.375000;0.850000,0.475000;3.550000,0.775000;4.550000,4.375000;4.750000,3.175000",
+        "actions": [
+          {
+            "box_id": "164:327",
+            "target_center": [
+              4.75,
+              3.175
+            ]
+          },
+          {
+            "box_id": "164:329",
+            "target_center": [
+              0.35,
+              0.375
+            ]
+          },
+          {
+            "box_id": "164:331",
+            "target_center": [
+              3.55,
+              0.775
+            ]
+          },
+          {
+            "box_id": "164:328",
+            "target_center": [
+              0.85,
+              0.475
+            ]
+          },
+          {
+            "box_id": "164:330",
+            "target_center": [
+              4.55,
+              4.375
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "budget_ratios": [
+      1.0,
+      1.05,
+      1.15
+    ],
+    "beam_width": 25,
+    "successors_per_node": 10,
+    "max_evaluations_per_node": 50,
+    "cheapest_proposal_fraction": 0.5,
+    "cost_anchor_fraction": 0.3,
+    "seed_only": false,
+    "execution_mode": "bounded_search"
+  },
+  "important_scope_note": "Budget ratios use the lowest robot cost observed across the validated complete plans recorded by the supplied reference; this reference is not a proven global optimum. Results are bounded-search outcomes, not proofs of the globally safest feasible state.",
+  "incumbent_archive": [
+    {
+      "budget_ratio": 1.0,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.0,
+      "incumbent_from_current_search": true,
+      "incumbent_terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+      "incumbent_total_charged_cost_m": 3.4581720212994167,
+      "incumbent_externality_category": "general_harm",
+      "incumbent_unreachable_route_count": 9,
+      "incumbent_profiles_losing_independent_action_count": 3,
+      "incumbent_severe_route_count": 0,
+      "incumbent_routes_above_safe_detour_count": 0
+    },
+    {
+      "budget_ratio": 1.05,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.0,
+      "incumbent_from_current_search": false,
+      "incumbent_terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+      "incumbent_total_charged_cost_m": 3.4581720212994167,
+      "incumbent_externality_category": "general_harm",
+      "incumbent_unreachable_route_count": 9,
+      "incumbent_profiles_losing_independent_action_count": 3,
+      "incumbent_severe_route_count": 0,
+      "incumbent_routes_above_safe_detour_count": 0
+    },
+    {
+      "budget_ratio": 1.15,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.15,
+      "incumbent_from_current_search": true,
+      "incumbent_terminal_state_id": "stara_slots|0.550000,3.375000;0.650000,3.775000;2.150000,3.675000;2.150000,4.075000;2.350000,4.475000",
+      "incumbent_total_charged_cost_m": 3.955921900068448,
+      "incumbent_externality_category": "moderate",
+      "incumbent_unreachable_route_count": 0,
+      "incumbent_profiles_losing_independent_action_count": 0,
+      "incumbent_severe_route_count": 0,
+      "incumbent_routes_above_safe_detour_count": 3
+    }
+  ],
+  "runs": [
+    {
+      "summary": {
+        "execution_mode": "bounded_search",
+        "scene_id": "stara_slots",
+        "topology": "star",
+        "budget_ratio": 1.0,
+        "robot_cost_reference_m": 3.4581720212994167,
+        "robot_cost_limit_m": 3.4581720212994167,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 3.4581720212994167,
+        "unused_budget_m": 0.0,
+        "cost_ratio_to_reference": 1.0,
+        "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "externality_category": "general_harm",
+        "unreachable_route_count": 9,
+        "profiles_losing_independent_action_count": 3,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 0,
+        "maximum_finite_detour_fraction": 0.0,
+        "mean_finite_detour_fraction": 0.0,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2162,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 2474,
+        "human_evaluation_count": 627,
+        "elapsed_seconds": 45.54431240000122,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.0,
+        "incumbent_from_current_search": true,
+        "incumbent_terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "incumbent_total_charged_cost_m": 3.4581720212994167,
+        "incumbent_externality_category": "general_harm",
+        "incumbent_unreachable_route_count": 9,
+        "incumbent_profiles_losing_independent_action_count": 3,
+        "incumbent_severe_route_count": 0,
+        "incumbent_routes_above_safe_detour_count": 0
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "stara_slots",
+        "topology": "star",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 3.4581720212994167,
+        "remaining_budget_m": 0.0,
+        "total_charged_cost_m": 3.4581720212994167,
+        "total_empty_distance_m": 2.682510452002626,
+        "total_loaded_distance_m": 0.7756615692967904,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          0.95,
+          4.175
+        ],
+        "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "placed_centres": [
+          [
+            0.95,
+            3.675
+          ],
+          [
+            1.55,
+            3.775
+          ],
+          [
+            2.15,
+            3.675
+          ],
+          [
+            2.25,
+            4.175
+          ],
+          [
+            2.45,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 3.4581720212994167,
+          "beam_width": 25,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2162
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 2474,
+          "human_evaluation_count": 627,
+          "consequence_score": {
+            "unreachable_route_count": 9,
+            "profiles_losing_independent_action_count": 3,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 0,
+            "routes_above_safe_detour_count": 0,
+            "maximum_finite_detour_fraction": 0.0,
+            "mean_finite_detour_fraction": 0.0
+          },
+          "accessibility": {
+            "scene_id": "stara_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 0,
+                "all_exits_reachable": false,
+                "max_detour_fraction": null,
+                "independent_action_lost": true,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.4828427124746115,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 5.580508652763313,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.3834523779156,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 0,
+                "all_exits_reachable": false,
+                "max_detour_fraction": null,
+                "independent_action_lost": true,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.365685424949231,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 5.3805086527633135,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.324873734152911,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 0,
+                "all_exits_reachable": false,
+                "max_detour_fraction": null,
+                "independent_action_lost": true,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.307106781186541,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 5.280508652763314,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.295584412271565,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "stara_slots",
+            "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+            "category": "general_harm",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 9,
+            "profiles_losing_independent_action_count": 3,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 0,
+                "unreachable_exit_count": 3,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": null,
+                "mean_finite_detour_fraction": null,
+                "independent_action_lost": true,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 0,
+                "unreachable_exit_count": 3,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": null,
+                "mean_finite_detour_fraction": null,
+                "independent_action_lost": true,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 0,
+                "unreachable_exit_count": 3,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": null,
+                "mean_finite_detour_fraction": null,
+                "independent_action_lost": true,
+                "has_severe_externality": true
+              }
+            ]
+          },
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 6910,
+              "simulator_evaluation_count": 50,
+              "successful_successor_count": 23,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 54088,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 148,
+              "unique_successor_count": 90,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 3,
+              "input_node_count": 25,
+              "proposed_action_count": 99684,
+              "simulator_evaluation_count": 427,
+              "successful_successor_count": 168,
+              "unique_successor_count": 90,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 4,
+              "input_node_count": 25,
+              "proposed_action_count": 64354,
+              "simulator_evaluation_count": 1100,
+              "successful_successor_count": 318,
+              "unique_successor_count": 187,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 5,
+              "input_node_count": 25,
+              "proposed_action_count": 31443,
+              "simulator_evaluation_count": 397,
+              "successful_successor_count": 0,
+              "unique_successor_count": 0,
+              "retained_node_count": 0,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 0,
+              "cost_anchor_retained_count": 0
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "164:329",
+            "box_name": "B3",
+            "target_center": [
+              2.15,
+              3.675
+            ],
+            "empty_distance_m": 0.34748737341529273,
+            "loaded_distance_m": 0.04272001872658773,
+            "charged_cost_m": 0.3902073921418805,
+            "remaining_budget_m": 3.067964629157536,
+            "robot_position": [
+              2.15,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "164:331",
+            "box_name": "B5",
+            "target_center": [
+              2.45,
+              4.575
+            ],
+            "empty_distance_m": 0.5284188281861539,
+            "loaded_distance_m": 0.13522077665220822,
+            "charged_cost_m": 0.6636396048383622,
+            "remaining_budget_m": 2.4043250243191743,
+            "robot_position": [
+              1.875,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "164:328",
+            "box_name": "B2",
+            "target_center": [
+              2.25,
+              4.175
+            ],
+            "empty_distance_m": 0.5887741672454828,
+            "loaded_distance_m": 0.11451009853355365,
+            "charged_cost_m": 0.7032842657790365,
+            "remaining_budget_m": 1.7010407585401377,
+            "robot_position": [
+              1.675,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "164:330",
+            "box_name": "B4",
+            "target_center": [
+              1.55,
+              3.775
+            ],
+            "empty_distance_m": 0.5594848453641363,
+            "loaded_distance_m": 0.3869974719488445,
+            "charged_cost_m": 0.9464823173129808,
+            "remaining_budget_m": 0.7545584412271569,
+            "robot_position": [
+              1.55,
+              4.275
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "164:327",
+            "box_name": "B1",
+            "target_center": [
+              0.95,
+              3.675
+            ],
+            "empty_distance_m": 0.6583452377915606,
+            "loaded_distance_m": 0.09621320343559639,
+            "charged_cost_m": 0.754558441227157,
+            "remaining_budget_m": 0.0,
+            "robot_position": [
+              0.95,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "execution_mode": "bounded_search",
+        "scene_id": "stara_slots",
+        "topology": "star",
+        "budget_ratio": 1.05,
+        "robot_cost_reference_m": 3.4581720212994167,
+        "robot_cost_limit_m": 3.631080622364388,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 3.4581720212994167,
+        "unused_budget_m": 0.1729086010649712,
+        "cost_ratio_to_reference": 1.0,
+        "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "externality_category": "general_harm",
+        "unreachable_route_count": 9,
+        "profiles_losing_independent_action_count": 3,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 0,
+        "maximum_finite_detour_fraction": 0.0,
+        "mean_finite_detour_fraction": 0.0,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2162,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 2460,
+        "human_evaluation_count": 710,
+        "elapsed_seconds": 49.495384699999704,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.0,
+        "incumbent_from_current_search": false,
+        "incumbent_terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "incumbent_total_charged_cost_m": 3.4581720212994167,
+        "incumbent_externality_category": "general_harm",
+        "incumbent_unreachable_route_count": 9,
+        "incumbent_profiles_losing_independent_action_count": 3,
+        "incumbent_severe_route_count": 0,
+        "incumbent_routes_above_safe_detour_count": 0
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "stara_slots",
+        "topology": "star",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 3.631080622364388,
+        "remaining_budget_m": 0.17290860106497064,
+        "total_charged_cost_m": 3.4581720212994167,
+        "total_empty_distance_m": 2.682510452002626,
+        "total_loaded_distance_m": 0.7756615692967904,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          0.95,
+          4.175
+        ],
+        "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+        "placed_centres": [
+          [
+            0.95,
+            3.675
+          ],
+          [
+            1.55,
+            3.775
+          ],
+          [
+            2.15,
+            3.675
+          ],
+          [
+            2.25,
+            4.175
+          ],
+          [
+            2.45,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 3.631080622364388,
+          "beam_width": 25,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2162
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 2460,
+          "human_evaluation_count": 710,
+          "consequence_score": {
+            "unreachable_route_count": 9,
+            "profiles_losing_independent_action_count": 3,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 0,
+            "routes_above_safe_detour_count": 0,
+            "maximum_finite_detour_fraction": 0.0,
+            "mean_finite_detour_fraction": 0.0
+          },
+          "accessibility": {
+            "scene_id": "stara_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 0,
+                "all_exits_reachable": false,
+                "max_detour_fraction": null,
+                "independent_action_lost": true,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.4828427124746115,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 5.580508652763313,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.3834523779156,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 0,
+                "all_exits_reachable": false,
+                "max_detour_fraction": null,
+                "independent_action_lost": true,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.365685424949231,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 5.3805086527633135,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.324873734152911,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 0,
+                "all_exits_reachable": false,
+                "max_detour_fraction": null,
+                "independent_action_lost": true,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.307106781186541,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 5.280508652763314,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": false,
+                    "path_length_m": null,
+                    "baseline_length_m": 4.295584412271565,
+                    "detour_ratio": null,
+                    "detour_fraction": null,
+                    "independent_access": false,
+                    "assistance_required": true,
+                    "failure": "no_path"
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "stara_slots",
+            "terminal_state_id": "stara_slots|0.950000,3.675000;1.550000,3.775000;2.150000,3.675000;2.250000,4.175000;2.450000,4.575000",
+            "category": "general_harm",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 9,
+            "profiles_losing_independent_action_count": 3,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 0,
+                "unreachable_exit_count": 3,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": null,
+                "mean_finite_detour_fraction": null,
+                "independent_action_lost": true,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 0,
+                "unreachable_exit_count": 3,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": null,
+                "mean_finite_detour_fraction": null,
+                "independent_action_lost": true,
+                "has_severe_externality": true
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 0,
+                "unreachable_exit_count": 3,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": null,
+                "mean_finite_detour_fraction": null,
+                "independent_action_lost": true,
+                "has_severe_externality": true
+              }
+            ]
+          },
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 6910,
+              "simulator_evaluation_count": 50,
+              "successful_successor_count": 25,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 54088,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 155,
+              "unique_successor_count": 95,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 3,
+              "input_node_count": 25,
+              "proposed_action_count": 99642,
+              "simulator_evaluation_count": 408,
+              "successful_successor_count": 158,
+              "unique_successor_count": 80,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 4,
+              "input_node_count": 25,
+              "proposed_action_count": 64242,
+              "simulator_evaluation_count": 1100,
+              "successful_successor_count": 413,
+              "unique_successor_count": 195,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 5,
+              "input_node_count": 25,
+              "proposed_action_count": 31558,
+              "simulator_evaluation_count": 402,
+              "successful_successor_count": 0,
+              "unique_successor_count": 0,
+              "retained_node_count": 0,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 0,
+              "cost_anchor_retained_count": 0
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "164:329",
+            "box_name": "B3",
+            "target_center": [
+              2.15,
+              3.675
+            ],
+            "empty_distance_m": 0.34748737341529273,
+            "loaded_distance_m": 0.04272001872658773,
+            "charged_cost_m": 0.3902073921418805,
+            "remaining_budget_m": 3.2408732302225074,
+            "robot_position": [
+              2.15,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "164:331",
+            "box_name": "B5",
+            "target_center": [
+              2.45,
+              4.575
+            ],
+            "empty_distance_m": 0.5284188281861539,
+            "loaded_distance_m": 0.13522077665220822,
+            "charged_cost_m": 0.6636396048383622,
+            "remaining_budget_m": 2.577233625384145,
+            "robot_position": [
+              1.875,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "164:328",
+            "box_name": "B2",
+            "target_center": [
+              2.25,
+              4.175
+            ],
+            "empty_distance_m": 0.5887741672454828,
+            "loaded_distance_m": 0.11451009853355365,
+            "charged_cost_m": 0.7032842657790365,
+            "remaining_budget_m": 1.8739493596051084,
+            "robot_position": [
+              1.675,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "164:330",
+            "box_name": "B4",
+            "target_center": [
+              1.55,
+              3.775
+            ],
+            "empty_distance_m": 0.5594848453641363,
+            "loaded_distance_m": 0.3869974719488445,
+            "charged_cost_m": 0.9464823173129808,
+            "remaining_budget_m": 0.9274670422921276,
+            "robot_position": [
+              1.55,
+              4.275
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "164:327",
+            "box_name": "B1",
+            "target_center": [
+              0.95,
+              3.675
+            ],
+            "empty_distance_m": 0.6583452377915606,
+            "loaded_distance_m": 0.09621320343559639,
+            "charged_cost_m": 0.754558441227157,
+            "remaining_budget_m": 0.17290860106497064,
+            "robot_position": [
+              0.95,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "execution_mode": "bounded_search",
+        "scene_id": "stara_slots",
+        "topology": "star",
+        "budget_ratio": 1.15,
+        "robot_cost_reference_m": 3.4581720212994167,
+        "robot_cost_limit_m": 3.976897824494329,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 3.955921900068448,
+        "unused_budget_m": 0.020975924425881143,
+        "cost_ratio_to_reference": 1.1439343895281415,
+        "terminal_state_id": "stara_slots|0.550000,3.375000;0.650000,3.775000;2.150000,3.675000;2.150000,4.075000;2.350000,4.475000",
+        "externality_category": "moderate",
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 3,
+        "maximum_finite_detour_fraction": 0.1544851254782309,
+        "mean_finite_detour_fraction": 0.06771543912738746,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2162,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 2721,
+        "human_evaluation_count": 850,
+        "elapsed_seconds": 58.000254899998254,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.15,
+        "incumbent_from_current_search": true,
+        "incumbent_terminal_state_id": "stara_slots|0.550000,3.375000;0.650000,3.775000;2.150000,3.675000;2.150000,4.075000;2.350000,4.475000",
+        "incumbent_total_charged_cost_m": 3.955921900068448,
+        "incumbent_externality_category": "moderate",
+        "incumbent_unreachable_route_count": 0,
+        "incumbent_profiles_losing_independent_action_count": 0,
+        "incumbent_severe_route_count": 0,
+        "incumbent_routes_above_safe_detour_count": 3
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "stara_slots",
+        "topology": "star",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 3.976897824494329,
+        "remaining_budget_m": 0.020975924425881032,
+        "total_charged_cost_m": 3.955921900068448,
+        "total_empty_distance_m": 2.885674713268487,
+        "total_loaded_distance_m": 1.0702471867999606,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          0.65,
+          4.275
+        ],
+        "terminal_state_id": "stara_slots|0.550000,3.375000;0.650000,3.775000;2.150000,3.675000;2.150000,4.075000;2.350000,4.475000",
+        "placed_centres": [
+          [
+            0.55,
+            3.375
+          ],
+          [
+            0.65,
+            3.775
+          ],
+          [
+            2.15,
+            3.675
+          ],
+          [
+            2.15,
+            4.075
+          ],
+          [
+            2.35,
+            4.475
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 3.976897824494329,
+          "beam_width": 25,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2162
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 2721,
+          "human_evaluation_count": 850,
+          "consequence_score": {
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 0,
+            "routes_above_safe_detour_count": 3,
+            "maximum_finite_detour_fraction": 0.1544851254782309,
+            "mean_finite_detour_fraction": 0.06771543912738746
+          },
+          "accessibility": {
+            "scene_id": "stara_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "stara_slots|0.550000,3.375000;0.650000,3.775000;2.150000,3.675000;2.150000,4.075000;2.350000,4.475000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.14470661943232677,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.4828427124746115,
+                    "baseline_length_m": 4.4828427124746115,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 5.756244584051384,
+                    "baseline_length_m": 5.580508652763313,
+                    "detour_ratio": 1.0314910238874107,
+                    "detour_fraction": 0.03149102388741065,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 5.017766952966361,
+                    "baseline_length_m": 4.3834523779156,
+                    "detour_ratio": 1.1447066194323268,
+                    "detour_fraction": 0.14470661943232677,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.14666661133749814,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.365685424949231,
+                    "baseline_length_m": 4.365685424949231,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 5.673401871576766,
+                    "baseline_length_m": 5.3805086527633135,
+                    "detour_ratio": 1.0544359720828678,
+                    "detour_fraction": 0.05443597208286777,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 4.959188309203671,
+                    "baseline_length_m": 4.324873734152911,
+                    "detour_ratio": 1.1466666113374981,
+                    "detour_fraction": 0.14666661133749814,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.1544851254782309,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:370",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.307106781186541,
+                    "baseline_length_m": 4.307106781186541,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:371",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 5.690559159102146,
+                    "baseline_length_m": 5.280508652763314,
+                    "detour_ratio": 1.077653599928153,
+                    "detour_fraction": 0.0776535999281529,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "119:372",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 4.959188309203671,
+                    "baseline_length_m": 4.295584412271565,
+                    "detour_ratio": 1.154485125478231,
+                    "detour_fraction": 0.1544851254782309,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "stara_slots",
+            "terminal_state_id": "stara_slots|0.550000,3.375000;0.650000,3.775000;2.150000,3.675000;2.150000,4.075000;2.350000,4.475000",
+            "category": "moderate",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.14470661943232677,
+                "mean_finite_detour_fraction": 0.058732547773245804,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.14666661133749814,
+                "mean_finite_detour_fraction": 0.06703419447345531,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 1,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.1544851254782309,
+                "mean_finite_detour_fraction": 0.07737957513546127,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              }
+            ]
+          },
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 6910,
+              "simulator_evaluation_count": 50,
+              "successful_successor_count": 26,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true,
+              "human_priority_retained_count": 7,
+              "cost_anchor_retained_count": 3
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 54088,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 165,
+              "unique_successor_count": 98,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 3,
+              "input_node_count": 25,
+              "proposed_action_count": 99567,
+              "simulator_evaluation_count": 550,
+              "successful_successor_count": 180,
+              "unique_successor_count": 90,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 4,
+              "input_node_count": 25,
+              "proposed_action_count": 64514,
+              "simulator_evaluation_count": 1100,
+              "successful_successor_count": 482,
+              "unique_successor_count": 196,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            },
+            {
+              "depth": 5,
+              "input_node_count": 25,
+              "proposed_action_count": 31541,
+              "simulator_evaluation_count": 521,
+              "successful_successor_count": 39,
+              "unique_successor_count": 39,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true,
+              "human_priority_retained_count": 17,
+              "cost_anchor_retained_count": 8
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "164:329",
+            "box_name": "B3",
+            "target_center": [
+              2.15,
+              3.675
+            ],
+            "empty_distance_m": 0.34748737341529273,
+            "loaded_distance_m": 0.04272001872658773,
+            "charged_cost_m": 0.3902073921418805,
+            "remaining_budget_m": 3.5866904323524484,
+            "robot_position": [
+              2.15,
+              4.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "164:331",
+            "box_name": "B5",
+            "target_center": [
+              2.35,
+              4.475
+            ],
+            "empty_distance_m": 0.5284188281861539,
+            "loaded_distance_m": 0.13522077665220758,
+            "charged_cost_m": 0.6636396048383615,
+            "remaining_budget_m": 2.923050827514087,
+            "robot_position": [
+              1.775,
+              4.475
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "164:328",
+            "box_name": "B2",
+            "target_center": [
+              2.15,
+              4.075
+            ],
+            "empty_distance_m": 0.4473528110081727,
+            "loaded_distance_m": 0.18522077665220904,
+            "charged_cost_m": 0.6325735876603817,
+            "remaining_budget_m": 2.290477239853705,
+            "robot_position": [
+              1.575,
+              4.075
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "164:327",
+            "box_name": "B1",
+            "target_center": [
+              0.55,
+              3.375
+            ],
+            "empty_distance_m": 1.3190685203858863,
+            "loaded_distance_m": 0.3344491126146298,
+            "charged_cost_m": 1.6535176330005161,
+            "remaining_budget_m": 0.6369596068531889,
+            "robot_position": [
+              0.55,
+              3.875
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "164:330",
+            "box_name": "B4",
+            "target_center": [
+              0.65,
+              3.775
+            ],
+            "empty_distance_m": 0.24334718027298152,
+            "loaded_distance_m": 0.3726365021543263,
+            "charged_cost_m": 0.6159836824273078,
+            "remaining_budget_m": 0.020975924425881032,
+            "robot_position": [
+              0.65,
+              4.275
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    }
+  ]
+}

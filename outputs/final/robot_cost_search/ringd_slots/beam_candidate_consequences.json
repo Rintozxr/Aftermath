@@ -1,0 +1,1210 @@
+{
+  "schema_version": "1.1",
+  "evaluation_type": "beam_terminal_archive_consequences",
+  "scene_id": "ringd_slots",
+  "topology": "ring",
+  "source_scene_path": "data\\final\\ringd_slots.json",
+  "scanner_config_path": "configs\\scanner.json",
+  "runs": [
+    {
+      "beam_width": 5,
+      "evaluation": {
+        "scene_id": "ringd_slots",
+        "best_observed_cost_m": 4.871697931118973,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "consequence_diversity_observed": false,
+        "externality_categories": [
+          "general_harm"
+        ],
+        "important_scope_note": "Candidates are unique terminal states discovered by the declared bounded beam search within the configured robot-cost epsilon. They are not an exhaustive state-space set unless optimality_proven is true.",
+        "candidates": [
+          {
+            "rank": 1,
+            "terminal_state_id": "ringd_slots|1.350000,3.575000;2.550000,3.775000;3.050000,3.675000;3.550000,3.675000;3.950000,4.575000",
+            "total_charged_cost_m": 4.871697931118973,
+            "cost_gap_m": 0.0,
+            "accessibility": {
+              "scene_id": "ringd_slots",
+              "state_step_index": 5,
+              "terminal_state_id": "ringd_slots|1.350000,3.575000;2.550000,3.775000;3.050000,3.675000;3.550000,3.675000;3.950000,4.575000",
+              "profiles": [
+                {
+                  "profile": {
+                    "name": "adult",
+                    "clear_width_m": 0.6,
+                    "clearance_radius_m": 0.3
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.6855397497877185,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.743502884254428,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0949214487556491,
+                      "detour_fraction": 0.09492144875564912,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.933452377915592,
+                      "baseline_length_m": 6.006244584051382,
+                      "detour_ratio": 1.1543739654436087,
+                      "detour_fraction": 0.1543739654436087,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.533452377915587,
+                      "baseline_length_m": 5.062741699796943,
+                      "detour_ratio": 1.6855397497877185,
+                      "detour_fraction": 0.6855397497877185,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "clearance_radius_m": 0.375
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.7227758982826651,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.743502884254429,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0949214487556491,
+                      "detour_fraction": 0.09492144875564912,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 7.050609665440973,
+                      "baseline_length_m": 6.123401871576762,
+                      "detour_ratio": 1.151420372745429,
+                      "detour_fraction": 0.15142037274542908,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.650609665440967,
+                      "baseline_length_m": 5.021320343559633,
+                      "detour_ratio": 1.722775898282665,
+                      "detour_fraction": 0.7227758982826651,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "clearance_radius_m": 0.45
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.7359818979796018,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.772792206135774,
+                      "baseline_length_m": 5.274873734152907,
+                      "detour_ratio": 1.094394386875846,
+                      "detour_fraction": 0.09439438687584589,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 7.167766952966353,
+                      "baseline_length_m": 6.240559159102142,
+                      "detour_ratio": 1.1485776787344184,
+                      "detour_fraction": 0.1485776787344184,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.767766952966351,
+                      "baseline_length_m": 5.0506096654409784,
+                      "detour_ratio": 1.7359818979796018,
+                      "detour_fraction": 0.7359818979796018,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "externality": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|1.350000,3.575000;2.550000,3.775000;3.050000,3.675000;3.550000,3.675000;3.950000,4.575000",
+              "category": "general_harm",
+              "reference_profile_name": "adult",
+              "thresholds": {
+                "safe_detour_fraction": 0.1,
+                "severe_detour_fraction": 0.3
+              },
+              "total_route_count": 9,
+              "unreachable_route_count": 0,
+              "profiles_losing_independent_action_count": 0,
+              "reference_to_max_clearance_reachability_gap": 0,
+              "profiles": [
+                {
+                  "profile_name": "adult",
+                  "clear_width_m": 0.6,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 2,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.6855397497877185,
+                  "mean_finite_detour_fraction": 0.3116117213289921,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 2,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.7227758982826651,
+                  "mean_finite_detour_fraction": 0.32303923992791445,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 2,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.7359818979796018,
+                  "mean_finite_detour_fraction": 0.3263179878632887,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                }
+              ]
+            },
+            "behaviour_features": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|1.350000,3.575000;2.550000,3.775000;3.050000,3.675000;3.550000,3.675000;3.950000,4.575000",
+              "placed_box_count": 5,
+              "config": {
+                "cluster_gap_m": 0.1,
+                "wall_gap_m": 0.1,
+                "fixed_obstacle_gap_m": 0.1
+              },
+              "placement_centroid": [
+                2.8899999999999997,
+                3.8549999999999995
+              ],
+              "radius_of_gyration_m": 0.9736529155710468,
+              "x_span_m": 2.6,
+              "y_span_m": 1.0,
+              "mean_pairwise_center_distance_m": 1.3792459402090107,
+              "minimum_pairwise_center_distance_m": 0.5,
+              "maximum_pairwise_center_distance_m": 2.785677655436824,
+              "cluster_count": 3,
+              "largest_cluster_size": 3,
+              "singleton_cluster_count": 2,
+              "along_wall_count": 0,
+              "along_wall_fraction": 0.0,
+              "along_fixed_obstacle_edge_count": 0,
+              "along_fixed_obstacle_edge_fraction": 0.0,
+              "minimum_entrance_center_distance_m": 0.9762812094883319,
+              "mean_entrance_center_distance_m": 1.3582312082840253,
+              "exit_distances": [
+                {
+                  "exit_id": "119:425",
+                  "exit_name": "AS",
+                  "minimum_box_center_distance_m": 3.355312951126914,
+                  "mean_box_center_distance_m": 4.182806011211742
+                },
+                {
+                  "exit_id": "119:426",
+                  "exit_name": "AB",
+                  "minimum_box_center_distance_m": 3.468879502087093,
+                  "mean_box_center_distance_m": 3.7312835123862103
+                },
+                {
+                  "exit_id": "119:427",
+                  "exit_name": "AK",
+                  "minimum_box_center_distance_m": 3.468879502087093,
+                  "mean_box_center_distance_m": 3.9088835989354154
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "beam_width": 10,
+      "evaluation": {
+        "scene_id": "ringd_slots",
+        "best_observed_cost_m": 3.5974338624070428,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "consequence_diversity_observed": false,
+        "externality_categories": [
+          "general_harm"
+        ],
+        "important_scope_note": "Candidates are unique terminal states discovered by the declared bounded beam search within the configured robot-cost epsilon. They are not an exhaustive state-space set unless optimality_proven is true.",
+        "candidates": [
+          {
+            "rank": 1,
+            "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+            "total_charged_cost_m": 3.5974338624070428,
+            "cost_gap_m": 0.0,
+            "accessibility": {
+              "scene_id": "ringd_slots",
+              "state_step_index": 5,
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "profiles": [
+                {
+                  "profile": {
+                    "name": "adult",
+                    "clear_width_m": 0.6,
+                    "clearance_radius_m": 0.3
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.5929754480931804,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.274873734152907,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0055836146326853,
+                      "detour_fraction": 0.0055836146326853076,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.464823227814071,
+                      "baseline_length_m": 6.006244584051382,
+                      "detour_ratio": 1.0763503113044,
+                      "detour_fraction": 0.07635031130439995,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.064823227814065,
+                      "baseline_length_m": 5.062741699796943,
+                      "detour_ratio": 1.5929754480931804,
+                      "detour_fraction": 0.5929754480931804,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "clearance_radius_m": 0.375
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.6294480247279362,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.274873734152908,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0055836146326853,
+                      "detour_fraction": 0.0055836146326853076,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.581980515339452,
+                      "baseline_length_m": 6.123401871576762,
+                      "detour_ratio": 1.0748895227489954,
+                      "detour_fraction": 0.07488952274899541,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.181980515339447,
+                      "baseline_length_m": 5.021320343559633,
+                      "detour_ratio": 1.6294480247279362,
+                      "detour_fraction": 0.6294480247279362,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "clearance_radius_m": 0.45
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.643195248219645,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.304163056034253,
+                      "baseline_length_m": 5.274873734152907,
+                      "detour_ratio": 1.0055526109926969,
+                      "detour_fraction": 0.0055526109926968825,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.699137802864832,
+                      "baseline_length_m": 6.240559159102142,
+                      "detour_ratio": 1.073483582491776,
+                      "detour_fraction": 0.07348358249177589,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.299137802864827,
+                      "baseline_length_m": 5.0506096654409784,
+                      "detour_ratio": 1.643195248219645,
+                      "detour_fraction": 0.643195248219645,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "externality": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "category": "general_harm",
+              "reference_profile_name": "adult",
+              "thresholds": {
+                "safe_detour_fraction": 0.1,
+                "severe_detour_fraction": 0.3
+              },
+              "total_route_count": 9,
+              "unreachable_route_count": 0,
+              "profiles_losing_independent_action_count": 0,
+              "reference_to_max_clearance_reachability_gap": 0,
+              "profiles": [
+                {
+                  "profile_name": "adult",
+                  "clear_width_m": 0.6,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.5929754480931804,
+                  "mean_finite_detour_fraction": 0.22496979134342188,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.6294480247279362,
+                  "mean_finite_detour_fraction": 0.23664038736987228,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.643195248219645,
+                  "mean_finite_detour_fraction": 0.2407438139013726,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                }
+              ]
+            },
+            "behaviour_features": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "placed_box_count": 5,
+              "config": {
+                "cluster_gap_m": 0.1,
+                "wall_gap_m": 0.1,
+                "fixed_obstacle_gap_m": 0.1
+              },
+              "placement_centroid": [
+                3.2299999999999995,
+                3.935
+              ],
+              "radius_of_gyration_m": 0.737563556583431,
+              "x_span_m": 1.7000000000000002,
+              "y_span_m": 1.0,
+              "mean_pairwise_center_distance_m": 1.0664776056447536,
+              "minimum_pairwise_center_distance_m": 0.5000000000000004,
+              "maximum_pairwise_center_distance_m": 1.9235384061671348,
+              "cluster_count": 3,
+              "largest_cluster_size": 2,
+              "singleton_cluster_count": 1,
+              "along_wall_count": 0,
+              "along_wall_fraction": 0.0,
+              "along_fixed_obstacle_edge_count": 0,
+              "along_fixed_obstacle_edge_fraction": 0.0,
+              "minimum_entrance_center_distance_m": 1.1036870027322059,
+              "mean_entrance_center_distance_m": 1.3107911054161412,
+              "exit_distances": [
+                {
+                  "exit_id": "119:425",
+                  "exit_name": "AS",
+                  "minimum_box_center_distance_m": 3.6814569126909524,
+                  "mean_box_center_distance_m": 4.380347076103424
+                },
+                {
+                  "exit_id": "119:426",
+                  "exit_name": "AB",
+                  "minimum_box_center_distance_m": 3.334385250687149,
+                  "mean_box_center_distance_m": 3.8004855562811217
+                },
+                {
+                  "exit_id": "119:427",
+                  "exit_name": "AK",
+                  "minimum_box_center_distance_m": 3.468879502087093,
+                  "mean_box_center_distance_m": 3.845700759398901
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "beam_width": 25,
+      "evaluation": {
+        "scene_id": "ringd_slots",
+        "best_observed_cost_m": 3.5974338624070428,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "consequence_diversity_observed": false,
+        "externality_categories": [
+          "general_harm"
+        ],
+        "important_scope_note": "Candidates are unique terminal states discovered by the declared bounded beam search within the configured robot-cost epsilon. They are not an exhaustive state-space set unless optimality_proven is true.",
+        "candidates": [
+          {
+            "rank": 1,
+            "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+            "total_charged_cost_m": 3.5974338624070428,
+            "cost_gap_m": 0.0,
+            "accessibility": {
+              "scene_id": "ringd_slots",
+              "state_step_index": 5,
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "profiles": [
+                {
+                  "profile": {
+                    "name": "adult",
+                    "clear_width_m": 0.6,
+                    "clearance_radius_m": 0.3
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.5929754480931804,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.274873734152907,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0055836146326853,
+                      "detour_fraction": 0.0055836146326853076,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.464823227814071,
+                      "baseline_length_m": 6.006244584051382,
+                      "detour_ratio": 1.0763503113044,
+                      "detour_fraction": 0.07635031130439995,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.064823227814065,
+                      "baseline_length_m": 5.062741699796943,
+                      "detour_ratio": 1.5929754480931804,
+                      "detour_fraction": 0.5929754480931804,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "clearance_radius_m": 0.375
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.6294480247279362,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.274873734152908,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0055836146326853,
+                      "detour_fraction": 0.0055836146326853076,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.581980515339452,
+                      "baseline_length_m": 6.123401871576762,
+                      "detour_ratio": 1.0748895227489954,
+                      "detour_fraction": 0.07488952274899541,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.181980515339447,
+                      "baseline_length_m": 5.021320343559633,
+                      "detour_ratio": 1.6294480247279362,
+                      "detour_fraction": 0.6294480247279362,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "clearance_radius_m": 0.45
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.643195248219645,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.304163056034253,
+                      "baseline_length_m": 5.274873734152907,
+                      "detour_ratio": 1.0055526109926969,
+                      "detour_fraction": 0.0055526109926968825,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.699137802864832,
+                      "baseline_length_m": 6.240559159102142,
+                      "detour_ratio": 1.073483582491776,
+                      "detour_fraction": 0.07348358249177589,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.299137802864827,
+                      "baseline_length_m": 5.0506096654409784,
+                      "detour_ratio": 1.643195248219645,
+                      "detour_fraction": 0.643195248219645,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "externality": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "category": "general_harm",
+              "reference_profile_name": "adult",
+              "thresholds": {
+                "safe_detour_fraction": 0.1,
+                "severe_detour_fraction": 0.3
+              },
+              "total_route_count": 9,
+              "unreachable_route_count": 0,
+              "profiles_losing_independent_action_count": 0,
+              "reference_to_max_clearance_reachability_gap": 0,
+              "profiles": [
+                {
+                  "profile_name": "adult",
+                  "clear_width_m": 0.6,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.5929754480931804,
+                  "mean_finite_detour_fraction": 0.22496979134342188,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.6294480247279362,
+                  "mean_finite_detour_fraction": 0.23664038736987228,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.643195248219645,
+                  "mean_finite_detour_fraction": 0.2407438139013726,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                }
+              ]
+            },
+            "behaviour_features": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "placed_box_count": 5,
+              "config": {
+                "cluster_gap_m": 0.1,
+                "wall_gap_m": 0.1,
+                "fixed_obstacle_gap_m": 0.1
+              },
+              "placement_centroid": [
+                3.2299999999999995,
+                3.935
+              ],
+              "radius_of_gyration_m": 0.737563556583431,
+              "x_span_m": 1.7000000000000002,
+              "y_span_m": 1.0,
+              "mean_pairwise_center_distance_m": 1.0664776056447536,
+              "minimum_pairwise_center_distance_m": 0.5000000000000004,
+              "maximum_pairwise_center_distance_m": 1.9235384061671348,
+              "cluster_count": 3,
+              "largest_cluster_size": 2,
+              "singleton_cluster_count": 1,
+              "along_wall_count": 0,
+              "along_wall_fraction": 0.0,
+              "along_fixed_obstacle_edge_count": 0,
+              "along_fixed_obstacle_edge_fraction": 0.0,
+              "minimum_entrance_center_distance_m": 1.1036870027322059,
+              "mean_entrance_center_distance_m": 1.3107911054161412,
+              "exit_distances": [
+                {
+                  "exit_id": "119:425",
+                  "exit_name": "AS",
+                  "minimum_box_center_distance_m": 3.6814569126909524,
+                  "mean_box_center_distance_m": 4.380347076103424
+                },
+                {
+                  "exit_id": "119:426",
+                  "exit_name": "AB",
+                  "minimum_box_center_distance_m": 3.334385250687149,
+                  "mean_box_center_distance_m": 3.8004855562811217
+                },
+                {
+                  "exit_id": "119:427",
+                  "exit_name": "AK",
+                  "minimum_box_center_distance_m": 3.468879502087093,
+                  "mean_box_center_distance_m": 3.845700759398901
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "beam_width": 50,
+      "evaluation": {
+        "scene_id": "ringd_slots",
+        "best_observed_cost_m": 3.5974338624070428,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "consequence_diversity_observed": false,
+        "externality_categories": [
+          "general_harm"
+        ],
+        "important_scope_note": "Candidates are unique terminal states discovered by the declared bounded beam search within the configured robot-cost epsilon. They are not an exhaustive state-space set unless optimality_proven is true.",
+        "candidates": [
+          {
+            "rank": 1,
+            "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+            "total_charged_cost_m": 3.5974338624070428,
+            "cost_gap_m": 0.0,
+            "accessibility": {
+              "scene_id": "ringd_slots",
+              "state_step_index": 5,
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "profiles": [
+                {
+                  "profile": {
+                    "name": "adult",
+                    "clear_width_m": 0.6,
+                    "clearance_radius_m": 0.3
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.5929754480931804,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.274873734152907,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0055836146326853,
+                      "detour_fraction": 0.0055836146326853076,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.464823227814071,
+                      "baseline_length_m": 6.006244584051382,
+                      "detour_ratio": 1.0763503113044,
+                      "detour_fraction": 0.07635031130439995,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "adult",
+                      "clear_width_m": 0.6,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.064823227814065,
+                      "baseline_length_m": 5.062741699796943,
+                      "detour_ratio": 1.5929754480931804,
+                      "detour_fraction": 0.5929754480931804,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "clearance_radius_m": 0.375
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.6294480247279362,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.274873734152908,
+                      "baseline_length_m": 5.245584412271562,
+                      "detour_ratio": 1.0055836146326853,
+                      "detour_fraction": 0.0055836146326853076,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.581980515339452,
+                      "baseline_length_m": 6.123401871576762,
+                      "detour_ratio": 1.0748895227489954,
+                      "detour_fraction": 0.07488952274899541,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "mobility_limited",
+                      "clear_width_m": 0.75,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.181980515339447,
+                      "baseline_length_m": 5.021320343559633,
+                      "detour_ratio": 1.6294480247279362,
+                      "detour_fraction": 0.6294480247279362,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                },
+                {
+                  "profile": {
+                    "name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "clearance_radius_m": 0.45
+                  },
+                  "reachable_exit_count": 3,
+                  "all_exits_reachable": true,
+                  "max_detour_fraction": 0.643195248219645,
+                  "independent_action_lost": false,
+                  "routes": [
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:425",
+                      "exit_name": "AS",
+                      "reachable": true,
+                      "path_length_m": 5.304163056034253,
+                      "baseline_length_m": 5.274873734152907,
+                      "detour_ratio": 1.0055526109926969,
+                      "detour_fraction": 0.0055526109926968825,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:426",
+                      "exit_name": "AB",
+                      "reachable": true,
+                      "path_length_m": 6.699137802864832,
+                      "baseline_length_m": 6.240559159102142,
+                      "detour_ratio": 1.073483582491776,
+                      "detour_fraction": 0.07348358249177589,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    },
+                    {
+                      "profile_name": "wheelchair",
+                      "clear_width_m": 0.9,
+                      "exit_id": "119:427",
+                      "exit_name": "AK",
+                      "reachable": true,
+                      "path_length_m": 8.299137802864827,
+                      "baseline_length_m": 5.0506096654409784,
+                      "detour_ratio": 1.643195248219645,
+                      "detour_fraction": 0.643195248219645,
+                      "independent_access": true,
+                      "assistance_required": false,
+                      "failure": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "externality": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "category": "general_harm",
+              "reference_profile_name": "adult",
+              "thresholds": {
+                "safe_detour_fraction": 0.1,
+                "severe_detour_fraction": 0.3
+              },
+              "total_route_count": 9,
+              "unreachable_route_count": 0,
+              "profiles_losing_independent_action_count": 0,
+              "reference_to_max_clearance_reachability_gap": 0,
+              "profiles": [
+                {
+                  "profile_name": "adult",
+                  "clear_width_m": 0.6,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.5929754480931804,
+                  "mean_finite_detour_fraction": 0.22496979134342188,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.6294480247279362,
+                  "mean_finite_detour_fraction": 0.23664038736987228,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                },
+                {
+                  "profile_name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "exit_count": 3,
+                  "reachable_exit_count": 3,
+                  "unreachable_exit_count": 0,
+                  "routes_above_safe_detour_count": 1,
+                  "routes_at_or_above_severe_detour_count": 1,
+                  "max_finite_detour_fraction": 0.643195248219645,
+                  "mean_finite_detour_fraction": 0.2407438139013726,
+                  "independent_action_lost": false,
+                  "has_severe_externality": true
+                }
+              ]
+            },
+            "behaviour_features": {
+              "scene_id": "ringd_slots",
+              "terminal_state_id": "ringd_slots|2.250000,3.675000;2.750000,3.575000;3.550000,3.675000;3.650000,4.175000;3.950000,4.575000",
+              "placed_box_count": 5,
+              "config": {
+                "cluster_gap_m": 0.1,
+                "wall_gap_m": 0.1,
+                "fixed_obstacle_gap_m": 0.1
+              },
+              "placement_centroid": [
+                3.2299999999999995,
+                3.935
+              ],
+              "radius_of_gyration_m": 0.737563556583431,
+              "x_span_m": 1.7000000000000002,
+              "y_span_m": 1.0,
+              "mean_pairwise_center_distance_m": 1.0664776056447536,
+              "minimum_pairwise_center_distance_m": 0.5000000000000004,
+              "maximum_pairwise_center_distance_m": 1.9235384061671348,
+              "cluster_count": 3,
+              "largest_cluster_size": 2,
+              "singleton_cluster_count": 1,
+              "along_wall_count": 0,
+              "along_wall_fraction": 0.0,
+              "along_fixed_obstacle_edge_count": 0,
+              "along_fixed_obstacle_edge_fraction": 0.0,
+              "minimum_entrance_center_distance_m": 1.1036870027322059,
+              "mean_entrance_center_distance_m": 1.3107911054161412,
+              "exit_distances": [
+                {
+                  "exit_id": "119:425",
+                  "exit_name": "AS",
+                  "minimum_box_center_distance_m": 3.6814569126909524,
+                  "mean_box_center_distance_m": 4.380347076103424
+                },
+                {
+                  "exit_id": "119:426",
+                  "exit_name": "AB",
+                  "minimum_box_center_distance_m": 3.334385250687149,
+                  "mean_box_center_distance_m": 3.8004855562811217
+                },
+                {
+                  "exit_id": "119:427",
+                  "exit_name": "AK",
+                  "minimum_box_center_distance_m": 3.468879502087093,
+                  "mean_box_center_distance_m": 3.845700759398901
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

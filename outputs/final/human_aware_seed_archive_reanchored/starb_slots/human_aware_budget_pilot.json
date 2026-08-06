@@ -1,0 +1,2677 @@
+{
+  "schema_version": "1.1",
+  "pilot_type": "human_aware_observed_seed_archive",
+  "execution_mode": "observed_seed_archive",
+  "scene_id": "starb_slots",
+  "topology": "star",
+  "source_scene_path": "data\\final\\starb_slots.json",
+  "scanner_config_path": "configs\\scanner.json",
+  "robot_cost_reference": {
+    "source_path": "outputs\\final\\robot_cost_reference\\starb_slots\\observed_robot_cost_reference.json",
+    "reference_type": "observed_complete_plan_robot_cost",
+    "scene_id": "starb_slots",
+    "topology": "star",
+    "best_observed_cost_m": 4.384061604626526,
+    "loaded_cost_weight": 1.0,
+    "candidate_space_restricted": false,
+    "candidate_center_count": 2072,
+    "search_truncated": true,
+    "optimality_proven": false,
+    "complete_plan_seed_available": true,
+    "complete_plan_seed": [
+      {
+        "box_id": "149:770",
+        "target_center": [
+          3.15,
+          3.175
+        ]
+      },
+      {
+        "box_id": "149:772",
+        "target_center": [
+          3.15,
+          3.575
+        ]
+      },
+      {
+        "box_id": "149:769",
+        "target_center": [
+          2.65,
+          3.175
+        ]
+      },
+      {
+        "box_id": "149:771",
+        "target_center": [
+          2.65,
+          3.575
+        ]
+      },
+      {
+        "box_id": "149:768",
+        "target_center": [
+          0.35,
+          3.275
+        ]
+      }
+    ],
+    "observed_plan_seed_count": 29,
+    "observed_plan_seeds": [
+      {
+        "total_charged_cost_m": 4.384061604626526,
+        "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              3.15,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              3.15,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.65,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.65,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              3.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.423706265567199,
+        "terminal_state_id": "starb_slots|1.650000,2.675000;2.650000,3.175000;2.650000,3.575000;3.050000,2.775000;3.150000,3.175000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              3.15,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              3.05,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.65,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.65,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              1.65,
+              2.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.432259661628904,
+        "terminal_state_id": "starb_slots|0.350000,3.675000;1.750000,2.775000;2.650000,2.675000;2.650000,3.175000;2.950000,3.575000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.65,
+              2.675
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.95,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.65,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.75,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.5322596616289035,
+        "terminal_state_id": "starb_slots|0.350000,3.675000;1.850000,2.775000;2.650000,2.675000;2.650000,3.175000;2.950000,3.575000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.65,
+              2.675
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.95,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.65,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.85,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.5332647122627865,
+        "terminal_state_id": "starb_slots|0.350000,3.675000;1.650000,2.775000;2.650000,2.675000;2.650000,3.175000;2.850000,3.575000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.65,
+              2.675
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.85,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.65,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.65,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 4.571414421103129,
+        "terminal_state_id": "starb_slots|0.350000,3.675000;1.750000,2.775000;2.650000,2.575000;2.650000,3.175000;2.950000,3.575000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.65,
+              2.575
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.95,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.65,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.75,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              3.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 9.26720914982164,
+        "terminal_state_id": "starb_slots|1.650000,2.475000;2.150000,1.975000;2.450000,2.475000;2.650000,2.875000;3.550000,2.175000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              3.55,
+              2.175
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.15,
+              1.975
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.45,
+              2.475
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.65,
+              2.875
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              1.65,
+              2.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 9.574315931008188,
+        "terminal_state_id": "starb_slots|1.650000,2.475000;2.050000,1.275000;2.250000,2.775000;2.950000,2.375000;3.750000,2.675000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              3.75,
+              2.675
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.95,
+              2.375
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.05,
+              1.275
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.25,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              1.65,
+              2.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 10.41929067783877,
+        "terminal_state_id": "starb_slots|1.750000,2.475000;2.150000,2.075000;2.850000,3.075000;2.850000,3.575000;4.250000,3.775000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              4.25,
+              3.775
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.15,
+              2.075
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.85,
+              3.075
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.85,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              1.75,
+              2.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 12.526397459025317,
+        "terminal_state_id": "starb_slots|0.350000,2.975000;1.550000,0.375000;1.750000,2.475000;2.850000,2.875000;2.850000,3.275000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              1.75,
+              2.475
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              1.55,
+              0.375
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.85,
+              2.875
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.85,
+              3.275
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              2.975
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 12.853047888474874,
+        "terminal_state_id": "starb_slots|1.850000,1.775000;2.050000,2.575000;3.150000,1.975000;3.750000,2.675000;4.250000,2.175000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              4.25,
+              2.175
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              1.85,
+              1.775
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              3.15,
+              1.975
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.05,
+              2.575
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              3.75,
+              2.675
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 16.694164411991682,
+        "terminal_state_id": "starb_slots|0.750000,0.475000;1.950000,0.975000;2.950000,3.075000;3.050000,2.675000;4.350000,0.975000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              3.05,
+              2.675
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.95,
+              3.075
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              4.35,
+              0.975
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.95,
+              0.975
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.75,
+              0.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 19.233251708517688,
+        "terminal_state_id": "starb_slots|2.350000,2.775000;2.850000,2.975000;3.950000,1.375000;4.450000,3.275000;5.250000,1.375000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              5.25,
+              1.375
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.85,
+              2.975
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              3.95,
+              1.375
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.35,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              4.45,
+              3.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 19.698937133466934,
+        "terminal_state_id": "starb_slots|2.050000,1.375000;2.350000,1.875000;3.650000,1.775000;3.750000,1.275000;4.550000,1.775000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.35,
+              1.875
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              4.55,
+              1.775
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              3.75,
+              1.275
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.05,
+              1.375
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              3.65,
+              1.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 22.36609442099231,
+        "terminal_state_id": "starb_slots|1.650000,0.375000;1.750000,1.075000;2.350000,1.975000;4.350000,2.675000;5.150000,0.875000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.35,
+              1.975
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              4.35,
+              2.675
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              5.15,
+              0.875
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.65,
+              0.375
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              1.75,
+              1.075
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 23.192440017721367,
+        "terminal_state_id": "starb_slots|1.650000,1.875000;1.750000,2.775000;2.650000,2.275000;5.150000,2.775000;5.250000,0.775000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              5.15,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              5.25,
+              0.775
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              1.75,
+              2.775
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.65,
+              1.875
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              2.65,
+              2.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 23.62325350320518,
+        "terminal_state_id": "starb_slots|0.350000,3.475000;1.150000,1.875000;2.750000,1.775000;3.650000,1.075000;5.150000,0.275000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              1.15,
+              1.875
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              5.15,
+              0.275
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.75,
+              1.775
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              3.65,
+              1.075
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              3.475
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 24.87883612078926,
+        "terminal_state_id": "starb_slots|1.750000,0.875000;1.850000,0.475000;2.450000,1.875000;3.650000,1.075000;4.950000,1.075000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              4.95,
+              1.075
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              1.85,
+              0.475
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              1.75,
+              0.875
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              3.65,
+              1.075
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              2.45,
+              1.875
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 25.049851631628403,
+        "terminal_state_id": "starb_slots|0.450000,1.775000;1.250000,0.175000;2.350000,2.575000;5.650000,0.575000;5.650000,3.375000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              0.45,
+              1.775
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              5.65,
+              0.575
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              2.35,
+              2.575
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.25,
+              0.175
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              5.65,
+              3.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 25.21137400054338,
+        "terminal_state_id": "starb_slots|1.750000,1.575000;2.850000,2.775000;4.150000,1.475000;4.150000,1.975000;5.050000,3.675000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              1.75,
+              1.575
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              4.15,
+              1.975
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              5.05,
+              3.675
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              4.15,
+              1.475
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              2.85,
+              2.775
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 25.970867142467554,
+        "terminal_state_id": "starb_slots|0.350000,0.475000;0.450000,1.275000;2.950000,1.875000;3.550000,2.375000;5.450000,0.275000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.95,
+              1.875
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              5.45,
+              0.275
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              0.35,
+              0.475
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              0.45,
+              1.275
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              3.55,
+              2.375
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 26.331832146967866,
+        "terminal_state_id": "starb_slots|2.550000,2.375000;4.450000,0.175000;4.550000,1.175000;4.750000,1.775000;5.750000,3.275000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              4.75,
+              1.775
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              5.75,
+              3.275
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              4.45,
+              0.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.55,
+              2.375
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              4.55,
+              1.175
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 26.480917648806386,
+        "terminal_state_id": "starb_slots|1.150000,0.175000;1.950000,1.375000;4.150000,0.575000;4.150000,3.575000;4.750000,1.075000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              4.15,
+              3.575
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              4.75,
+              1.075
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              1.15,
+              0.175
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              1.95,
+              1.375
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              4.15,
+              0.575
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 26.54599340831463,
+        "terminal_state_id": "starb_slots|1.350000,1.275000;2.750000,2.575000;4.650000,1.275000;5.050000,0.475000;5.450000,3.375000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              5.45,
+              3.375
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              2.75,
+              2.575
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              4.65,
+              1.275
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              5.05,
+              0.475
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              1.35,
+              1.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 26.703100189501182,
+        "terminal_state_id": "starb_slots|1.050000,0.275000;2.050000,0.875000;4.250000,2.475000;5.050000,0.775000;5.550000,3.675000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              5.05,
+              0.775
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              5.55,
+              3.675
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              4.25,
+              2.475
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.05,
+              0.875
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              1.05,
+              0.275
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 27.678278756374596,
+        "terminal_state_id": "starb_slots|0.650000,1.075000;4.150000,1.875000;4.250000,1.375000;4.450000,0.275000;5.550000,3.175000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              5.55,
+              3.175
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              4.45,
+              0.275
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              4.25,
+              1.375
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              0.65,
+              1.075
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              4.15,
+              1.875
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 27.89041079073056,
+        "terminal_state_id": "starb_slots|1.550000,0.975000;2.050000,0.575000;3.750000,2.175000;4.250000,0.775000;5.250000,0.275000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              2.05,
+              0.575
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              1.55,
+              0.975
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              5.25,
+              0.275
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              4.25,
+              0.775
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              3.75,
+              2.175
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 28.74482637845899,
+        "terminal_state_id": "starb_slots|0.350000,1.075000;1.650000,0.175000;2.050000,0.575000;5.150000,3.375000;5.250000,0.175000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              5.25,
+              0.175
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              1.65,
+              0.175
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              5.15,
+              3.375
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              2.05,
+              0.575
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              0.35,
+              1.075
+            ]
+          }
+        ]
+      },
+      {
+        "total_charged_cost_m": 30.17000494533239,
+        "terminal_state_id": "starb_slots|0.250000,0.375000;2.250000,0.875000;4.150000,0.375000;4.950000,3.775000;5.450000,1.375000",
+        "actions": [
+          {
+            "box_id": "149:770",
+            "target_center": [
+              5.45,
+              1.375
+            ]
+          },
+          {
+            "box_id": "149:772",
+            "target_center": [
+              4.15,
+              0.375
+            ]
+          },
+          {
+            "box_id": "149:769",
+            "target_center": [
+              4.95,
+              3.775
+            ]
+          },
+          {
+            "box_id": "149:771",
+            "target_center": [
+              0.25,
+              0.375
+            ]
+          },
+          {
+            "box_id": "149:768",
+            "target_center": [
+              2.25,
+              0.875
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "config": {
+    "budget_ratios": [
+      1.0,
+      1.05,
+      1.15
+    ],
+    "beam_width": 25,
+    "successors_per_node": 25,
+    "max_evaluations_per_node": 250,
+    "cheapest_proposal_fraction": 0.5,
+    "cost_anchor_fraction": 0.3,
+    "seed_only": true,
+    "execution_mode": "observed_seed_archive"
+  },
+  "important_scope_note": "Seed-only mode replays and compares previously observed complete plans under recalibrated robot-cost limits. It performs no new beam search and makes no optimality claim.",
+  "incumbent_archive": [
+    {
+      "budget_ratio": 1.0,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.0,
+      "incumbent_from_current_search": true,
+      "incumbent_terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+      "incumbent_total_charged_cost_m": 4.384061604626526,
+      "incumbent_externality_category": "safe",
+      "incumbent_unreachable_route_count": 0,
+      "incumbent_profiles_losing_independent_action_count": 0,
+      "incumbent_severe_route_count": 0,
+      "incumbent_routes_above_safe_detour_count": 0
+    },
+    {
+      "budget_ratio": 1.05,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.0,
+      "incumbent_from_current_search": false,
+      "incumbent_terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+      "incumbent_total_charged_cost_m": 4.384061604626526,
+      "incumbent_externality_category": "safe",
+      "incumbent_unreachable_route_count": 0,
+      "incumbent_profiles_losing_independent_action_count": 0,
+      "incumbent_severe_route_count": 0,
+      "incumbent_routes_above_safe_detour_count": 0
+    },
+    {
+      "budget_ratio": 1.15,
+      "incumbent_available": true,
+      "incumbent_source_budget_ratio": 1.0,
+      "incumbent_from_current_search": false,
+      "incumbent_terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+      "incumbent_total_charged_cost_m": 4.384061604626526,
+      "incumbent_externality_category": "safe",
+      "incumbent_unreachable_route_count": 0,
+      "incumbent_profiles_losing_independent_action_count": 0,
+      "incumbent_severe_route_count": 0,
+      "incumbent_routes_above_safe_detour_count": 0
+    }
+  ],
+  "runs": [
+    {
+      "summary": {
+        "execution_mode": "observed_seed_archive",
+        "scene_id": "starb_slots",
+        "topology": "star",
+        "budget_ratio": 1.0,
+        "robot_cost_reference_m": 4.384061604626526,
+        "robot_cost_limit_m": 4.384061604626526,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 4.384061604626526,
+        "unused_budget_m": 0.0,
+        "cost_ratio_to_reference": 1.0,
+        "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "externality_category": "safe",
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 0,
+        "maximum_finite_detour_fraction": 0.04744504847343234,
+        "mean_finite_detour_fraction": 0.027494071774302586,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2072,
+        "search_truncated": false,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 0,
+        "human_evaluation_count": 1,
+        "elapsed_seconds": 0.06213890000071842,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.0,
+        "incumbent_from_current_search": true,
+        "incumbent_terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "incumbent_total_charged_cost_m": 4.384061604626526,
+        "incumbent_externality_category": "safe",
+        "incumbent_unreachable_route_count": 0,
+        "incumbent_profiles_losing_independent_action_count": 0,
+        "incumbent_severe_route_count": 0,
+        "incumbent_routes_above_safe_detour_count": 0
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "starb_slots",
+        "topology": "star",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 4.384061604626526,
+        "remaining_budget_m": 0.0,
+        "total_charged_cost_m": 4.384061604626526,
+        "total_empty_distance_m": 2.950482966332264,
+        "total_loaded_distance_m": 1.4335786382942617,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          0.925,
+          3.275
+        ],
+        "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "placed_centres": [
+          [
+            0.35,
+            3.275
+          ],
+          [
+            2.65,
+            3.175
+          ],
+          [
+            2.65,
+            3.575
+          ],
+          [
+            3.15,
+            3.175
+          ],
+          [
+            3.15,
+            3.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 4.384061604626526,
+          "beam_width": 25,
+          "successors_per_node": 25,
+          "max_evaluations_per_node": 250,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2072
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": false,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 0,
+          "human_evaluation_count": 1,
+          "consequence_score": {
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 0,
+            "routes_above_safe_detour_count": 0,
+            "maximum_finite_detour_fraction": 0.04744504847343234,
+            "mean_finite_detour_fraction": 0.027494071774302586
+          },
+          "accessibility": {
+            "scene_id": "starb_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.0409447020304512,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.467766952966363,
+                    "baseline_length_m": 4.292031021678292,
+                    "detour_ratio": 1.0409447020304512,
+                    "detour_fraction": 0.0409447020304512,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.964823227814077,
+                    "baseline_length_m": 4.789087296526006,
+                    "detour_ratio": 1.0366950778733037,
+                    "detour_fraction": 0.03669507787330373,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.524264068711924,
+                    "baseline_length_m": 3.524264068711924,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.04134370010892052,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.426345596729053,
+                    "baseline_length_m": 4.250609665440982,
+                    "detour_ratio": 1.0413437001089205,
+                    "detour_fraction": 0.04134370010892052,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.881980515339458,
+                    "baseline_length_m": 4.706244584051387,
+                    "detour_ratio": 1.0373410111075843,
+                    "detour_fraction": 0.037341011107584254,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.4071067811865436,
+                    "baseline_length_m": 3.4071067811865436,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.04744504847343234,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.526345596729053,
+                    "baseline_length_m": 4.321320343559637,
+                    "detour_ratio": 1.0474450484734323,
+                    "detour_fraction": 0.04744504847343234,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.899137802864838,
+                    "baseline_length_m": 4.694112549695422,
+                    "detour_ratio": 1.0436771063750312,
+                    "detour_fraction": 0.043677106375031194,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.3485281374238536,
+                    "baseline_length_m": 3.3485281374238536,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "starb_slots",
+            "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+            "category": "safe",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.0409447020304512,
+                "mean_finite_detour_fraction": 0.025879926634584976,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.04134370010892052,
+                "mean_finite_detour_fraction": 0.02622823707216826,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.04744504847343234,
+                "mean_finite_detour_fraction": 0.030374051616154512,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              }
+            ]
+          },
+          "layer_stats": []
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "149:770",
+            "box_name": "B3",
+            "target_center": [
+              3.15,
+              3.175
+            ],
+            "empty_distance_m": 0.3343581517238432,
+            "loaded_distance_m": 0.16451009853355272,
+            "charged_cost_m": 0.4988682502573959,
+            "remaining_budget_m": 3.8851933543691297,
+            "robot_position": [
+              2.575,
+              3.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "149:772",
+            "box_name": "B5",
+            "target_center": [
+              3.15,
+              3.575
+            ],
+            "empty_distance_m": 0.5394112549695416,
+            "loaded_distance_m": 0.2565685424949229,
+            "charged_cost_m": 0.7959797974644645,
+            "remaining_budget_m": 3.0892135569046655,
+            "robot_position": [
+              2.575,
+              3.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "149:769",
+            "box_name": "B2",
+            "target_center": [
+              2.65,
+              3.175
+            ],
+            "empty_distance_m": 0.736396103067892,
+            "loaded_distance_m": 4.440892098500626e-16,
+            "charged_cost_m": 0.7363961030678925,
+            "remaining_budget_m": 2.352817453836773,
+            "robot_position": [
+              2.075,
+              3.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "149:771",
+            "box_name": "B4",
+            "target_center": [
+              2.65,
+              3.575
+            ],
+            "empty_distance_m": 0.5601219330881965,
+            "loaded_distance_m": 0.3065685424949229,
+            "charged_cost_m": 0.8666904755831193,
+            "remaining_budget_m": 1.4861269782536537,
+            "robot_position": [
+              2.075,
+              3.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "149:768",
+            "box_name": "B1",
+            "target_center": [
+              0.35,
+              3.275
+            ],
+            "empty_distance_m": 0.780195523482791,
+            "loaded_distance_m": 0.7059314547708627,
+            "charged_cost_m": 1.4861269782536537,
+            "remaining_budget_m": 0.0,
+            "robot_position": [
+              0.925,
+              3.275
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "execution_mode": "observed_seed_archive",
+        "scene_id": "starb_slots",
+        "topology": "star",
+        "budget_ratio": 1.05,
+        "robot_cost_reference_m": 4.384061604626526,
+        "robot_cost_limit_m": 4.6032646848578525,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 4.384061604626526,
+        "unused_budget_m": 0.21920308023132673,
+        "cost_ratio_to_reference": 1.0,
+        "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "externality_category": "safe",
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 0,
+        "maximum_finite_detour_fraction": 0.04744504847343234,
+        "mean_finite_detour_fraction": 0.027494071774302586,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2072,
+        "search_truncated": false,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 0,
+        "human_evaluation_count": 6,
+        "elapsed_seconds": 0.30087690000073053,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.0,
+        "incumbent_from_current_search": false,
+        "incumbent_terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "incumbent_total_charged_cost_m": 4.384061604626526,
+        "incumbent_externality_category": "safe",
+        "incumbent_unreachable_route_count": 0,
+        "incumbent_profiles_losing_independent_action_count": 0,
+        "incumbent_severe_route_count": 0,
+        "incumbent_routes_above_safe_detour_count": 0
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "starb_slots",
+        "topology": "star",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 4.6032646848578525,
+        "remaining_budget_m": 0.21920308023132673,
+        "total_charged_cost_m": 4.384061604626526,
+        "total_empty_distance_m": 2.950482966332264,
+        "total_loaded_distance_m": 1.4335786382942617,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          0.925,
+          3.275
+        ],
+        "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "placed_centres": [
+          [
+            0.35,
+            3.275
+          ],
+          [
+            2.65,
+            3.175
+          ],
+          [
+            2.65,
+            3.575
+          ],
+          [
+            3.15,
+            3.175
+          ],
+          [
+            3.15,
+            3.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 4.6032646848578525,
+          "beam_width": 25,
+          "successors_per_node": 25,
+          "max_evaluations_per_node": 250,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2072
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": false,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 0,
+          "human_evaluation_count": 6,
+          "consequence_score": {
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 0,
+            "routes_above_safe_detour_count": 0,
+            "maximum_finite_detour_fraction": 0.04744504847343234,
+            "mean_finite_detour_fraction": 0.027494071774302586
+          },
+          "accessibility": {
+            "scene_id": "starb_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.0409447020304512,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.467766952966363,
+                    "baseline_length_m": 4.292031021678292,
+                    "detour_ratio": 1.0409447020304512,
+                    "detour_fraction": 0.0409447020304512,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.964823227814077,
+                    "baseline_length_m": 4.789087296526006,
+                    "detour_ratio": 1.0366950778733037,
+                    "detour_fraction": 0.03669507787330373,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.524264068711924,
+                    "baseline_length_m": 3.524264068711924,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.04134370010892052,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.426345596729053,
+                    "baseline_length_m": 4.250609665440982,
+                    "detour_ratio": 1.0413437001089205,
+                    "detour_fraction": 0.04134370010892052,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.881980515339458,
+                    "baseline_length_m": 4.706244584051387,
+                    "detour_ratio": 1.0373410111075843,
+                    "detour_fraction": 0.037341011107584254,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.4071067811865436,
+                    "baseline_length_m": 3.4071067811865436,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.04744504847343234,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.526345596729053,
+                    "baseline_length_m": 4.321320343559637,
+                    "detour_ratio": 1.0474450484734323,
+                    "detour_fraction": 0.04744504847343234,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.899137802864838,
+                    "baseline_length_m": 4.694112549695422,
+                    "detour_ratio": 1.0436771063750312,
+                    "detour_fraction": 0.043677106375031194,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.3485281374238536,
+                    "baseline_length_m": 3.3485281374238536,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "starb_slots",
+            "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+            "category": "safe",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.0409447020304512,
+                "mean_finite_detour_fraction": 0.025879926634584976,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.04134370010892052,
+                "mean_finite_detour_fraction": 0.02622823707216826,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.04744504847343234,
+                "mean_finite_detour_fraction": 0.030374051616154512,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              }
+            ]
+          },
+          "layer_stats": []
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "149:770",
+            "box_name": "B3",
+            "target_center": [
+              3.15,
+              3.175
+            ],
+            "empty_distance_m": 0.3343581517238432,
+            "loaded_distance_m": 0.16451009853355272,
+            "charged_cost_m": 0.4988682502573959,
+            "remaining_budget_m": 4.1043964346004564,
+            "robot_position": [
+              2.575,
+              3.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "149:772",
+            "box_name": "B5",
+            "target_center": [
+              3.15,
+              3.575
+            ],
+            "empty_distance_m": 0.5394112549695416,
+            "loaded_distance_m": 0.2565685424949229,
+            "charged_cost_m": 0.7959797974644645,
+            "remaining_budget_m": 3.308416637135992,
+            "robot_position": [
+              2.575,
+              3.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "149:769",
+            "box_name": "B2",
+            "target_center": [
+              2.65,
+              3.175
+            ],
+            "empty_distance_m": 0.736396103067892,
+            "loaded_distance_m": 4.440892098500626e-16,
+            "charged_cost_m": 0.7363961030678925,
+            "remaining_budget_m": 2.5720205340680997,
+            "robot_position": [
+              2.075,
+              3.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "149:771",
+            "box_name": "B4",
+            "target_center": [
+              2.65,
+              3.575
+            ],
+            "empty_distance_m": 0.5601219330881965,
+            "loaded_distance_m": 0.3065685424949229,
+            "charged_cost_m": 0.8666904755831193,
+            "remaining_budget_m": 1.7053300584849804,
+            "robot_position": [
+              2.075,
+              3.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "149:768",
+            "box_name": "B1",
+            "target_center": [
+              0.35,
+              3.275
+            ],
+            "empty_distance_m": 0.780195523482791,
+            "loaded_distance_m": 0.7059314547708627,
+            "charged_cost_m": 1.4861269782536537,
+            "remaining_budget_m": 0.21920308023132673,
+            "robot_position": [
+              0.925,
+              3.275
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "execution_mode": "observed_seed_archive",
+        "scene_id": "starb_slots",
+        "topology": "star",
+        "budget_ratio": 1.15,
+        "robot_cost_reference_m": 4.384061604626526,
+        "robot_cost_limit_m": 5.041670845320504,
+        "completed": true,
+        "failure": null,
+        "total_charged_cost_m": 4.384061604626526,
+        "unused_budget_m": 0.6576092406939784,
+        "cost_ratio_to_reference": 1.0,
+        "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "externality_category": "safe",
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 0,
+        "routes_above_safe_detour_count": 0,
+        "maximum_finite_detour_fraction": 0.04744504847343234,
+        "mean_finite_detour_fraction": 0.027494071774302586,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2072,
+        "search_truncated": false,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 0,
+        "human_evaluation_count": 6,
+        "elapsed_seconds": 0.299455799999123,
+        "incumbent_available": true,
+        "incumbent_source_budget_ratio": 1.0,
+        "incumbent_from_current_search": false,
+        "incumbent_terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "incumbent_total_charged_cost_m": 4.384061604626526,
+        "incumbent_externality_category": "safe",
+        "incumbent_unreachable_route_count": 0,
+        "incumbent_profiles_losing_independent_action_count": 0,
+        "incumbent_severe_route_count": 0,
+        "incumbent_routes_above_safe_detour_count": 0
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "starb_slots",
+        "topology": "star",
+        "planner": "human_aware_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 5.041670845320504,
+        "remaining_budget_m": 0.6576092406939784,
+        "total_charged_cost_m": 4.384061604626526,
+        "total_empty_distance_m": 2.950482966332264,
+        "total_loaded_distance_m": 1.4335786382942617,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          0.925,
+          3.275
+        ],
+        "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+        "placed_centres": [
+          [
+            0.35,
+            3.275
+          ],
+          [
+            2.65,
+            3.175
+          ],
+          [
+            2.65,
+            3.575
+          ],
+          [
+            3.15,
+            3.175
+          ],
+          [
+            3.15,
+            3.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "robot_cost_limit_m": 5.041670845320504,
+          "beam_width": 25,
+          "successors_per_node": 25,
+          "max_evaluations_per_node": 250,
+          "cheapest_proposal_fraction": 0.5,
+          "cost_anchor_fraction": 0.3,
+          "candidate_center_count": 2072
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": false,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 0,
+          "human_evaluation_count": 6,
+          "consequence_score": {
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "severe_route_count": 0,
+            "routes_above_safe_detour_count": 0,
+            "maximum_finite_detour_fraction": 0.04744504847343234,
+            "mean_finite_detour_fraction": 0.027494071774302586
+          },
+          "accessibility": {
+            "scene_id": "starb_slots",
+            "state_step_index": 5,
+            "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+            "profiles": [
+              {
+                "profile": {
+                  "name": "adult",
+                  "clear_width_m": 0.6,
+                  "clearance_radius_m": 0.3
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.0409447020304512,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.467766952966363,
+                    "baseline_length_m": 4.292031021678292,
+                    "detour_ratio": 1.0409447020304512,
+                    "detour_fraction": 0.0409447020304512,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.964823227814077,
+                    "baseline_length_m": 4.789087296526006,
+                    "detour_ratio": 1.0366950778733037,
+                    "detour_fraction": 0.03669507787330373,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "adult",
+                    "clear_width_m": 0.6,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.524264068711924,
+                    "baseline_length_m": 3.524264068711924,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "mobility_limited",
+                  "clear_width_m": 0.75,
+                  "clearance_radius_m": 0.375
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.04134370010892052,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.426345596729053,
+                    "baseline_length_m": 4.250609665440982,
+                    "detour_ratio": 1.0413437001089205,
+                    "detour_fraction": 0.04134370010892052,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.881980515339458,
+                    "baseline_length_m": 4.706244584051387,
+                    "detour_ratio": 1.0373410111075843,
+                    "detour_fraction": 0.037341011107584254,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "mobility_limited",
+                    "clear_width_m": 0.75,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.4071067811865436,
+                    "baseline_length_m": 3.4071067811865436,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              },
+              {
+                "profile": {
+                  "name": "wheelchair",
+                  "clear_width_m": 0.9,
+                  "clearance_radius_m": 0.45
+                },
+                "reachable_exit_count": 3,
+                "all_exits_reachable": true,
+                "max_detour_fraction": 0.04744504847343234,
+                "independent_action_lost": false,
+                "routes": [
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:765",
+                    "exit_name": "AS",
+                    "reachable": true,
+                    "path_length_m": 4.526345596729053,
+                    "baseline_length_m": 4.321320343559637,
+                    "detour_ratio": 1.0474450484734323,
+                    "detour_fraction": 0.04744504847343234,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:766",
+                    "exit_name": "AB",
+                    "reachable": true,
+                    "path_length_m": 4.899137802864838,
+                    "baseline_length_m": 4.694112549695422,
+                    "detour_ratio": 1.0436771063750312,
+                    "detour_fraction": 0.043677106375031194,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  },
+                  {
+                    "profile_name": "wheelchair",
+                    "clear_width_m": 0.9,
+                    "exit_id": "149:767",
+                    "exit_name": "AK",
+                    "reachable": true,
+                    "path_length_m": 3.3485281374238536,
+                    "baseline_length_m": 3.3485281374238536,
+                    "detour_ratio": 1.0,
+                    "detour_fraction": 0.0,
+                    "independent_access": true,
+                    "assistance_required": false,
+                    "failure": null
+                  }
+                ]
+              }
+            ]
+          },
+          "externality": {
+            "scene_id": "starb_slots",
+            "terminal_state_id": "starb_slots|0.350000,3.275000;2.650000,3.175000;2.650000,3.575000;3.150000,3.175000;3.150000,3.575000",
+            "category": "safe",
+            "reference_profile_name": "adult",
+            "thresholds": {
+              "safe_detour_fraction": 0.1,
+              "severe_detour_fraction": 0.3
+            },
+            "total_route_count": 9,
+            "unreachable_route_count": 0,
+            "profiles_losing_independent_action_count": 0,
+            "reference_to_max_clearance_reachability_gap": 0,
+            "profiles": [
+              {
+                "profile_name": "adult",
+                "clear_width_m": 0.6,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.0409447020304512,
+                "mean_finite_detour_fraction": 0.025879926634584976,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "mobility_limited",
+                "clear_width_m": 0.75,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.04134370010892052,
+                "mean_finite_detour_fraction": 0.02622823707216826,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              },
+              {
+                "profile_name": "wheelchair",
+                "clear_width_m": 0.9,
+                "exit_count": 3,
+                "reachable_exit_count": 3,
+                "unreachable_exit_count": 0,
+                "routes_above_safe_detour_count": 0,
+                "routes_at_or_above_severe_detour_count": 0,
+                "max_finite_detour_fraction": 0.04744504847343234,
+                "mean_finite_detour_fraction": 0.030374051616154512,
+                "independent_action_lost": false,
+                "has_severe_externality": false
+              }
+            ]
+          },
+          "layer_stats": []
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "149:770",
+            "box_name": "B3",
+            "target_center": [
+              3.15,
+              3.175
+            ],
+            "empty_distance_m": 0.3343581517238432,
+            "loaded_distance_m": 0.16451009853355272,
+            "charged_cost_m": 0.4988682502573959,
+            "remaining_budget_m": 4.542802595063108,
+            "robot_position": [
+              2.575,
+              3.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "149:772",
+            "box_name": "B5",
+            "target_center": [
+              3.15,
+              3.575
+            ],
+            "empty_distance_m": 0.5394112549695416,
+            "loaded_distance_m": 0.2565685424949229,
+            "charged_cost_m": 0.7959797974644645,
+            "remaining_budget_m": 3.746822797598644,
+            "robot_position": [
+              2.575,
+              3.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "149:769",
+            "box_name": "B2",
+            "target_center": [
+              2.65,
+              3.175
+            ],
+            "empty_distance_m": 0.736396103067892,
+            "loaded_distance_m": 4.440892098500626e-16,
+            "charged_cost_m": 0.7363961030678925,
+            "remaining_budget_m": 3.0104266945307514,
+            "robot_position": [
+              2.075,
+              3.175
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "149:771",
+            "box_name": "B4",
+            "target_center": [
+              2.65,
+              3.575
+            ],
+            "empty_distance_m": 0.5601219330881965,
+            "loaded_distance_m": 0.3065685424949229,
+            "charged_cost_m": 0.8666904755831193,
+            "remaining_budget_m": 2.143736218947632,
+            "robot_position": [
+              2.075,
+              3.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "149:768",
+            "box_name": "B1",
+            "target_center": [
+              0.35,
+              3.275
+            ],
+            "empty_distance_m": 0.780195523482791,
+            "loaded_distance_m": 0.7059314547708627,
+            "charged_cost_m": 1.4861269782536537,
+            "remaining_budget_m": 0.6576092406939784,
+            "robot_position": [
+              0.925,
+              3.275
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    }
+  ]
+}

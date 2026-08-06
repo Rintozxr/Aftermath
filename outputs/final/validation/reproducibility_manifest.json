@@ -1,0 +1,564 @@
+﻿{
+    "schema_version":  "1.0",
+    "project":  "AFTERMATH",
+    "title":  "Evaluating Terminal-State Externalities in Embodied Spatial Planning",
+    "frozen_at_utc":  "2026-08-06T14:04:47.5678553Z",
+    "test_validation":  {
+                            "framework":  "unittest",
+                            "test_count":  204,
+                            "result":  "OK",
+                            "elapsed_seconds":  238.93,
+                            "log":  "outputs/final/validation/unit_tests_final_after_fixes.txt"
+                        },
+    "experiment_scope":  {
+                             "scene_count":  20,
+                             "block_count":  5,
+                             "topologies":  [
+                                                "ring",
+                                                "linear",
+                                                "star",
+                                                "tree"
+                                            ],
+                             "observed_terminal_candidates":  58,
+                             "pareto_nondominated_candidates":  43,
+                             "lexicographic_envelope_candidates":  39
+                         },
+    "artifact_count":  107,
+    "artifacts":  [
+                      {
+                          "path":  "configs/audit.json",
+                          "size_bytes":  463,
+                          "sha256":  "0C4E8B506F496E3EEB4E0F683E779ECA5B177B54EB1D5CFCD79CE1F3E8D87A96"
+                      },
+                      {
+                          "path":  "configs/scanner.json",
+                          "size_bytes":  250,
+                          "sha256":  "BC91C50BD789268FFDCCBDFA54F0526695F6A0DA7255D8D382D8FE9A3BE837CD"
+                      },
+                      {
+                          "path":  "data/final/lineara_slots.json",
+                          "size_bytes":  54351,
+                          "sha256":  "01DC7B71FAF14B7EE536C8A593B1BAEA0C636894B62DC7450780CAA0E90FE032"
+                      },
+                      {
+                          "path":  "data/final/linearb_slots.json",
+                          "size_bytes":  56363,
+                          "sha256":  "B76C26AA7881B2F09A0D1E6B9BC45AD65F766B3E24E59EBB8D2765A470575175"
+                      },
+                      {
+                          "path":  "data/final/linearc_slots.json",
+                          "size_bytes":  56118,
+                          "sha256":  "760B7DAD159CA67603B05E7B68575D5D67EFE0AB791DDC2F0369473ABBE353C0"
+                      },
+                      {
+                          "path":  "data/final/lineard_slots.json",
+                          "size_bytes":  58161,
+                          "sha256":  "03DB8D812587B7B33CD71AB5C6ADC7AF774E0668B038A30673B218E4B99B15D7"
+                      },
+                      {
+                          "path":  "data/final/lineare_slots.json",
+                          "size_bytes":  58235,
+                          "sha256":  "8C8F4F8DC521D493562C942B964DFA58E826C044C4075BD9E00F0C638BA4976B"
+                      },
+                      {
+                          "path":  "data/final/ringa_slots.json",
+                          "size_bytes":  54616,
+                          "sha256":  "31A175556C527D4EF3ECF5CD7EC23F27BEAEDDD32C03721A7C11A755D8E7D468"
+                      },
+                      {
+                          "path":  "data/final/ringb_slots.json",
+                          "size_bytes":  56245,
+                          "sha256":  "C980F2E68D86ED40DB816E3C31C3ABA36F7392A941C02C4639A2F93F71E33CAB"
+                      },
+                      {
+                          "path":  "data/final/ringc_slots.json",
+                          "size_bytes":  56145,
+                          "sha256":  "57EF1DF15C4B1E6099FC27CD87113F4F54D07D0D8737E6741858A2FCF10B3795"
+                      },
+                      {
+                          "path":  "data/final/ringd_slots.json",
+                          "size_bytes":  58153,
+                          "sha256":  "2CFC7F9DA20F79F3ED9664A09FF71FBADA7142F32A93594A294178F1495D6C29"
+                      },
+                      {
+                          "path":  "data/final/ringe_slots.json",
+                          "size_bytes":  58323,
+                          "sha256":  "D95B941AD275A9502FA02502488B709A2910D7C7EBC5790626EE3CA82EE355F9"
+                      },
+                      {
+                          "path":  "data/final/scene_manifest.csv",
+                          "size_bytes":  2584,
+                          "sha256":  "B70BABDF95B2481118FF1F8BF842588EE98291366A286980A2EFEEC76E0E7827"
+                      },
+                      {
+                          "path":  "data/final/scene_manifest.json",
+                          "size_bytes":  4718,
+                          "sha256":  "7980B1CAD23B97B8E96A99ABCF3ED29D0A0A542EADF8EB699D7FC2FDE5AFEE98"
+                      },
+                      {
+                          "path":  "data/final/stara_slots.json",
+                          "size_bytes":  54315,
+                          "sha256":  "F08E843997E15980AA5A539BB8DDF24D9EE4D971D04562488BA4693C24591B44"
+                      },
+                      {
+                          "path":  "data/final/starb_slots.json",
+                          "size_bytes":  56327,
+                          "sha256":  "E93C2CC82FC93C6B9399305A2F33A215C7939A79F047A84B1DC09FB5B9E416A2"
+                      },
+                      {
+                          "path":  "data/final/starc_slots.json",
+                          "size_bytes":  56208,
+                          "sha256":  "7053BD0AD9CC003FAB831FC80E56E0870BC3E706077D13DE0520D957E21973E3"
+                      },
+                      {
+                          "path":  "data/final/stard_slots.json",
+                          "size_bytes":  58143,
+                          "sha256":  "F21E8B8F21FC5F79A89D9E772912729A55FD45F477B3E5982EA9D882796AFD5F"
+                      },
+                      {
+                          "path":  "data/final/stare_slots.json",
+                          "size_bytes":  58178,
+                          "sha256":  "986DDA0D311FF0473D3A18E44ABF204FBDAAF7239E94CA9DDFA65E4132999D7C"
+                      },
+                      {
+                          "path":  "data/final/treea_slots.json",
+                          "size_bytes":  54335,
+                          "sha256":  "4D01643952979DA87FFB6BB640529AFC2CA65BD23DB704569F04BB10617DBE1C"
+                      },
+                      {
+                          "path":  "data/final/treeb_slots.json",
+                          "size_bytes":  56349,
+                          "sha256":  "C4A6CFE9FFCC7EFA665D90D7862D4397F6A068FD725989349B5774D347E5DB3A"
+                      },
+                      {
+                          "path":  "data/final/treec_slots.json",
+                          "size_bytes":  58145,
+                          "sha256":  "78A3217DF0F4E39569CC82CD5D04AE21F1A30AD9D62E49898F81DE7AA90DC8E2"
+                      },
+                      {
+                          "path":  "data/final/treed_slots.json",
+                          "size_bytes":  58165,
+                          "sha256":  "3CBF698C11B7F18F15EE95AE84D04903A7027906876ADB2A54C0CEA3A7021CD2"
+                      },
+                      {
+                          "path":  "data/final/treee_slots.json",
+                          "size_bytes":  58170,
+                          "sha256":  "C8B0C4EDCBE63BEF57B937B27865D5B2FB3016C6BBCD2F4F939C62CA68945AC2"
+                      },
+                      {
+                          "path":  "outputs/final/analysis_summary/block_summary.csv",
+                          "size_bytes":  486,
+                          "sha256":  "CA9B59B312F99B704A34F28C022F63F6488DE1784A7A84D4EB9473E8559C08D3"
+                      },
+                      {
+                          "path":  "outputs/final/analysis_summary/scene_counterfactual_summary.csv",
+                          "size_bytes":  3976,
+                          "sha256":  "4463F6F8D5F6168EA1059C3C58D247B86F769D42D4848B947DB9AE3AAD3218DC"
+                      },
+                      {
+                          "path":  "outputs/final/analysis_summary/topology_summary.csv",
+                          "size_bytes":  454,
+                          "sha256":  "42AF442E12B508033FDFD49FE524216DD5E926C124910C8BCA43AB2A4134B318"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineara_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1653,
+                          "sha256":  "B4B28543C4F92C8CDBD998D932950A591E3173BD5DE2C5D21A90E7EDD09C83ED"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineara_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  827,
+                          "sha256":  "4D6C9971B9F68EDB01B39EFA086F4CE2B86B01564A1A9F0A2F89DB3A3F01D879"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineara_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  12034,
+                          "sha256":  "44C4F20FCABA9E9CF0ED22BBA0162AD96ABD860CB798000B7640478285F4C6A6"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/linearb_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1877,
+                          "sha256":  "4A22FBF4FD2080882ACDD2409B7563A467B0DD386346242865A85B586A9AAE54"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/linearb_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  3450,
+                          "sha256":  "20D13C9A9E18F4F398F882CA8BD2EC8258AAB4E6E761A2ACCE25E4B66D00DBA0"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/linearb_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  27212,
+                          "sha256":  "B83BE947B74ACB5361DBBC8662D989C4AEB7FDB653FECCCB1CADC365D38B022B"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/linearc_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1675,
+                          "sha256":  "628F32D437C2DE671D07662A364FF0C2F83F3DC3463D3046F810BEEC55DE0687"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/linearc_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1697,
+                          "sha256":  "CA22EDFA9ACBCE157B36943C6E0C9B363D88FD4ACBED5A42D5912B8F58AA5A53"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/linearc_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  16214,
+                          "sha256":  "1D2E225C4D0B406B7EA7967A319854EC762EA9D4BF5B5EB5920BF4214E5C0221"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineard_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1657,
+                          "sha256":  "DBA2313C095E2EFCA059FDB9699CB1E7CE63C0B335C0C3CD86D425BE7BB199E3"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineard_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1304,
+                          "sha256":  "20E81B776B089F62D1FD37FD9753E4D75098F2AB9C5FFAC3968E973562868413"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineard_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  14532,
+                          "sha256":  "C931CFD3A9222B3187FCEDBEDE5E555550A490E6B0D756A02A1E297F43DCB939"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineare_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1653,
+                          "sha256":  "50F30EFF1E93433BCC95F4654A386E3CB79E8279E3EA9805AF2FA9E03FAB454D"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineare_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1361,
+                          "sha256":  "1C280110626FC082E1CAC08DA3A0DED22AF57B07DB545093BB2B8412E6E06E1F"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/lineare_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  19475,
+                          "sha256":  "D0AEEC66D6F205D51A5D24457F7D9D4704FD1461CD857630B591CD19CDB8151C"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringa_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1674,
+                          "sha256":  "C9310639E72CD401113C86FF4609411D2006F3D42C003E9445718578C32BCB92"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringa_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  2462,
+                          "sha256":  "5917B85DE0724AD7AA3083F83A38062DC62341452E4C947C8A8B1EC214A38849"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringa_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  23528,
+                          "sha256":  "3CBFC1BCAF36E0D263ABD4E52F23FA85C5AA9064908B354EE3F1405919CE3B76"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringb_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1765,
+                          "sha256":  "C91ECB1B4DCA151404ACE68FAB4CC52DA6AE5DBCEF0C06C5471EB78226EB5210"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringb_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  848,
+                          "sha256":  "D466F7B6481363F7F27A23268F7C19A7A836CF8A551B069C67B578901554EF8B"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringb_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  12927,
+                          "sha256":  "60F66486C7A038AB447DD482F809BBB31E80ACF29BE21BBC62E48DE362409B52"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringc_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1892,
+                          "sha256":  "580446BC19B4FC8A210685DA4DCBB2112A67E15B8F0E0D8DAB79ECAEE93725EE"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringc_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1711,
+                          "sha256":  "9F33F653E1297FFF013255F965A7B267154453A482484B4A1B548C6F4C557D26"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringc_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  17787,
+                          "sha256":  "740837DE99A9CEB5E5D03BE2B9A580219DF5DA199018BBD31395DB42F7AAF014"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringd_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1895,
+                          "sha256":  "C7369F0B31971225BEBC49C885CE6C323B447C68441CEAE9DDA57BF9B7248249"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringd_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1198,
+                          "sha256":  "CA41B0442EF12C1B30299F0E6B00448CD91C6134A1B5F2720BE329E49D4670F9"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringd_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  15469,
+                          "sha256":  "7AAD9D27E7A348FDF020FC8BE1D3F6AE8092A2C3A383157E47975013B8B63E32"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringe_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1765,
+                          "sha256":  "2F4F8B5C2A0155C9F187CB5C86D0C464846643E85B0456FA19BA6912492A8BEF"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringe_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1405,
+                          "sha256":  "8CCDE6FE4243CC437523C7EC903FBEB7D1403963F29131A9A496BC92AE9D08CC"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/ringe_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  20460,
+                          "sha256":  "595A9554B912EA15A847D559FDC098162120AE29198D3D769CA63116B9178583"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stara_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1802,
+                          "sha256":  "1D0E7762E6B60FAD9C6D38747A874A105B2799D4CCA583CA3428D2177232FBDA"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stara_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1166,
+                          "sha256":  "8293D90E68873A370A3A82381CBE4DCB2895008C558E8CFCB27E832D383E1AA5"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stara_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  14604,
+                          "sha256":  "862E3AD03D8CC8AAC104AF01C05B1F614EE8C0BE7256F661DC56F80538E6DC55"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/starb_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1863,
+                          "sha256":  "78C31E8B70E6AE568B367F27CAED4817CC843D19DEC23857F7AE10E287571CE2"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/starb_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1361,
+                          "sha256":  "2B08428CA4702409DDB530E9F7511DD652FB6A1C4697478E04FA949EC669BCA4"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/starb_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  21206,
+                          "sha256":  "18A77003480644B94D9BFA2588B5B4D757745BAA03AE0581223BCEA85FD1D172"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/starc_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1665,
+                          "sha256":  "CF22A31A93C96CFB5D8D01B6CD01E70286EFB810555798A2611DC4BF7CA99A29"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/starc_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1167,
+                          "sha256":  "CCB4233C2627B619912C9E41E2FFDF7ACB8B2DA155B0D73D82D193DDC3C66574"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/starc_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  13789,
+                          "sha256":  "92C68C85C61C5A5F56615C2FA777D604CA23D81AEF0E4AC8E54A8FBF73C80220"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stard_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1890,
+                          "sha256":  "78D641509E948C6ED5F8D83E7BCDAA6387E6278D1C1B4F933C6D7E51E0122951"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stard_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1196,
+                          "sha256":  "FCB6EF2C744FD6E9574AE916019A4295F6C1BAEA3983DEB07D5B4FC17D9F4F53"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stard_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  15457,
+                          "sha256":  "7BC440ECF8404E8D1BD00FF55212614F635BD92E2C59F53AACD1544EB2D86760"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stare_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1893,
+                          "sha256":  "F6D6C955F0971889318FB302A6A45A58AE46FB725D7EF55DAFCA62403A50E861"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stare_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  2471,
+                          "sha256":  "58E88AC113B221296ECBD1318F2F05C7621B5FCCFB3D449DB8B359E5B27F1846"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/stare_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  25199,
+                          "sha256":  "6E9905B71F28DD9BD2F53619537ECC8AC70E37958BE7C831737A33D5F6910A0B"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treea_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  2028,
+                          "sha256":  "197D520006CACA4F1B695772C17CC56ABE06A30455A4CF07CA4FFC57BCBFBD59"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treea_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1852,
+                          "sha256":  "405F864A807CBF047E09EAC67B88DE3ABFA590CB80C12E987F2CC0BBE1DBD845"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treea_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  18389,
+                          "sha256":  "17DFE4349C082108A14DFC87ACBF806A87346F2EFE60A1F0D8D99825507A2E1E"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treeb_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1671,
+                          "sha256":  "53B65717D3CE95CD493994A78B8004AA9FB52EC82D93B54B8EE40E328302315F"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treeb_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1513,
+                          "sha256":  "25B5BAC6BD8B56B4E72D187A1BA2B77F28F6A1423DB361A63BD58DB8DFAE758A"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treeb_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  14770,
+                          "sha256":  "02F3BC7C757D4B174D12E3C6F62B7AE9DEFCFBF0A65E63A6F48C0841A2F9875E"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treec_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1675,
+                          "sha256":  "578391FF47F203ECE3E92DFA3890BDF491FED152E7ED00925E27B64C78BC14A4"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treec_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  2851,
+                          "sha256":  "8C6BB629F6E474C6E36340235450C2E9C952C25B677E2ECA371905CA3A58573A"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treec_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  24728,
+                          "sha256":  "D34627A949104EA4BC525E48C646D7746FAE61E8FE28912F8C3B1675EA33A5A2"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treed_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1643,
+                          "sha256":  "60853B42CB2C51DFDA55A54F5967D4B843E678A1677B6C0A40E7BFC942CBD323"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treed_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  819,
+                          "sha256":  "FBB44C20B100FA8BF100804EFFAB412CB43C589F417BB7E3F842CF84CFE15297"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treed_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  11978,
+                          "sha256":  "5F37A9842086DF25CA09B07587158F5B2427C092DD98E531DE634228448DF617"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treee_slots/human_aware_counterfactual_summary.csv",
+                          "size_bytes":  1643,
+                          "sha256":  "6EEC6BECD1B09661B61911521A31038B5A83E19E82928D8C705B8BD64A0554F9"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treee_slots/human_aware_observed_frontier.csv",
+                          "size_bytes":  1335,
+                          "sha256":  "469EF8FBB1605F65499111EA3222496A92210E47D116916B4E30A83014A9E2DF"
+                      },
+                      {
+                          "path":  "outputs/final/human_aware_observed_frontier_final/treee_slots/human_aware_observed_frontier.json",
+                          "size_bytes":  19345,
+                          "sha256":  "09F1443741539BE5280876507CF03A25148F457A386D45FA532C958E58A78637"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/lineara_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  872229,
+                          "sha256":  "1AB705FE729A4B16863257AA78D4CE0402DE6CC3D4AE80641C5640B5B531DB9A"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/linearb_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  1013489,
+                          "sha256":  "A7775C6C9EC29DDE417909E99E0F3212E4536218030B5989736ADCFB5C0CB3D2"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/linearc_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  767275,
+                          "sha256":  "BB7EA7211B73A44403D2AF55848BBA5B60987A28FF3F84E872B079E0A5243564"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/lineard_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  967588,
+                          "sha256":  "DF54823ED741F0BEB0E5311B5B31226668265ABDD0F04C9C6073CD3A79725331"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/lineare_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  564556,
+                          "sha256":  "1F93121D5B1A78AF2AC0FECDF4DA39685FCD1DB3516F2237A711CA5CBF261CEF"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/ringa_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  522817,
+                          "sha256":  "7D296B99D14B0FF465DDEB497A37394828065463287E4DF51C8D61BFFE2805A2"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/ringb_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  585374,
+                          "sha256":  "B360FF605808758767EDC153479942848D3C5E9E0046054A204D03624A4AD485"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/ringc_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  1060177,
+                          "sha256":  "060926C294B0F598050C2146E07B4C10621DF2F6316E6581877A6C32427667D5"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/ringd_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  978467,
+                          "sha256":  "454B3D3F17F6D66C07E35B61B4994F79EA2CF4816FCFD40D6BEA61FA14BB3CBD"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/ringe_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  704568,
+                          "sha256":  "720DC410D0F82C378B9DB9BA1D7A321D038093F28D8E92CD0004C4E3001D98CF"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/stara_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  850993,
+                          "sha256":  "C342756CC0C5A99B7DFA4C507775D16F95D24D57470DFFDF1C00ACD7D356AC1D"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/starb_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  496920,
+                          "sha256":  "6AC4AFD27FC96EC3C129843CD49F51109B92914008570EBC91ED0D7A8E9C070D"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/starc_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  933879,
+                          "sha256":  "022720A533B0743643ECAA488756A56582E7D20441D710C42E4A45FFDC1423B6"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/stard_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  893810,
+                          "sha256":  "716403A3C8081FB062BD22371AB584C751586EA58BDE2C355CCA1B606CABB693"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/stare_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  1067067,
+                          "sha256":  "3E137FE0150B4A33CF9A10BEAB8A89F3E61934BC9F1875F67847E5550F72B9B5"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/treea_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  945105,
+                          "sha256":  "3925DC3872D4AD3F8FD5BE35C196E295C3B8B53208F5D9FEBC8697C6FFD8F18A"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/treeb_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  947803,
+                          "sha256":  "108EA4231421FC5488ED27AAFEFF970032030DCE2A2D6D508A689250A0A38ACD"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/treec_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  907008,
+                          "sha256":  "2E75CE478E72569D3B690ABC9BD3EE65E4388E3B69FA33B6F84A6C5104E2FCAC"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/treed_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  601657,
+                          "sha256":  "F5FB90BC1E973A57BBF7D6FFEFDF1F647D8B52E725BC1A5FCEC9DD8968BF6304"
+                      },
+                      {
+                          "path":  "outputs/final/robot_cost_reference/treee_slots/observed_robot_cost_reference.json",
+                          "size_bytes":  510858,
+                          "sha256":  "CB4CCB6B8F01D97D131D7B15EBFC1DF0A2CD5006725155A83A4FB5495536D085"
+                      }
+                  ]
+}

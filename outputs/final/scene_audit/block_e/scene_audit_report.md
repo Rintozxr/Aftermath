@@ -1,0 +1,30 @@
+# AFTERMATH Scene Geometry Audit
+
+## Scene metrics
+
+```text
+        scene                   source_file topology  room_width_m  room_height_m  obstacle_count  box_count  exit_count  entrance_span_m  exit_span_min_m  exit_span_mean_m  exit_span_max_m  room_area_m2  obstacle_area_m2  free_area_m2  free_area_ratio  skeleton_width_min_m  skeleton_width_p05_m  skeleton_width_p10_m  skeleton_width_median_m  skeleton_width_p90_m  turning_zone_area_m2  turning_zone_count  total_lattice_positions  legal_placement_count  robot_reachable_placement_count  robot_cost_min_m  robot_cost_p10_m  robot_cost_median_m  robot_cost_p90_m  robot_cost_max_m  adult_all_exits_reachable  adult_baseline_mean_m  adult_baseline_max_m  limited_all_exits_reachable  limited_baseline_mean_m  limited_baseline_max_m  wheelchair_all_exits_reachable  wheelchair_baseline_mean_m  wheelchair_baseline_max_m  baseline_all_profiles_all_exits_reachable
+  ringe_slots   data\final\ringe_slots.json     ring           7.0            3.5               6          5           3              1.0              0.9               0.9              0.9          24.5              3.42         21.08         0.860408                   0.1                   0.1                   0.1                 1.200000              1.600000                1.0425                   3                     2112                   1300                             1300          0.550000          1.762132             3.534924          5.459691          6.371320                       True               5.285618              6.433452                         True                 5.283249                6.509188                            True                    5.383249                   6.667767                                       True
+lineare_slots data\final\lineare_slots.json   linear           7.0            3.5               6          5           3              1.0              0.9               0.9              0.9          24.5              3.42         21.08         0.860408                   0.1                   0.1                   0.2                 1.300000              1.527088                0.8575                   3                     2112                   1236                             1236          0.550000          1.577817             4.673833          9.055635         10.166295                       True               6.839171              8.945584                         True                 6.917276                9.062742                            True                    7.034434                   9.209188                                       True
+  stare_slots   data\final\stare_slots.json     star           7.0            3.5               6          5           3              1.0              0.9               0.9              0.9          24.5              3.42         21.08         0.860408                   0.1                   0.1                   0.1                 0.902769              2.043837                3.6275                   3                     2112                   1297                             1297          0.550000          1.260122             2.342031          3.685534          4.397666                       True               3.521320              3.852691                         True                 3.321320                3.652691                            True                    3.270136                   3.611270                                       True
+  treee_slots   data\final\treee_slots.json     tree           7.0            3.5               6          5           3              1.0              0.9               0.9              0.9          24.5              3.42         21.08         0.860408                   0.1                   0.1                   0.1                 1.044031              1.756657                1.6500                   4                     2112                   1219                             1219          1.027817          1.686396             3.148528          5.552082          6.366295                       True               4.371524              5.657716                         True                 4.365111                5.733452                            True                    4.496075                   5.921320                                       True
+```
+
+## Audit flags
+
+```text
+severity         scene                     metric    value  reference                                   message
+    WARN lineare_slots       skeleton_width_p10_m 0.200000   0.100000 Deviation 100.0% exceeds tolerance 15.0%.
+    WARN lineare_slots    skeleton_width_median_m 1.300000   1.122015  Deviation 15.9% exceeds tolerance 10.0%.
+    WARN   stare_slots    skeleton_width_median_m 0.902769   1.122015  Deviation 19.5% exceeds tolerance 10.0%.
+    WARN lineare_slots        robot_cost_median_m 4.673833   3.341726  Deviation 39.9% exceeds tolerance 15.0%.
+    WARN   stare_slots        robot_cost_median_m 2.342031   3.341726  Deviation 29.9% exceeds tolerance 15.0%.
+    WARN lineare_slots      adult_baseline_mean_m 6.839171   4.828571  Deviation 41.6% exceeds tolerance 15.0%.
+    WARN   stare_slots      adult_baseline_mean_m 3.521320   4.828571  Deviation 27.1% exceeds tolerance 15.0%.
+    WARN lineare_slots    limited_baseline_mean_m 6.917276   4.824180  Deviation 43.4% exceeds tolerance 15.0%.
+    WARN   stare_slots    limited_baseline_mean_m 3.321320   4.824180  Deviation 31.2% exceeds tolerance 15.0%.
+    WARN lineare_slots wheelchair_baseline_mean_m 7.034434   4.939662  Deviation 42.4% exceeds tolerance 15.0%.
+    WARN   stare_slots wheelchair_baseline_mean_m 3.270136   4.939662  Deviation 33.8% exceeds tolerance 15.0%.
+```
+
+Widths are raster-derived from the configured path grid and should be used for cross-scene auditing, not as construction drawings.

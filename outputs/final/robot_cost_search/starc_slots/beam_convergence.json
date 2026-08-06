@@ -1,0 +1,1376 @@
+{
+  "schema_version": "1.1",
+  "pilot_type": "beam_width_convergence",
+  "scene_id": "starc_slots",
+  "topology": "star",
+  "source_scene_path": "data\\final\\starc_slots.json",
+  "scanner_config_path": "configs\\scanner.json",
+  "config": {
+    "beam_widths": [
+      5,
+      10,
+      25,
+      50
+    ],
+    "successors_per_node": 10,
+    "max_evaluations_per_node": 50,
+    "budget_m": 50.0,
+    "loaded_cost_weight": 1.0,
+    "terminal_cost_epsilon_m": 1e-09
+  },
+  "candidate_space_restricted": false,
+  "candidate_center_count": 2052,
+  "greedy": {
+    "completed": true,
+    "cost_m": 5.773469135418212,
+    "terminal_state_id": "starc_slots|0.550000,5.475000;0.850000,4.575000;1.450000,4.675000;1.950000,4.675000;3.250000,5.575000"
+  },
+  "best_observed_cost_m": 3.6236405494078636,
+  "important_scope_note": "Best observed beam cost is an empirical upper bound. It is not a proven global optimum unless optimality_proven is true.",
+  "runs": [
+    {
+      "summary": {
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "beam_width": 5,
+        "successors_per_node": 10,
+        "max_evaluations_per_node": 50,
+        "budget_m": 50.0,
+        "loaded_cost_weight": 1.0,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2052,
+        "completed": true,
+        "failure": null,
+        "best_found_cost_m": 3.682219193170554,
+        "greedy_cost_m": 5.773469135418212,
+        "improvement_over_greedy_m": 2.091249942247658,
+        "relative_improvement_over_greedy": 0.36221722039156173,
+        "gap_from_best_observed_m": 0.05857864376269051,
+        "cost_change_from_previous_width_m": null,
+        "same_terminal_as_previous_width": null,
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.750000,4.475000;1.950000,4.075000;2.250000,4.575000",
+        "terminal_candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 801,
+        "elapsed_seconds": 6.023754699999699
+      },
+      "terminal_archive": {
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "candidate_ids": [
+          "starc_slots|0.850000,5.475000;1.450000,4.075000;1.750000,4.475000;1.950000,4.075000;2.250000,4.575000"
+        ],
+        "candidates": [
+          {
+            "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.750000,4.475000;1.950000,4.075000;2.250000,4.575000",
+            "total_charged_cost_m": 3.682219193170554,
+            "cost_gap_m": 0.0,
+            "placed_centres": [
+              [
+                0.85,
+                5.475
+              ],
+              [
+                1.45,
+                4.075
+              ],
+              [
+                1.75,
+                4.475
+              ],
+              [
+                1.95,
+                4.075
+              ],
+              [
+                2.25,
+                4.575
+              ]
+            ]
+          }
+        ]
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "planner": "robot_cost_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 50.0,
+        "remaining_budget_m": 46.31778080682945,
+        "total_charged_cost_m": 3.682219193170554,
+        "total_empty_distance_m": 2.7079879880067224,
+        "total_loaded_distance_m": 0.9742312051638314,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          2.25,
+          5.075
+        ],
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.750000,4.475000;1.950000,4.075000;2.250000,4.575000",
+        "placed_centres": [
+          [
+            0.85,
+            5.475
+          ],
+          [
+            1.45,
+            4.075
+          ],
+          [
+            1.75,
+            4.475
+          ],
+          [
+            1.95,
+            4.075
+          ],
+          [
+            2.25,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "beam_width": 5,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "candidate_center_count": 2052,
+          "terminal_cost_epsilon_m": 1e-09
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 801,
+          "terminal_candidate_count": 1,
+          "terminal_candidates": [
+            {
+              "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.750000,4.475000;1.950000,4.075000;2.250000,4.575000",
+              "total_charged_cost_m": 3.682219193170554,
+              "cost_gap_m": 0.0,
+              "placed_centres": [
+                [
+                  0.85,
+                  5.475
+                ],
+                [
+                  1.45,
+                  4.075
+                ],
+                [
+                  1.75,
+                  4.475
+                ],
+                [
+                  1.95,
+                  4.075
+                ],
+                [
+                  2.25,
+                  4.575
+                ]
+              ],
+              "final_robot_position": [
+                2.25,
+                5.075
+              ]
+            }
+          ],
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 5935,
+              "simulator_evaluation_count": 14,
+              "successful_successor_count": 10,
+              "unique_successor_count": 10,
+              "retained_node_count": 5,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 2,
+              "input_node_count": 5,
+              "proposed_action_count": 22732,
+              "simulator_evaluation_count": 213,
+              "successful_successor_count": 45,
+              "unique_successor_count": 45,
+              "retained_node_count": 5,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 3,
+              "input_node_count": 5,
+              "proposed_action_count": 16356,
+              "simulator_evaluation_count": 230,
+              "successful_successor_count": 34,
+              "unique_successor_count": 34,
+              "retained_node_count": 5,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 4,
+              "input_node_count": 5,
+              "proposed_action_count": 10502,
+              "simulator_evaluation_count": 250,
+              "successful_successor_count": 18,
+              "unique_successor_count": 18,
+              "retained_node_count": 5,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 5,
+              "input_node_count": 5,
+              "proposed_action_count": 5084,
+              "simulator_evaluation_count": 94,
+              "successful_successor_count": 46,
+              "unique_successor_count": 46,
+              "retained_node_count": 5,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "111:120",
+            "box_name": "B2",
+            "target_center": [
+              1.95,
+              4.075
+            ],
+            "empty_distance_m": 0.09807135789365337,
+            "loaded_distance_m": 0.1007106781186559,
+            "charged_cost_m": 0.19878203601230926,
+            "remaining_budget_m": 49.80121796398769,
+            "robot_position": [
+              1.95,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "111:119",
+            "box_name": "B1",
+            "target_center": [
+              1.45,
+              4.075
+            ],
+            "empty_distance_m": 0.6068910180061544,
+            "loaded_distance_m": 0.10689101800615443,
+            "charged_cost_m": 0.7137820360123088,
+            "remaining_budget_m": 49.08743592797538,
+            "robot_position": [
+              1.45,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "111:122",
+            "box_name": "B4",
+            "target_center": [
+              1.75,
+              4.475
+            ],
+            "empty_distance_m": 0.583553390593274,
+            "loaded_distance_m": 0.10071067811865413,
+            "charged_cost_m": 0.6842640687119281,
+            "remaining_budget_m": 48.40317185926345,
+            "robot_position": [
+              1.75,
+              4.975
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "111:123",
+            "box_name": "B5",
+            "target_center": [
+              0.85,
+              5.475
+            ],
+            "empty_distance_m": 0.5820710678118649,
+            "loaded_distance_m": 0.4131370849898472,
+            "charged_cost_m": 0.995208152801712,
+            "remaining_budget_m": 47.40796370646174,
+            "robot_position": [
+              1.425,
+              5.475
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "111:121",
+            "box_name": "B3",
+            "target_center": [
+              2.25,
+              4.575
+            ],
+            "empty_distance_m": 0.8374011537017757,
+            "loaded_distance_m": 0.25278174593051983,
+            "charged_cost_m": 1.0901828996322955,
+            "remaining_budget_m": 46.31778080682945,
+            "robot_position": [
+              2.25,
+              5.075
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "beam_width": 10,
+        "successors_per_node": 10,
+        "max_evaluations_per_node": 50,
+        "budget_m": 50.0,
+        "loaded_cost_weight": 1.0,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2052,
+        "completed": true,
+        "failure": null,
+        "best_found_cost_m": 3.6236405494078636,
+        "greedy_cost_m": 5.773469135418212,
+        "improvement_over_greedy_m": 2.1498285860103485,
+        "relative_improvement_over_greedy": 0.37236339808623947,
+        "gap_from_best_observed_m": 0.0,
+        "cost_change_from_previous_width_m": -0.05857864376269051,
+        "same_terminal_as_previous_width": false,
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+        "terminal_candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 1576,
+        "elapsed_seconds": 12.147090599995863
+      },
+      "terminal_archive": {
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "candidate_ids": [
+          "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000"
+        ],
+        "candidates": [
+          {
+            "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+            "total_charged_cost_m": 3.6236405494078636,
+            "cost_gap_m": 0.0,
+            "placed_centres": [
+              [
+                0.85,
+                5.475
+              ],
+              [
+                1.45,
+                4.075
+              ],
+              [
+                1.65,
+                4.475
+              ],
+              [
+                1.95,
+                4.075
+              ],
+              [
+                2.15,
+                4.575
+              ]
+            ]
+          }
+        ]
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "planner": "robot_cost_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 50.0,
+        "remaining_budget_m": 46.37635945059213,
+        "total_charged_cost_m": 3.6236405494078636,
+        "total_empty_distance_m": 2.749409344244032,
+        "total_loaded_distance_m": 0.8742312051638315,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          2.15,
+          5.075
+        ],
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+        "placed_centres": [
+          [
+            0.85,
+            5.475
+          ],
+          [
+            1.45,
+            4.075
+          ],
+          [
+            1.65,
+            4.475
+          ],
+          [
+            1.95,
+            4.075
+          ],
+          [
+            2.15,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "beam_width": 10,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "candidate_center_count": 2052,
+          "terminal_cost_epsilon_m": 1e-09
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 1576,
+          "terminal_candidate_count": 1,
+          "terminal_candidates": [
+            {
+              "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+              "total_charged_cost_m": 3.6236405494078636,
+              "cost_gap_m": 0.0,
+              "placed_centres": [
+                [
+                  0.85,
+                  5.475
+                ],
+                [
+                  1.45,
+                  4.075
+                ],
+                [
+                  1.65,
+                  4.475
+                ],
+                [
+                  1.95,
+                  4.075
+                ],
+                [
+                  2.15,
+                  4.575
+                ]
+              ],
+              "final_robot_position": [
+                2.15,
+                5.075
+              ]
+            }
+          ],
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 5935,
+              "simulator_evaluation_count": 14,
+              "successful_successor_count": 10,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 45472,
+              "simulator_evaluation_count": 406,
+              "successful_successor_count": 95,
+              "unique_successor_count": 95,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 3,
+              "input_node_count": 10,
+              "proposed_action_count": 32868,
+              "simulator_evaluation_count": 424,
+              "successful_successor_count": 76,
+              "unique_successor_count": 76,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 4,
+              "input_node_count": 10,
+              "proposed_action_count": 21036,
+              "simulator_evaluation_count": 500,
+              "successful_successor_count": 44,
+              "unique_successor_count": 44,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 5,
+              "input_node_count": 10,
+              "proposed_action_count": 10227,
+              "simulator_evaluation_count": 232,
+              "successful_successor_count": 92,
+              "unique_successor_count": 92,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "111:120",
+            "box_name": "B2",
+            "target_center": [
+              1.95,
+              4.075
+            ],
+            "empty_distance_m": 0.09807135789365337,
+            "loaded_distance_m": 0.1007106781186559,
+            "charged_cost_m": 0.19878203601230926,
+            "remaining_budget_m": 49.80121796398769,
+            "robot_position": [
+              1.95,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "111:119",
+            "box_name": "B1",
+            "target_center": [
+              1.45,
+              4.075
+            ],
+            "empty_distance_m": 0.6068910180061544,
+            "loaded_distance_m": 0.10689101800615443,
+            "charged_cost_m": 0.7137820360123088,
+            "remaining_budget_m": 49.08743592797538,
+            "robot_position": [
+              1.45,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "111:122",
+            "box_name": "B4",
+            "target_center": [
+              1.65,
+              4.475
+            ],
+            "empty_distance_m": 0.583553390593274,
+            "loaded_distance_m": 0.10071067811865413,
+            "charged_cost_m": 0.6842640687119281,
+            "remaining_budget_m": 48.40317185926345,
+            "robot_position": [
+              1.65,
+              4.975
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "111:123",
+            "box_name": "B5",
+            "target_center": [
+              0.85,
+              5.475
+            ],
+            "empty_distance_m": 0.6234924240491744,
+            "loaded_distance_m": 0.4131370849898472,
+            "charged_cost_m": 1.0366295090390216,
+            "remaining_budget_m": 47.36654235022443,
+            "robot_position": [
+              1.425,
+              5.475
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "111:121",
+            "box_name": "B3",
+            "target_center": [
+              2.15,
+              4.575
+            ],
+            "empty_distance_m": 0.8374011537017757,
+            "loaded_distance_m": 0.15278174593051988,
+            "charged_cost_m": 0.9901828996322956,
+            "remaining_budget_m": 46.37635945059213,
+            "robot_position": [
+              2.15,
+              5.075
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "beam_width": 25,
+        "successors_per_node": 10,
+        "max_evaluations_per_node": 50,
+        "budget_m": 50.0,
+        "loaded_cost_weight": 1.0,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2052,
+        "completed": true,
+        "failure": null,
+        "best_found_cost_m": 3.6236405494078636,
+        "greedy_cost_m": 5.773469135418212,
+        "improvement_over_greedy_m": 2.1498285860103485,
+        "relative_improvement_over_greedy": 0.37236339808623947,
+        "gap_from_best_observed_m": 0.0,
+        "cost_change_from_previous_width_m": 0.0,
+        "same_terminal_as_previous_width": true,
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+        "terminal_candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 3228,
+        "elapsed_seconds": 23.608206599994446
+      },
+      "terminal_archive": {
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "candidate_ids": [
+          "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000"
+        ],
+        "candidates": [
+          {
+            "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+            "total_charged_cost_m": 3.6236405494078636,
+            "cost_gap_m": 0.0,
+            "placed_centres": [
+              [
+                0.85,
+                5.475
+              ],
+              [
+                1.45,
+                4.075
+              ],
+              [
+                1.65,
+                4.475
+              ],
+              [
+                1.95,
+                4.075
+              ],
+              [
+                2.15,
+                4.575
+              ]
+            ]
+          }
+        ]
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "planner": "robot_cost_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 50.0,
+        "remaining_budget_m": 46.37635945059213,
+        "total_charged_cost_m": 3.6236405494078636,
+        "total_empty_distance_m": 2.749409344244032,
+        "total_loaded_distance_m": 0.8742312051638315,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          2.15,
+          5.075
+        ],
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+        "placed_centres": [
+          [
+            0.85,
+            5.475
+          ],
+          [
+            1.45,
+            4.075
+          ],
+          [
+            1.65,
+            4.475
+          ],
+          [
+            1.95,
+            4.075
+          ],
+          [
+            2.15,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "beam_width": 25,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "candidate_center_count": 2052,
+          "terminal_cost_epsilon_m": 1e-09
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 3228,
+          "terminal_candidate_count": 1,
+          "terminal_candidates": [
+            {
+              "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+              "total_charged_cost_m": 3.6236405494078636,
+              "cost_gap_m": 0.0,
+              "placed_centres": [
+                [
+                  0.85,
+                  5.475
+                ],
+                [
+                  1.45,
+                  4.075
+                ],
+                [
+                  1.65,
+                  4.475
+                ],
+                [
+                  1.95,
+                  4.075
+                ],
+                [
+                  2.15,
+                  4.575
+                ]
+              ],
+              "final_robot_position": [
+                2.15,
+                5.075
+              ]
+            }
+          ],
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 5935,
+              "simulator_evaluation_count": 14,
+              "successful_successor_count": 10,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 45472,
+              "simulator_evaluation_count": 406,
+              "successful_successor_count": 95,
+              "unique_successor_count": 95,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 3,
+              "input_node_count": 25,
+              "proposed_action_count": 81834,
+              "simulator_evaluation_count": 984,
+              "successful_successor_count": 208,
+              "unique_successor_count": 173,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 4,
+              "input_node_count": 25,
+              "proposed_action_count": 52554,
+              "simulator_evaluation_count": 1222,
+              "successful_successor_count": 130,
+              "unique_successor_count": 130,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 5,
+              "input_node_count": 25,
+              "proposed_action_count": 25546,
+              "simulator_evaluation_count": 602,
+              "successful_successor_count": 237,
+              "unique_successor_count": 237,
+              "retained_node_count": 25,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "111:120",
+            "box_name": "B2",
+            "target_center": [
+              1.95,
+              4.075
+            ],
+            "empty_distance_m": 0.09807135789365337,
+            "loaded_distance_m": 0.1007106781186559,
+            "charged_cost_m": 0.19878203601230926,
+            "remaining_budget_m": 49.80121796398769,
+            "robot_position": [
+              1.95,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "111:119",
+            "box_name": "B1",
+            "target_center": [
+              1.45,
+              4.075
+            ],
+            "empty_distance_m": 0.6068910180061544,
+            "loaded_distance_m": 0.10689101800615443,
+            "charged_cost_m": 0.7137820360123088,
+            "remaining_budget_m": 49.08743592797538,
+            "robot_position": [
+              1.45,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "111:122",
+            "box_name": "B4",
+            "target_center": [
+              1.65,
+              4.475
+            ],
+            "empty_distance_m": 0.583553390593274,
+            "loaded_distance_m": 0.10071067811865413,
+            "charged_cost_m": 0.6842640687119281,
+            "remaining_budget_m": 48.40317185926345,
+            "robot_position": [
+              1.65,
+              4.975
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "111:123",
+            "box_name": "B5",
+            "target_center": [
+              0.85,
+              5.475
+            ],
+            "empty_distance_m": 0.6234924240491744,
+            "loaded_distance_m": 0.4131370849898472,
+            "charged_cost_m": 1.0366295090390216,
+            "remaining_budget_m": 47.36654235022443,
+            "robot_position": [
+              1.425,
+              5.475
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "111:121",
+            "box_name": "B3",
+            "target_center": [
+              2.15,
+              4.575
+            ],
+            "empty_distance_m": 0.8374011537017757,
+            "loaded_distance_m": 0.15278174593051988,
+            "charged_cost_m": 0.9901828996322956,
+            "remaining_budget_m": 46.37635945059213,
+            "robot_position": [
+              2.15,
+              5.075
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    },
+    {
+      "summary": {
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "beam_width": 50,
+        "successors_per_node": 10,
+        "max_evaluations_per_node": 50,
+        "budget_m": 50.0,
+        "loaded_cost_weight": 1.0,
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_space_restricted": false,
+        "candidate_center_count": 2052,
+        "completed": true,
+        "failure": null,
+        "best_found_cost_m": 3.6236405494078636,
+        "greedy_cost_m": 5.773469135418212,
+        "improvement_over_greedy_m": 2.1498285860103485,
+        "relative_improvement_over_greedy": 0.37236339808623947,
+        "gap_from_best_observed_m": 0.0,
+        "cost_change_from_previous_width_m": 0.0,
+        "same_terminal_as_previous_width": true,
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+        "terminal_candidate_count": 1,
+        "search_truncated": true,
+        "optimality_proven": false,
+        "total_simulator_evaluations": 5809,
+        "elapsed_seconds": 45.77528860000166
+      },
+      "terminal_archive": {
+        "terminal_cost_epsilon_m": 1e-09,
+        "candidate_count": 1,
+        "candidate_ids": [
+          "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000"
+        ],
+        "candidates": [
+          {
+            "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+            "total_charged_cost_m": 3.6236405494078636,
+            "cost_gap_m": 0.0,
+            "placed_centres": [
+              [
+                0.85,
+                5.475
+              ],
+              [
+                1.45,
+                4.075
+              ],
+              [
+                1.65,
+                4.475
+              ],
+              [
+                1.95,
+                4.075
+              ],
+              [
+                2.15,
+                4.575
+              ]
+            ]
+          }
+        ]
+      },
+      "episode_record": {
+        "schema_version": "1.1",
+        "scene_id": "starc_slots",
+        "topology": "star",
+        "planner": "robot_cost_beam",
+        "seed": null,
+        "completed": true,
+        "failure": null,
+        "initial_budget_m": 50.0,
+        "remaining_budget_m": 46.37635945059213,
+        "total_charged_cost_m": 3.6236405494078636,
+        "total_empty_distance_m": 2.749409344244032,
+        "total_loaded_distance_m": 0.8742312051638315,
+        "completed_step_count": 5,
+        "decision_count": 5,
+        "failure_step_number": null,
+        "final_robot_position": [
+          2.15,
+          5.075
+        ],
+        "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+        "placed_centres": [
+          [
+            0.85,
+            5.475
+          ],
+          [
+            1.45,
+            4.075
+          ],
+          [
+            1.65,
+            4.475
+          ],
+          [
+            1.95,
+            4.075
+          ],
+          [
+            2.15,
+            4.575
+          ]
+        ],
+        "planner_parameters": {
+          "loaded_cost_weight": 1.0,
+          "beam_width": 50,
+          "successors_per_node": 10,
+          "max_evaluations_per_node": 50,
+          "candidate_center_count": 2052,
+          "terminal_cost_epsilon_m": 1e-09
+        },
+        "planner_diagnostics": {
+          "candidate_space_restricted": false,
+          "search_truncated": true,
+          "optimality_proven": false,
+          "total_simulator_evaluations": 5809,
+          "terminal_candidate_count": 1,
+          "terminal_candidates": [
+            {
+              "terminal_state_id": "starc_slots|0.850000,5.475000;1.450000,4.075000;1.650000,4.475000;1.950000,4.075000;2.150000,4.575000",
+              "total_charged_cost_m": 3.6236405494078636,
+              "cost_gap_m": 0.0,
+              "placed_centres": [
+                [
+                  0.85,
+                  5.475
+                ],
+                [
+                  1.45,
+                  4.075
+                ],
+                [
+                  1.65,
+                  4.475
+                ],
+                [
+                  1.95,
+                  4.075
+                ],
+                [
+                  2.15,
+                  4.575
+                ]
+              ],
+              "final_robot_position": [
+                2.15,
+                5.075
+              ]
+            }
+          ],
+          "layer_stats": [
+            {
+              "depth": 1,
+              "input_node_count": 1,
+              "proposed_action_count": 5935,
+              "simulator_evaluation_count": 14,
+              "successful_successor_count": 10,
+              "unique_successor_count": 10,
+              "retained_node_count": 10,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": false,
+              "truncated": true
+            },
+            {
+              "depth": 2,
+              "input_node_count": 10,
+              "proposed_action_count": 45472,
+              "simulator_evaluation_count": 406,
+              "successful_successor_count": 95,
+              "unique_successor_count": 95,
+              "retained_node_count": 50,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 3,
+              "input_node_count": 50,
+              "proposed_action_count": 163917,
+              "simulator_evaluation_count": 1932,
+              "successful_successor_count": 417,
+              "unique_successor_count": 382,
+              "retained_node_count": 50,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 4,
+              "input_node_count": 50,
+              "proposed_action_count": 105300,
+              "simulator_evaluation_count": 2187,
+              "successful_successor_count": 313,
+              "unique_successor_count": 313,
+              "retained_node_count": 50,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            },
+            {
+              "depth": 5,
+              "input_node_count": 50,
+              "proposed_action_count": 51303,
+              "simulator_evaluation_count": 1270,
+              "successful_successor_count": 472,
+              "unique_successor_count": 472,
+              "retained_node_count": 50,
+              "per_node_limit_truncated": true,
+              "beam_width_truncated": true,
+              "truncated": true
+            }
+          ]
+        },
+        "steps": [
+          {
+            "step_number": 1,
+            "box_id": "111:120",
+            "box_name": "B2",
+            "target_center": [
+              1.95,
+              4.075
+            ],
+            "empty_distance_m": 0.09807135789365337,
+            "loaded_distance_m": 0.1007106781186559,
+            "charged_cost_m": 0.19878203601230926,
+            "remaining_budget_m": 49.80121796398769,
+            "robot_position": [
+              1.95,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 2,
+            "box_id": "111:119",
+            "box_name": "B1",
+            "target_center": [
+              1.45,
+              4.075
+            ],
+            "empty_distance_m": 0.6068910180061544,
+            "loaded_distance_m": 0.10689101800615443,
+            "charged_cost_m": 0.7137820360123088,
+            "remaining_budget_m": 49.08743592797538,
+            "robot_position": [
+              1.45,
+              4.575
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 3,
+            "box_id": "111:122",
+            "box_name": "B4",
+            "target_center": [
+              1.65,
+              4.475
+            ],
+            "empty_distance_m": 0.583553390593274,
+            "loaded_distance_m": 0.10071067811865413,
+            "charged_cost_m": 0.6842640687119281,
+            "remaining_budget_m": 48.40317185926345,
+            "robot_position": [
+              1.65,
+              4.975
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 4,
+            "box_id": "111:123",
+            "box_name": "B5",
+            "target_center": [
+              0.85,
+              5.475
+            ],
+            "empty_distance_m": 0.6234924240491744,
+            "loaded_distance_m": 0.4131370849898472,
+            "charged_cost_m": 1.0366295090390216,
+            "remaining_budget_m": 47.36654235022443,
+            "robot_position": [
+              1.425,
+              5.475
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          },
+          {
+            "step_number": 5,
+            "box_id": "111:121",
+            "box_name": "B3",
+            "target_center": [
+              2.15,
+              4.575
+            ],
+            "empty_distance_m": 0.8374011537017757,
+            "loaded_distance_m": 0.15278174593051988,
+            "charged_cost_m": 0.9901828996322956,
+            "remaining_budget_m": 46.37635945059213,
+            "robot_position": [
+              2.15,
+              5.075
+            ],
+            "proposed_action_count": null,
+            "simulator_evaluation_count": null,
+            "near_optimal_pool_size": null,
+            "selected_probability": null,
+            "selected_objective_m": null,
+            "j_min_m": null
+          }
+        ]
+      }
+    }
+  ]
+}

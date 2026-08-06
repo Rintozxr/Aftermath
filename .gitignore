@@ -1,0 +1,27 @@
+﻿# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary development backups
+*.before_*
+outputs/development_backups/
+
+# Ignore non-final output trees
+outputs/*
+!outputs/final/
+
+# Superseded final-stage archives
+outputs/final/robot_cost_reference_pre_human_aware/
+outputs/final/robot_cost_reference_beam_only/
+outputs/final/human_aware_observed_frontier/

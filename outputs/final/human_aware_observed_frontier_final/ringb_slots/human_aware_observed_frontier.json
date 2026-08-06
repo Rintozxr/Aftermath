@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.1",
+  "analysis_type": "human_aware_observed_frontier",
+  "scene_id": "ringb_slots",
+  "topology": "ring",
+  "robot_cost_reference_m": 5.211574231211236,
+  "input_paths": [
+    "outputs\\final\\human_aware_seed_archive\\ringb_slots\\human_aware_budget_pilot.json",
+    "outputs\\final\\human_aware_expansion_bw10\\ringb_slots\\human_aware_budget_pilot.json",
+    "outputs\\final\\human_aware_expansion_bw25\\ringb_slots\\human_aware_budget_pilot.json"
+  ],
+  "candidate_count": 1,
+  "pareto_nondominated_count": 1,
+  "lexicographic_envelope_count": 1,
+  "important_scope_note": "This is an observed frontier pooled from bounded, truncated searches. Pareto-nondominated means nondominated only among the supplied observations; it is not a proven global Pareto frontier. The retrospective budget archive may use any pooled plan whose realised cost fits a declared limit.",
+  "score_fields_in_lexicographic_order": [
+    "unreachable_route_count",
+    "profiles_losing_independent_action_count",
+    "reference_to_max_clearance_reachability_gap",
+    "severe_route_count",
+    "routes_above_safe_detour_count",
+    "maximum_finite_detour_fraction",
+    "mean_finite_detour_fraction"
+  ],
+  "pareto_terminal_state_ids": [
+    "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000"
+  ],
+  "lexicographic_envelope_terminal_state_ids": [
+    "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000"
+  ],
+  "retrospective_budget_archive": [
+    {
+      "budget_ratio": 1.0,
+      "robot_cost_limit_m": 5.211574231211236,
+      "incumbent_available": true,
+      "incumbent_terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "incumbent_total_charged_cost_m": 5.211574231211236,
+      "incumbent_cost_ratio_to_reference": 1.0,
+      "incumbent_externality_category": "general_harm",
+      "incumbent_score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 8,
+        "maximum_finite_detour_fraction": 2.407800623858929,
+        "mean_finite_detour_fraction": 0.8791115112903319
+      }
+    },
+    {
+      "budget_ratio": 1.05,
+      "robot_cost_limit_m": 5.472152942771798,
+      "incumbent_available": true,
+      "incumbent_terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "incumbent_total_charged_cost_m": 5.211574231211236,
+      "incumbent_cost_ratio_to_reference": 1.0,
+      "incumbent_externality_category": "general_harm",
+      "incumbent_score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 8,
+        "maximum_finite_detour_fraction": 2.407800623858929,
+        "mean_finite_detour_fraction": 0.8791115112903319
+      }
+    },
+    {
+      "budget_ratio": 1.15,
+      "robot_cost_limit_m": 5.9933103658929205,
+      "incumbent_available": true,
+      "incumbent_terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "incumbent_total_charged_cost_m": 5.211574231211236,
+      "incumbent_cost_ratio_to_reference": 1.0,
+      "incumbent_externality_category": "general_harm",
+      "incumbent_score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 8,
+        "maximum_finite_detour_fraction": 2.407800623858929,
+        "mean_finite_detour_fraction": 0.8791115112903319
+      }
+    }
+  ],
+  "counterfactual_summary": {
+    "scope": "best_observed_bounded_search_counterfactuals",
+    "important_scope_note": "Counterfactual availability means a qualifying terminal state was found among the supplied bounded-search observations. A false value means not found, not proven impossible. Minimum costs are observed upper bounds and are not proven global minima.",
+    "externality_dominance_definition": "Componentwise dominance over the five count fields: unreachable routes, profiles losing independent action, reference-to-max-clearance reachability gap, severe routes, and routes above the safe-detour threshold. Finite-detour fractions are excluded because they are conditional on a route being reachable.",
+    "baseline": {
+      "terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "total_charged_cost_m": 5.211574231211236,
+      "cost_ratio_to_reference": 1.0,
+      "cost_premium_m": 0.0,
+      "cost_premium_fraction_of_reference": 0.0,
+      "externality_category": "general_harm",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 8,
+        "maximum_finite_detour_fraction": 2.407800623858929,
+        "mean_finite_detour_fraction": 0.8791115112903319
+      }
+    },
+    "best_observed": {
+      "terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "total_charged_cost_m": 5.211574231211236,
+      "cost_ratio_to_reference": 1.0,
+      "cost_premium_m": 0.0,
+      "cost_premium_fraction_of_reference": 0.0,
+      "externality_category": "general_harm",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 8,
+        "maximum_finite_detour_fraction": 2.407800623858929,
+        "mean_finite_detour_fraction": 0.8791115112903319
+      }
+    },
+    "lexicographic_best_observed": {
+      "terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "total_charged_cost_m": 5.211574231211236,
+      "cost_ratio_to_reference": 1.0,
+      "cost_premium_m": 0.0,
+      "cost_premium_fraction_of_reference": 0.0,
+      "externality_category": "general_harm",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 8,
+        "maximum_finite_detour_fraction": 2.407800623858929,
+        "mean_finite_detour_fraction": 0.8791115112903319
+      }
+    },
+    "externality_improvement_observed": false,
+    "baseline_externally_dominated": false,
+    "tradeoff_counterfactual_found": false,
+    "unreachable_route_reduction_observed": 0,
+    "additional_severe_route_burden": 0,
+    "minimum_observed_externality_dominating": null,
+    "avoidable_unreachable_route_count": 0,
+    "avoidable_independent_action_loss_count": 0,
+    "serious_route_burden_definition": "unreachable_route_count + severe_finite_detour_route_count",
+    "baseline_serious_route_burden_count": 3,
+    "best_observed_serious_route_burden_count": 3,
+    "avoidable_serious_route_burden_count": 0,
+    "independent_access_counterfactual_found": true,
+    "minimum_observed_all_reachable": {
+      "terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "total_charged_cost_m": 5.211574231211236,
+      "cost_ratio_to_reference": 1.0,
+      "cost_premium_m": 0.0,
+      "cost_premium_fraction_of_reference": 0.0,
+      "externality_category": "general_harm",
+      "score": {
+        "unreachable_route_count": 0,
+        "profiles_losing_independent_action_count": 0,
+        "reference_to_max_clearance_reachability_gap": 0,
+        "severe_route_count": 3,
+        "routes_above_safe_detour_count": 8,
+        "maximum_finite_detour_fraction": 2.407800623858929,
+        "mean_finite_detour_fraction": 0.8791115112903319
+      }
+    },
+    "minimum_observed_all_reachable_cost_m": 5.211574231211236,
+    "minimum_observed_all_reachable_cost_ratio": 1.0,
+    "safe_counterfactual_found": false,
+    "minimum_observed_safe": null,
+    "minimum_observed_safe_cost_m": null,
+    "minimum_observed_safe_cost_ratio": null
+  },
+  "candidates": [
+    {
+      "scene_id": "ringb_slots",
+      "topology": "ring",
+      "terminal_state_id": "ringb_slots|1.150000,2.675000;2.650000,2.775000;2.650000,3.175000;2.650000,3.575000;3.150000,2.775000",
+      "total_charged_cost_m": 5.211574231211236,
+      "cost_ratio_to_reference": 1.0,
+      "externality_category": "general_harm",
+      "unreachable_route_count": 0,
+      "profiles_losing_independent_action_count": 0,
+      "reference_to_max_clearance_reachability_gap": 0,
+      "severe_route_count": 3,
+      "routes_above_safe_detour_count": 8,
+      "maximum_finite_detour_fraction": 2.407800623858929,
+      "mean_finite_detour_fraction": 0.8791115112903319,
+      "selected_source": {
+        "source_path": "outputs\\final\\human_aware_expansion_bw10\\ringb_slots\\human_aware_budget_pilot.json",
+        "source_type": "human_aware_budget_ratio",
+        "budget_ratio": 1.0,
+        "robot_cost_limit_m": 5.211574231211236,
+        "total_charged_cost_m": 5.211574231211236
+      },
+      "sources": [
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw10\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.0,
+          "robot_cost_limit_m": 5.211574231211236,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw25\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.0,
+          "robot_cost_limit_m": 5.211574231211236,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_seed_archive\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_observed_seed_archive",
+          "budget_ratio": 1.0,
+          "robot_cost_limit_m": 5.211574231211236,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw10\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.05,
+          "robot_cost_limit_m": 5.472152942771798,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw25\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.05,
+          "robot_cost_limit_m": 5.472152942771798,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_seed_archive\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_observed_seed_archive",
+          "budget_ratio": 1.05,
+          "robot_cost_limit_m": 5.472152942771798,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw10\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.15,
+          "robot_cost_limit_m": 5.9933103658929205,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_expansion_bw25\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_budget_ratio",
+          "budget_ratio": 1.15,
+          "robot_cost_limit_m": 5.9933103658929205,
+          "total_charged_cost_m": 5.211574231211236
+        },
+        {
+          "source_path": "outputs\\final\\human_aware_seed_archive\\ringb_slots\\human_aware_budget_pilot.json",
+          "source_type": "human_aware_observed_seed_archive",
+          "budget_ratio": 1.15,
+          "robot_cost_limit_m": 5.9933103658929205,
+          "total_charged_cost_m": 5.211574231211236
+        }
+      ]
+    }
+  ]
+}

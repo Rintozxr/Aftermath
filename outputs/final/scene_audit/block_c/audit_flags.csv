@@ -1,0 +1,5 @@
+severity,scene,metric,value,reference,message
+WARN,ringc_slots,skeleton_width_p10_m,0.1,0.2,Deviation 50.0% exceeds tolerance 15.0%.
+WARN,ringc_slots,skeleton_width_median_m,1.3,1.0,Deviation 30.0% exceeds tolerance 10.0%.
+WARN,starc_slots,skeleton_width_median_m,1.1,1.0,Deviation 10.0% exceeds tolerance 10.0%.
+WARN,ringc_slots,robot_cost_median_m,3.2677669529663653,2.7692388155425096,Deviation 18.0% exceeds tolerance 15.0%.

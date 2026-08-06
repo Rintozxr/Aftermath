@@ -1,0 +1,4 @@
+severity,scene,metric,value,reference,message
+WARN,linearb_slots,adult_baseline_mean_m,5.6232828269944894,4.270279579551071,Deviation 31.7% exceeds tolerance 15.0%.
+WARN,linearb_slots,limited_baseline_mean_m,5.5704232790735935,4.210516472257289,Deviation 32.3% exceeds tolerance 15.0%.
+WARN,linearb_slots,wheelchair_baseline_mean_m,5.635414861350454,4.205634918610399,Deviation 34.0% exceeds tolerance 15.0%.

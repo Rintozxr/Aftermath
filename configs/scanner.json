@@ -1,0 +1,11 @@
+{
+  "scan_step_m": 0.1,
+  "path_grid_m": 0.05,
+  "adult_width_m": 0.6,
+  "limited_width_m": 0.75,
+  "wheelchair_width_m": 0.9,
+  "safe_detour_threshold": 0.1,
+  "selective_detour_threshold": 0.3,
+  "pair_cost_gap": 0.03,
+  "pair_min_spacing_m": 0.5
+}
