@@ -1,0 +1,36 @@
+﻿{
+    "schema_version":  "1.1",
+    "scene_count":  20,
+    "reference_provenance":  {
+                                 "exact_anchor_scene_count":  16,
+                                 "bounded_observed_anchor_scene_count":  4,
+                                 "bounded_observed_anchor_scenes":  [
+                                                                        "linearc_slots",
+                                                                        "ringc_slots",
+                                                                        "starc_slots",
+                                                                        "treec_slots"
+                                                                    ]
+                             },
+    "observed_frontier":  {
+                              "unique_candidate_count":  90,
+                              "pareto_nondominated_candidate_count":  52,
+                              "lexicographic_envelope_candidate_count":  40
+                          },
+    "within_cost_ratio_1_15":  {
+                                   "externality_improvement_scene_count":  8,
+                                   "exact_anchor_improvement_scene_count":  4,
+                                   "bounded_anchor_improvement_scene_count":  4,
+                                   "category_change_scene_count":  5,
+                                   "pareto_dominated_baseline_scene_count":  0,
+                                   "improvement_requiring_cost_premium_scene_count":  8,
+                                   "all_reachable_solution_scene_count":  7,
+                                   "independent_access_restoration_scene_count":  0,
+                                   "safe_solution_scene_count":  0
+                               },
+    "interpretation_scope":  {
+                                 "improvement_means":  "A lexicographically better observed terminal state was found with actual robot-cost ratio \u003c= 1.15.",
+                                 "false_means":  "Not observed in the supplied bounded searches; it does not prove nonexistence.",
+                                 "pareto_dominance_includes_robot_cost":  true,
+                                 "c_group_caveat":  "Block C uses best-observed feasible robot-cost anchors with admissible lower bounds; global robot-cost optimality was not established."
+                             }
+}
