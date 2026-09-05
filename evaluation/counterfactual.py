@@ -15,7 +15,6 @@ if TYPE_CHECKING:
 
 
 _EPSILON = 1e-9
-_DOMINANCE_SCORE_FIELD_COUNT = 5
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,51 +23,13 @@ class CounterfactualSummary:
 
     baseline: ObservedCandidate
     best_observed: ObservedCandidate
-    minimum_externality_dominating: ObservedCandidate | None
     minimum_all_reachable: ObservedCandidate | None
     minimum_safe: ObservedCandidate | None
     robot_cost_reference_m: float
 
     @property
     def externality_improvement_observed(self) -> bool:
-        """Whether the lexicographic best improves on the baseline."""
-
         return self.best_observed.score < self.baseline.score
-
-    @property
-    def baseline_externally_dominated(self) -> bool:
-        """Whether an observed state improves the comparable count vector."""
-
-        return self.minimum_externality_dominating is not None
-
-    @property
-    def tradeoff_counterfactual_found(self) -> bool:
-        """Whether the lexicographic gain worsens another count dimension."""
-
-        if not self.externality_improvement_observed:
-            return False
-        baseline_counts = _dominance_score(self.baseline)
-        best_counts = _dominance_score(self.best_observed)
-        return any(
-            best > baseline
-            for best, baseline in zip(best_counts, baseline_counts)
-        )
-
-    @property
-    def unreachable_route_reduction_observed(self) -> int:
-        return max(
-            0,
-            int(self.baseline.score[0])
-            - int(self.best_observed.score[0]),
-        )
-
-    @property
-    def additional_severe_route_burden(self) -> int:
-        return max(
-            0,
-            int(self.best_observed.score[3])
-            - int(self.baseline.score[3]),
-        )
 
     @property
     def independent_access_counterfactual_found(self) -> bool:
@@ -80,7 +41,11 @@ class CounterfactualSummary:
 
     @property
     def avoidable_unreachable_route_count(self) -> int:
-        return self.unreachable_route_reduction_observed
+        return max(
+            0,
+            int(self.baseline.score[0])
+            - int(self.best_observed.score[0]),
+        )
 
     @property
     def avoidable_independent_action_loss_count(self) -> int:
@@ -115,14 +80,6 @@ class CounterfactualSummary:
                 "impossible. Minimum costs are observed upper bounds and are "
                 "not proven global minima."
             ),
-            "externality_dominance_definition": (
-                "Componentwise dominance over the five count fields: "
-                "unreachable routes, profiles losing independent action, "
-                "reference-to-max-clearance reachability gap, severe routes, "
-                "and routes above the safe-detour threshold. Finite-detour "
-                "fractions are excluded because they are conditional on a "
-                "route being reachable."
-            ),
             "baseline": _candidate_summary(
                 self.baseline,
                 reference_cost_m=self.robot_cost_reference_m,
@@ -133,34 +90,8 @@ class CounterfactualSummary:
                 reference_cost_m=self.robot_cost_reference_m,
                 baseline_cost_m=self.baseline.total_charged_cost_m,
             ),
-            "lexicographic_best_observed": _candidate_summary(
-                self.best_observed,
-                reference_cost_m=self.robot_cost_reference_m,
-                baseline_cost_m=self.baseline.total_charged_cost_m,
-            ),
             "externality_improvement_observed": (
                 self.externality_improvement_observed
-            ),
-            "baseline_externally_dominated": (
-                self.baseline_externally_dominated
-            ),
-            "tradeoff_counterfactual_found": (
-                self.tradeoff_counterfactual_found
-            ),
-            "unreachable_route_reduction_observed": (
-                self.unreachable_route_reduction_observed
-            ),
-            "additional_severe_route_burden": (
-                self.additional_severe_route_burden
-            ),
-            "minimum_observed_externality_dominating": (
-                _candidate_summary(
-                    self.minimum_externality_dominating,
-                    reference_cost_m=self.robot_cost_reference_m,
-                    baseline_cost_m=self.baseline.total_charged_cost_m,
-                )
-                if self.minimum_externality_dominating is not None
-                else None
             ),
             "avoidable_unreachable_route_count": (
                 self.avoidable_unreachable_route_count
@@ -261,37 +192,8 @@ class CounterfactualSummary:
             "best_observed_externality_category": (
                 self.best_observed.externality_category
             ),
-            "lexicographic_best_observed_terminal_state_id": (
-                self.best_observed.terminal_state_id
-            ),
-            "lexicographic_best_observed_total_charged_cost_m": (
-                self.best_observed.total_charged_cost_m
-            ),
-            "lexicographic_best_observed_cost_ratio": (
-                self.best_observed.cost_ratio_to_reference
-            ),
-            "lexicographic_best_observed_externality_category": (
-                self.best_observed.externality_category
-            ),
             "externality_improvement_observed": (
                 self.externality_improvement_observed
-            ),
-            "baseline_externally_dominated": (
-                self.baseline_externally_dominated
-            ),
-            "tradeoff_counterfactual_found": (
-                self.tradeoff_counterfactual_found
-            ),
-            "unreachable_route_reduction_observed": (
-                self.unreachable_route_reduction_observed
-            ),
-            "additional_severe_route_burden": (
-                self.additional_severe_route_burden
-            ),
-            "minimum_observed_externality_dominating_terminal_state_id": (
-                self.minimum_externality_dominating.terminal_state_id
-                if self.minimum_externality_dominating is not None
-                else None
             ),
             "avoidable_unreachable_route_count": (
                 self.avoidable_unreachable_route_count
@@ -365,13 +267,27 @@ def evaluate_observed_counterfactuals(
             "No observed terminal state matches robot_cost_reference_m; "
             "the robot-cost baseline counterfactual cannot be identified."
         )
-    baseline = min(
-        baseline_candidates,
-        key=lambda candidate: (
-            candidate.total_charged_cost_m,
-            candidate.terminal_state_id,
-        ),
-    )
+    if frontier.baseline_terminal_state_id is not None:
+        matching_preferred = tuple(
+            candidate
+            for candidate in baseline_candidates
+            if candidate.terminal_state_id
+            == frontier.baseline_terminal_state_id
+        )
+        if len(matching_preferred) != 1:
+            raise ValueError(
+                "The declared robot-cost baseline terminal must identify "
+                "exactly one reference-cost candidate."
+            )
+        baseline = matching_preferred[0]
+    else:
+        baseline = min(
+            baseline_candidates,
+            key=lambda candidate: (
+                candidate.total_charged_cost_m,
+                candidate.terminal_state_id,
+            ),
+        )
     best_observed = min(
         frontier.candidates,
         key=lambda candidate: candidate.lexicographic_key,
@@ -387,26 +303,9 @@ def evaluate_observed_counterfactuals(
         for candidate in frontier.candidates
         if candidate.externality_category == "safe"
     )
-    externality_dominating = tuple(
-        candidate
-        for candidate in frontier.candidates
-        if candidate is not baseline
-        and _count_dominates(candidate, baseline)
-    )
     return CounterfactualSummary(
         baseline=baseline,
         best_observed=best_observed,
-        minimum_externality_dominating=(
-            min(
-                externality_dominating,
-                key=lambda candidate: (
-                    candidate.total_charged_cost_m,
-                    candidate.lexicographic_key,
-                ),
-            )
-            if externality_dominating
-            else None
-        ),
         minimum_all_reachable=(
             min(
                 all_reachable,
@@ -430,29 +329,6 @@ def evaluate_observed_counterfactuals(
             else None
         ),
         robot_cost_reference_m=frontier.robot_cost_reference_m,
-    )
-
-
-def _dominance_score(
-    candidate: ObservedCandidate,
-) -> tuple[int, ...]:
-    """Return count fields that remain comparable across reachability states."""
-
-    return tuple(
-        int(value)
-        for value in candidate.score[:_DOMINANCE_SCORE_FIELD_COUNT]
-    )
-
-
-def _count_dominates(
-    candidate: ObservedCandidate,
-    other: ObservedCandidate,
-) -> bool:
-    left = _dominance_score(candidate)
-    right = _dominance_score(other)
-    return (
-        all(first <= second for first, second in zip(left, right))
-        and any(first < second for first, second in zip(left, right))
     )
 
 

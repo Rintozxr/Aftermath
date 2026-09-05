@@ -17,7 +17,7 @@ DEFAULT_OUTPUT_NAME = "human_aware_route_consequences.csv"
 def load_route_consequence_rows(
     json_path: str | Path,
 ) -> list[dict[str, Any]]:
-    """Load and validate raw and cumulative-incumbent route rows."""
+    """Load and validate raw-beam and cumulative-incumbent route rows."""
 
     source = Path(json_path)
     try:
@@ -58,11 +58,18 @@ def load_route_consequence_rows(
     for current_run, archive_item in zip(runs, archive):
         current = _require_object(current_run, "Every run")
         current_summary = _required_dict(current, "summary")
+        raw_source = {
+            "summary": _required_dict(current, "raw_beam_summary"),
+            "episode_record": _required_dict(
+                current,
+                "raw_beam_episode_record",
+            ),
+        }
         rows.extend(
             _flatten_run(
                 current_run=current,
-                source_run=current,
-                solution_role="raw_search",
+                source_run=raw_source,
+                solution_role="raw_beam",
                 from_current_search=True,
                 scene_id=scene_id,
                 topology=topology,

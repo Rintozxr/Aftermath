@@ -26,18 +26,24 @@ class CandidateSource:
     """One pilot run that produced an observed terminal state."""
 
     source_path: str
-    source_type: str
     budget_ratio: float
     robot_cost_limit_m: float
     total_charged_cost_m: float
+    source_role: str = "legacy_run"
+    declared_budget_ratio: float | None = None
+    embedded_robot_cost_reference_m: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "source_path": self.source_path,
-            "source_type": self.source_type,
             "budget_ratio": self.budget_ratio,
             "robot_cost_limit_m": self.robot_cost_limit_m,
             "total_charged_cost_m": self.total_charged_cost_m,
+            "source_role": self.source_role,
+            "declared_budget_ratio": self.declared_budget_ratio,
+            "embedded_robot_cost_reference_m": (
+                self.embedded_robot_cost_reference_m
+            ),
         }
 
 
@@ -102,6 +108,8 @@ class ObservedFrontier:
     input_paths: tuple[str, ...]
     candidates: tuple[ObservedCandidate, ...]
     budget_limits: tuple[tuple[float, float], ...]
+    robot_cost_reference_path: str | None = None
+    baseline_terminal_state_id: str | None = None
 
     @property
     def pareto_candidates(self) -> tuple[ObservedCandidate, ...]:
@@ -217,15 +225,23 @@ class ObservedFrontier:
                 "selected_source_path": (
                     candidate.selected_source.source_path
                 ),
-                "selected_source_type": (
-                    candidate.selected_source.source_type
-                ),
                 "selected_source_budget_ratio": (
                     candidate.selected_source.budget_ratio
                 ),
                 "observation_count": len(candidate.sources),
                 "all_source_budget_ratios": ";".join(
                     str(source.budget_ratio)
+                    for source in candidate.sources
+                ),
+                "all_source_roles": ";".join(
+                    source.source_role for source in candidate.sources
+                ),
+                "all_source_declared_budget_ratios": ";".join(
+                    str(source.declared_budget_ratio)
+                    for source in candidate.sources
+                ),
+                "all_source_embedded_reference_costs_m": ";".join(
+                    str(source.embedded_robot_cost_reference_m)
                     for source in candidate.sources
                 ),
             }
@@ -238,11 +254,13 @@ class ObservedFrontier:
         )
 
         return {
-            "schema_version": "1.1",
+            "schema_version": "1.3",
             "analysis_type": "human_aware_observed_frontier",
             "scene_id": self.scene_id,
             "topology": self.topology,
             "robot_cost_reference_m": self.robot_cost_reference_m,
+            "robot_cost_reference_path": self.robot_cost_reference_path,
+            "baseline_terminal_state_id": self.baseline_terminal_state_id,
             "input_paths": list(self.input_paths),
             "candidate_count": len(self.candidates),
             "pareto_nondominated_count": len(self.pareto_candidates),
@@ -279,9 +297,19 @@ class ObservedFrontier:
 
 def merge_human_aware_pilots(
     paths: Iterable[str | Path],
+    *,
     robot_cost_reference_path: str | Path | None = None,
 ) -> ObservedFrontier:
-    """Merge matched human-aware and seed-neighbourhood observations."""
+    """Merge completed raw outcomes from matched human-aware pilot JSONs."""
+
+    override_reference: dict[str, Any] | None = None
+    if robot_cost_reference_path is not None:
+        reference_path = Path(robot_cost_reference_path)
+        if not reference_path.is_file():
+            raise FileNotFoundError(
+                f"Robot-cost reference does not exist: {reference_path}"
+            )
+        override_reference = _load_robot_cost_reference(reference_path)
 
     input_paths = tuple(Path(path) for path in paths)
     if not input_paths:
@@ -290,122 +318,199 @@ def merge_human_aware_pilots(
     scene_id: str | None = None
     topology: str | None = None
     reference_cost: float | None = None
-    embedded_reference_cost: float | None = None
+    baseline_terminal_state_id: str | None = None
     observations: dict[
         str,
         list[tuple[CandidateSource, str, tuple[int | float, ...]]],
     ] = {}
-    budget_limits: dict[float, float] = {}
+    budget_limits_by_cost: dict[float, float] = {}
 
     for path in input_paths:
         payload = _load_payload(path)
-        pilot_type = _required_string(payload, "pilot_type")
+        is_seed_archive = (
+            payload["pilot_type"] == "human_aware_observed_seed_archive"
+        )
         current_scene = _required_string(payload, "scene_id")
         current_topology = _required_string(payload, "topology")
-        if pilot_type in {"human_aware_budget_ratio", "human_aware_observed_seed_archive"}:
-            reference = _required_dict(payload, "robot_cost_reference")
-            current_reference = _required_positive_number(
-                reference,
-                "best_observed_cost_m",
+        reference = _required_dict(payload, "robot_cost_reference")
+        current_reference = _required_positive_number(
+            reference,
+            "best_observed_cost_m",
+        )
+        if override_reference is not None:
+            override_scene = _required_string(
+                override_reference,
+                "scene_id",
             )
+            if current_scene != override_scene:
+                raise ValueError(
+                    "Robot-cost reference scene does not match pilot scene."
+                )
+            override_topology = override_reference.get("topology")
+            if (
+                override_topology is not None
+                and override_topology != current_topology
+            ):
+                raise ValueError(
+                    "Robot-cost reference topology does not match pilot "
+                    "topology."
+                )
+            effective_reference = _reference_cost(override_reference)
         else:
-            current_reference = _required_positive_number(
-                payload,
-                "robot_cost_reference_m",
-            )
+            effective_reference = current_reference
         if scene_id is None:
             scene_id = current_scene
             topology = current_topology
-            embedded_reference_cost = current_reference
+            reference_cost = effective_reference
         elif (
             current_scene != scene_id
             or current_topology != topology
+            or (
+                override_reference is None
+                and not math.isclose(
+                    current_reference,
+                    reference_cost,
+                    rel_tol=0.0,
+                    abs_tol=_EPSILON,
+                )
+            )
         ):
             raise ValueError(
-                "All pilot JSONs must use the same scene and topology."
+                "All pilot JSONs must use the same scene, topology, and "
+                "robot-cost reference."
             )
-        elif (
-            robot_cost_reference_path is None
-            and not math.isclose(
-                current_reference,
-                embedded_reference_cost,
+
+        for raw_run in _required_list(payload, "runs"):
+            run = _require_object(raw_run, "Every run")
+            summary = _required_dict(run, "summary")
+            ratio = _required_positive_number(summary, "budget_ratio")
+            cost_limit = _required_positive_number(
+                summary,
+                "robot_cost_limit_m",
+            )
+            effective_ratio = cost_limit / effective_reference
+            budget_limits_by_cost.setdefault(cost_limit, effective_ratio)
+            source_payloads = [
+                (
+                    "selected_incumbent",
+                    summary,
+                    _required_dict(run, "episode_record"),
+                )
+            ]
+            if "raw_beam_summary" in run or "raw_beam_episode_record" in run:
+                source_payloads.append(
+                    (
+                        "raw_beam",
+                        _required_dict(run, "raw_beam_summary"),
+                        _required_dict(run, "raw_beam_episode_record"),
+                    )
+                )
+            else:
+                source_payloads[0] = (
+                    "seed_archive" if is_seed_archive else "legacy_run",
+                    summary,
+                    _required_dict(run, "episode_record"),
+                )
+
+            for source_role, source_summary, episode_record in source_payloads:
+                if not _required_bool(source_summary, "completed"):
+                    continue
+                source_ratio = _required_positive_number(
+                    source_summary,
+                    "budget_ratio",
+                )
+                source_limit = _required_positive_number(
+                    source_summary,
+                    "robot_cost_limit_m",
+                )
+                if (
+                    not math.isclose(source_ratio, ratio, abs_tol=_EPSILON)
+                    or not math.isclose(source_limit, cost_limit, abs_tol=_EPSILON)
+                ):
+                    raise ValueError(
+                        "Raw and selected source summaries must share a budget."
+                    )
+                terminal_id = _required_string(
+                    source_summary,
+                    "terminal_state_id",
+                )
+                total_cost = _required_non_negative_number(
+                    source_summary,
+                    "total_charged_cost_m",
+                )
+                diagnostics = _required_dict(
+                    episode_record,
+                    "planner_diagnostics",
+                )
+                score = _score_tuple(
+                    _required_dict(diagnostics, "consequence_score")
+                )
+                category = _required_string(
+                    _required_dict(diagnostics, "externality"),
+                    "category",
+                )
+                source = CandidateSource(
+                    source_path=str(path),
+                    budget_ratio=source_limit / effective_reference,
+                    robot_cost_limit_m=source_limit,
+                    total_charged_cost_m=total_cost,
+                    source_role=source_role,
+                    declared_budget_ratio=source_ratio,
+                    embedded_robot_cost_reference_m=current_reference,
+                )
+                observations.setdefault(terminal_id, []).append(
+                    (source, category, score)
+                )
+
+    if override_reference is not None:
+        raw_best_plan = override_reference.get("best_plan")
+        if raw_best_plan is not None:
+            best_plan = _require_object(raw_best_plan, "Exact best_plan")
+            baseline_terminal_state_id = _required_string(
+                best_plan,
+                "terminal_state_id",
+            )
+        exact_plans = override_reference.get("optimal_plans", [])
+        if exact_plans and not isinstance(exact_plans, list):
+            raise ValueError("Exact reference optimal_plans must be a list.")
+        for raw_plan in exact_plans:
+            plan = _require_object(raw_plan, "Every exact optimal plan")
+            terminal_id = _required_string(plan, "terminal_state_id")
+            category = _required_string(plan, "externality_category")
+            score = _score_tuple(
+                _required_dict(plan, "consequence_score")
+            )
+            episode = _required_dict(plan, "episode_record")
+            total_cost = _required_non_negative_number(
+                episode,
+                "total_charged_cost_m",
+            )
+            if not math.isclose(
+                total_cost,
+                effective_reference,
                 rel_tol=0.0,
                 abs_tol=_EPSILON,
-            )
-        ):
-            raise ValueError(
-                "All pilot JSONs must use the same robot-cost reference "
-                "when no external reference is supplied."
-            )
-
-        if reference_cost is None:
-            reference_cost = embedded_reference_cost
-
-        if pilot_type in {"human_aware_budget_ratio", "human_aware_observed_seed_archive"}:
-            raw_observations = _human_aware_observations(payload)
-        else:
-            raw_observations = _seed_neighbourhood_observations(payload)
-
-        for (
-            ratio,
-            cost_limit,
-            terminal_id,
-            total_cost,
-            category,
-            score,
-        ) in raw_observations:
-            effective_ratio = (
-                cost_limit / reference_cost
-                if robot_cost_reference_path is not None
-                else ratio
-            )
-            _register_budget_limit(
-                budget_limits,
-                ratio=effective_ratio,
-                cost_limit=cost_limit,
-            )
+            ):
+                raise ValueError(
+                    "Exact optimal plan cost disagrees with exact reference."
+                )
             source = CandidateSource(
-                source_path=str(path),
-                source_type=pilot_type,
-                budget_ratio=effective_ratio,
-                robot_cost_limit_m=cost_limit,
+                source_path=str(robot_cost_reference_path),
+                budget_ratio=1.0,
+                robot_cost_limit_m=effective_reference,
                 total_charged_cost_m=total_cost,
+                source_role="exact_certificate",
+                declared_budget_ratio=1.0,
+                embedded_robot_cost_reference_m=effective_reference,
             )
             observations.setdefault(terminal_id, []).append(
                 (source, category, score)
             )
+        if exact_plans:
+            budget_limits_by_cost.setdefault(effective_reference, 1.0)
 
     if scene_id is None or topology is None or reference_cost is None:
         raise ValueError("No valid completed pilot observations were found.")
-
-    if robot_cost_reference_path is not None:
-        reference_payload = _load_robot_cost_reference(
-            Path(robot_cost_reference_path),
-            expected_scene_id=scene_id,
-            expected_topology=topology,
-        )
-        reference_cost = _required_positive_number(
-            reference_payload,
-            "best_observed_cost_m",
-        )
-        # Rebuild effective ratios now that the external reference is known.
-        budget_limits = {}
-        observations = _renormalise_observations(
-            observations,
-            reference_cost=reference_cost,
-            budget_limits=budget_limits,
-        )
-        _add_reference_observation(
-            observations,
-            reference_payload=reference_payload,
-            reference_path=Path(robot_cost_reference_path),
-            reference_cost=reference_cost,
-        )
-        _register_budget_limit(
-            budget_limits,
-            ratio=1.0,
-            cost_limit=reference_cost,
-        )
 
     candidates: list[ObservedCandidate] = []
     for terminal_id, items in observations.items():
@@ -445,6 +550,15 @@ def merge_human_aware_pilots(
     if not candidates:
         raise ValueError("No completed pilot observations were found.")
 
+    if (
+        baseline_terminal_state_id is not None
+        and baseline_terminal_state_id not in observations
+    ):
+        raise ValueError(
+            "Exact reference best_plan terminal was not found among the "
+            "merged candidates."
+        )
+
     return ObservedFrontier(
         scene_id=scene_id,
         topology=topology,
@@ -459,301 +573,38 @@ def merge_human_aware_pilots(
                 ),
             )
         ),
-        budget_limits=tuple(sorted(budget_limits.items())),
+        budget_limits=tuple(
+            (ratio, cost_limit)
+            for cost_limit, ratio in sorted(budget_limits_by_cost.items())
+        ),
+        robot_cost_reference_path=(
+            str(robot_cost_reference_path)
+            if robot_cost_reference_path is not None
+            else None
+        ),
+        baseline_terminal_state_id=baseline_terminal_state_id,
     )
 
 
-def _renormalise_observations(
-    observations: dict[
-        str,
-        list[tuple[CandidateSource, str, tuple[int | float, ...]]],
-    ],
-    *,
-    reference_cost: float,
-    budget_limits: dict[float, float],
-) -> dict[
-    str,
-    list[tuple[CandidateSource, str, tuple[int | float, ...]]],
-]:
-    """Express archived cost limits relative to a newer reference."""
-
-    result = {}
-    for terminal_id, items in observations.items():
-        converted = []
-        for source, category, score in items:
-            ratio = source.robot_cost_limit_m / reference_cost
-            _register_budget_limit(
-                budget_limits,
-                ratio=ratio,
-                cost_limit=source.robot_cost_limit_m,
-            )
-            converted.append(
-                (
-                    CandidateSource(
-                        source_path=source.source_path,
-                        source_type=source.source_type,
-                        budget_ratio=ratio,
-                        robot_cost_limit_m=source.robot_cost_limit_m,
-                        total_charged_cost_m=(
-                            source.total_charged_cost_m
-                        ),
-                    ),
-                    category,
-                    score,
-                )
-            )
-        result[terminal_id] = converted
-    return result
+def _load_robot_cost_reference(path: Path) -> dict[str, Any]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Invalid robot-cost reference JSON: {path}") from error
+    reference = _require_object(payload, "Robot-cost reference")
+    _reference_cost(reference)
+    _required_string(reference, "scene_id")
+    return reference
 
 
-def _add_reference_observation(
-    observations: dict[
-        str,
-        list[tuple[CandidateSource, str, tuple[int | float, ...]]],
-    ],
-    *,
-    reference_payload: dict[str, Any],
-    reference_path: Path,
-    reference_cost: float,
-) -> None:
-    """Add the validated best-plan episode as the cost baseline."""
-
-    best_plan = _required_dict(reference_payload, "best_plan")
-    terminal_id = _required_string(best_plan, "terminal_state_id")
-    total_cost = _required_non_negative_number(
-        best_plan,
-        "total_charged_cost_m",
+def _reference_cost(payload: dict[str, Any]) -> float:
+    for key in ("exact_optimal_cost_m", "best_observed_cost_m"):
+        if key in payload and payload[key] not in (None, ""):
+            return _required_positive_number(payload, key)
+    raise ValueError(
+        "Robot-cost reference must contain exact_optimal_cost_m or "
+        "best_observed_cost_m."
     )
-    if not math.isclose(
-        total_cost,
-        reference_cost,
-        rel_tol=0.0,
-        abs_tol=_EPSILON,
-    ):
-        raise ValueError(
-            "Robot-cost reference best_plan cost does not match "
-            "best_observed_cost_m."
-        )
-    episode = _required_dict(best_plan, "episode_record")
-    if not _required_bool(episode, "completed"):
-        raise ValueError("Robot-cost reference best_plan is incomplete.")
-    externality = episode.get("externality")
-    if not isinstance(externality, dict):
-        diagnostics = episode.get("planner_diagnostics")
-        if isinstance(diagnostics, dict):
-            externality = diagnostics.get("externality")
-    if not isinstance(externality, dict):
-        return
-    category = _required_string(externality, "category")
-    score = _score_from_externality(externality)
-    source = CandidateSource(
-        source_path=str(reference_path),
-        source_type="robot_cost_reference_best_plan",
-        budget_ratio=1.0,
-        robot_cost_limit_m=reference_cost,
-        total_charged_cost_m=total_cost,
-    )
-    observations.setdefault(terminal_id, []).append(
-        (source, category, score)
-    )
-
-
-def _score_from_externality(
-    externality: dict[str, Any],
-) -> tuple[int | float, ...]:
-    """Reconstruct the human-aware score from saved evaluation output."""
-
-    profiles = [
-        _require_object(item, "Every externality profile")
-        for item in _required_list(externality, "profiles")
-    ]
-    maxima = [
-        float(profile["max_finite_detour_fraction"])
-        for profile in profiles
-        if profile.get("max_finite_detour_fraction") is not None
-    ]
-    means = [
-        float(profile["mean_finite_detour_fraction"])
-        for profile in profiles
-        if profile.get("mean_finite_detour_fraction") is not None
-    ]
-    payload = {
-        "unreachable_route_count": _required_non_negative_integer(
-            externality, "unreachable_route_count"
-        ),
-        "profiles_losing_independent_action_count": (
-            _required_non_negative_integer(
-                externality,
-                "profiles_losing_independent_action_count",
-            )
-        ),
-        "reference_to_max_clearance_reachability_gap": abs(
-            int(externality.get(
-                "reference_to_max_clearance_reachability_gap"
-            ))
-        ),
-        "severe_route_count": sum(
-            _required_non_negative_integer(
-                profile,
-                "routes_at_or_above_severe_detour_count",
-            )
-            for profile in profiles
-        ),
-        "routes_above_safe_detour_count": sum(
-            _required_non_negative_integer(
-                profile,
-                "routes_above_safe_detour_count",
-            )
-            for profile in profiles
-        ),
-        "maximum_finite_detour_fraction": max(maxima, default=0.0),
-        "mean_finite_detour_fraction": (
-            math.fsum(means) / len(means) if means else 0.0
-        ),
-    }
-    return _score_tuple(payload)
-
-
-def _load_robot_cost_reference(
-    path: Path,
-    *,
-    expected_scene_id: str,
-    expected_topology: str,
-) -> dict[str, Any]:
-    payload = _load_json_object(path, label="Robot-cost reference")
-    if (
-        _required_string(payload, "scene_id") != expected_scene_id
-        or _required_string(payload, "topology") != expected_topology
-    ):
-        raise ValueError(
-            "Robot-cost reference scene/topology does not match the "
-            "pilot observations."
-        )
-    return payload
-
-
-def _human_aware_observations(
-    payload: dict[str, Any],
-) -> list[
-    tuple[
-        float,
-        float,
-        str,
-        float,
-        str,
-        tuple[int | float, ...],
-    ]
-]:
-    """Extract completed observations from a budget-ratio pilot."""
-
-    observations = []
-    for raw_run in _required_list(payload, "runs"):
-        run = _require_object(raw_run, "Every run")
-        summary = _required_dict(run, "summary")
-        if not _required_bool(summary, "completed"):
-            continue
-        ratio = _required_positive_number(summary, "budget_ratio")
-        cost_limit = _required_positive_number(
-            summary,
-            "robot_cost_limit_m",
-        )
-        terminal_id = _required_string(summary, "terminal_state_id")
-        total_cost = _required_non_negative_number(
-            summary,
-            "total_charged_cost_m",
-        )
-        diagnostics = _required_dict(
-            _required_dict(run, "episode_record"),
-            "planner_diagnostics",
-        )
-        score = _score_tuple(
-            _required_dict(diagnostics, "consequence_score")
-        )
-        category = _required_string(
-            _required_dict(diagnostics, "externality"),
-            "category",
-        )
-        observations.append(
-            (
-                ratio,
-                cost_limit,
-                terminal_id,
-                total_cost,
-                category,
-                score,
-            )
-        )
-    return observations
-
-
-def _seed_neighbourhood_observations(
-    payload: dict[str, Any],
-) -> list[
-    tuple[
-        float,
-        float,
-        str,
-        float,
-        str,
-        tuple[int | float, ...],
-    ]
-]:
-    """Extract budget-valid plans from a seed-neighbourhood summary."""
-
-    ratio = _required_positive_number(payload, "budget_ratio")
-    cost_limit = _required_positive_number(
-        payload,
-        "robot_cost_limit_m",
-    )
-    observations = []
-    for raw_plan in _required_list(payload, "completed_plans"):
-        plan = _require_object(raw_plan, "Every completed plan")
-        terminal_id = _required_string(plan, "terminal_state_id")
-        total_cost = _required_non_negative_number(
-            plan,
-            "total_charged_cost_m",
-        )
-        if total_cost > cost_limit + _EPSILON:
-            raise ValueError(
-                "A seed-neighbourhood completed plan exceeds its active "
-                f"robot-cost limit: {terminal_id}."
-            )
-        category = _required_string(plan, "externality_category")
-        observations.append(
-            (
-                ratio,
-                cost_limit,
-                terminal_id,
-                total_cost,
-                category,
-                _score_tuple(plan),
-            )
-        )
-    return observations
-
-
-def _register_budget_limit(
-    budget_limits: dict[float, float],
-    *,
-    ratio: float,
-    cost_limit: float,
-) -> None:
-    """Record one declared budget while rejecting anchor mismatches."""
-
-    existing_limit = budget_limits.get(ratio)
-    if (
-        existing_limit is not None
-        and not math.isclose(
-            existing_limit,
-            cost_limit,
-            rel_tol=0.0,
-            abs_tol=_EPSILON,
-        )
-    ):
-        raise ValueError(
-            "The same budget ratio has inconsistent cost limits."
-        )
-    budget_limits[ratio] = cost_limit
 
 
 def _dominates(
@@ -799,26 +650,19 @@ def _normalise_score_fraction(value: float) -> float:
 
 
 def _load_payload(path: Path) -> dict[str, Any]:
-    payload = _load_json_object(path, label="Pilot JSON")
-    if payload.get("pilot_type") not in {
-        "human_aware_budget_ratio",
-        "human_aware_observed_seed_archive",
-        "single_replacement_seed_neighbourhood",
-    }:
-        raise ValueError(
-            "Not a supported human-aware or seed-neighbourhood pilot "
-            f"JSON: {path}"
-        )
-    return payload
-
-
-def _load_json_object(path: Path, *, label: str) -> dict[str, Any]:
     try:
-        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        payload = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
         raise ValueError(f"Invalid JSON file: {path}") from error
     if not isinstance(payload, dict):
-        raise ValueError(f"{label} must contain an object: {path}")
+        raise ValueError(f"Pilot JSON must contain an object: {path}")
+    if payload.get("pilot_type") not in {
+        "human_aware_budget_ratio",
+        "human_aware_observed_seed_archive",
+    }:
+        raise ValueError(
+            f"Not a supported human-aware pilot/archive JSON: {path}"
+        )
     return payload
 
 

@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import replace
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from core.scene import load_scene
 from planners.greedy import run_greedy_episode
+from planners.human_aware_oracle import run_human_aware_oracle
 from scripts.export_human_aware_routes import (
     export_route_consequences,
     load_route_consequence_rows,
@@ -144,7 +147,7 @@ class HumanAwarePilotTest(unittest.TestCase):
         rows = self.result.route_consequence_rows()
         raw_rows = [
             row for row in rows
-            if row["solution_role"] == "raw_search"
+            if row["solution_role"] == "raw_beam"
         ]
         incumbent_rows = [
             row for row in rows
@@ -247,6 +250,13 @@ class HumanAwarePilotTest(unittest.TestCase):
         )
         self.assertTrue(
             all(
+                "raw_beam_summary" in run
+                and "raw_beam_episode_record" in run
+                for run in payload["runs"]
+            )
+        )
+        self.assertTrue(
+            all(
                 run["episode_record"]["planner_parameters"][
                     "cost_anchor_fraction"
                 ]
@@ -266,7 +276,7 @@ class HumanAwarePilotTest(unittest.TestCase):
             {
                 row["solution_role"] for row in route_rows
             },
-            {"raw_search", "cumulative_incumbent"},
+            {"raw_beam", "cumulative_incumbent"},
         )
         self.assertIn("profile_name", route_rows[0])
         self.assertIn("exit_id", route_rows[0])
@@ -298,7 +308,7 @@ class HumanAwarePilotTest(unittest.TestCase):
             {
                 row["solution_role"] for row in saved_rows
             },
-            {"raw_search", "cumulative_incumbent"},
+            {"raw_beam", "cumulative_incumbent"},
         )
 
     def test_loads_saved_beam_reference(self) -> None:
@@ -340,6 +350,140 @@ class HumanAwarePilotTest(unittest.TestCase):
         self.assertTrue(reference.candidate_space_restricted)
         self.assertTrue(reference.search_truncated)
         self.assertFalse(reference.optimality_proven)
+
+    def test_loads_exact_certificate_reference(self) -> None:
+        exact_cost = 3.25
+        payload = {
+            "reference_type": "exact_robot_cost_certificate",
+            "scene_id": self.scene.scene_id,
+            "topology": self.scene.topology,
+            "best_observed_cost_m": exact_cost,
+            "exact_optimal_cost_m": exact_cost,
+            "loaded_cost_weight": 1.0,
+            "optimality_proven": True,
+            "optimal_terminal_state_count": 1,
+            "independent_frozen_replay_validated": True,
+            "best_plan": {
+                "terminal_state_id": "terminal-1",
+                "episode_record": {
+                    "completed": True,
+                    "terminal_state_id": "terminal-1",
+                    "total_charged_cost_m": exact_cost,
+                    "steps": [
+                        {
+                            "box_id": "box-1",
+                            "target_center": [1.0, 1.0],
+                            "charged_cost_m": 1.0,
+                        },
+                        {
+                            "box_id": "box-2",
+                            "target_center": [2.0, 1.0],
+                            "charged_cost_m": 2.25,
+                        },
+                    ],
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            path = Path(temporary_dir) / "exact_reference.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            reference = load_robot_cost_reference(path)
+
+        self.assertEqual(
+            reference.reference_type,
+            "exact_robot_cost_certificate",
+        )
+        self.assertEqual(reference.best_observed_cost_m, exact_cost)
+        self.assertFalse(reference.candidate_space_restricted)
+        self.assertIsNone(reference.candidate_center_count)
+        self.assertFalse(reference.search_truncated)
+        self.assertTrue(reference.optimality_proven)
+        self.assertEqual(len(reference.exact_actions or ()), 2)
+
+    def test_loads_cooptimal_certificate_primary_plan(self) -> None:
+        exact_cost = 3.25
+        payload = {
+            "reference_type": "exact_robot_cost_certificate",
+            "scene_id": self.scene.scene_id,
+            "topology": self.scene.topology,
+            "best_observed_cost_m": exact_cost,
+            "exact_optimal_cost_m": exact_cost,
+            "loaded_cost_weight": 1.0,
+            "optimality_proven": True,
+            "optimal_terminal_state_count": 2,
+            "independent_frozen_replay_validated": True,
+            "best_plan": {
+                "terminal_state_id": "primary",
+                "episode_record": {
+                    "completed": True,
+                    "terminal_state_id": "primary",
+                    "total_charged_cost_m": exact_cost,
+                    "steps": [{
+                        "box_id": "box-1",
+                        "target_center": [1.0, 1.0],
+                        "charged_cost_m": exact_cost,
+                    }],
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            path = Path(temporary_dir) / "cooptimal.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            reference = load_robot_cost_reference(path)
+
+        self.assertEqual(reference.exact_terminal_state_id, "primary")
+        self.assertEqual(len(reference.exact_actions or ()), 1)
+
+    def test_exact_plan_is_mandatory_incumbent_when_beam_fails(self) -> None:
+        greedy = run_greedy_episode(self.scene, budget_m=50.0)
+        reference = RobotCostReference(
+            source_path=Path("exact_reference.json"),
+            scene_id=self.scene.scene_id,
+            topology=self.scene.topology,
+            best_observed_cost_m=greedy.total_charged_cost_m,
+            loaded_cost_weight=1.0,
+            candidate_space_restricted=False,
+            candidate_center_count=None,
+            search_truncated=False,
+            optimality_proven=True,
+            reference_type="exact_robot_cost_certificate",
+            exact_actions=greedy.actions,
+            exact_terminal_state_id=greedy.terminal_state_id,
+        )
+        raw_failure = run_human_aware_oracle(
+            self.scene,
+            robot_cost_limit_m=0.0,
+            search_config=self.config.search_config,
+        )
+        raw_failure = replace(
+            raw_failure,
+            robot_cost_limit_m=greedy.total_charged_cost_m,
+        )
+        with patch(
+            "scripts.run_human_aware_pilot.run_human_aware_oracle",
+            return_value=raw_failure,
+        ):
+            result = run_human_aware_pilot(
+                self.scene,
+                reference,
+                HumanAwarePilotConfig(
+                    budget_ratios=(1.0,),
+                    beam_width=2,
+                    successors_per_node=5,
+                    max_evaluations_per_node=10,
+                ),
+            )
+        run = result.runs[0]
+        self.assertFalse(run.raw_beam_completed)
+        self.assertTrue(run.outcome.completed)
+        self.assertEqual(run.incumbent_source, "exact_reference")
+        self.assertFalse(run.raw_beam_episode_record.completed)
+        self.assertEqual(run.outcome.terminal_state_id, greedy.terminal_state_id)
+        self.assertAlmostEqual(
+            run.outcome.total_charged_cost_m,
+            greedy.total_charged_cost_m,
+            places=9,
+        )
 
     def test_rejects_mismatched_candidate_space(self) -> None:
         unrestricted_reference = RobotCostReference(

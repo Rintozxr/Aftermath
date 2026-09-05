@@ -1,7 +1,4 @@
-"""Tests for pooled bounded-search observed frontiers.
-
-Version 2 adds consolidated robot-cost-reference override coverage.
-"""
+"""Tests for pooled bounded-search observed frontiers."""
 
 from __future__ import annotations
 
@@ -25,9 +22,6 @@ from scripts.merge_human_aware_frontier import (
 )
 
 
-TEST_FILE_VERSION = "2.0-reference-override"
-
-
 class ObservedFrontierTest(unittest.TestCase):
     def test_score_tuple_normalises_float_noise(self) -> None:
         payload = dict(
@@ -40,6 +34,175 @@ class ObservedFrontierTest(unittest.TestCase):
         self.assertEqual(
             _score_tuple(payload),
             (0, 0, 0, 0, 0, 0.0, 0.0),
+        )
+
+    def test_accepts_newer_cli_reference_keyword(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            root = Path(temporary_dir)
+            source = self._write_pilot(
+                root,
+                "pilot.json",
+                [{
+                    "ratio": 1.0,
+                    "cost": 10.0,
+                    "terminal_id": "baseline",
+                    "score": (9, 3, 0, 0, 0, 0.0, 0.0),
+                    "category": "general_harm",
+                }],
+            )
+            reference = root / "exact_reference.json"
+            reference.write_text(
+                json.dumps({
+                    "scene_id": "ring",
+                    "topology": "ring",
+                    "best_observed_cost_m": 10.0,
+                }),
+                encoding="utf-8",
+            )
+            result = merge_human_aware_pilots(
+                (source,),
+                robot_cost_reference_path=reference,
+            )
+
+        self.assertEqual(result.robot_cost_reference_m, 10.0)
+
+    def test_exact_override_reanchors_legacy_references_and_budgets(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            root = Path(temporary_dir)
+            old = self._write_pilot(
+                root,
+                "old.json",
+                [{
+                    "ratio": 1.0,
+                    "cost": 10.0,
+                    "terminal_id": "old",
+                    "score": (9, 3, 0, 0, 0, 0.0, 0.0),
+                    "category": "general_harm",
+                }],
+            )
+            new = self._write_pilot(
+                root,
+                "new.json",
+                [{
+                    "ratio": 1.15,
+                    "cost": 9.0,
+                    "terminal_id": "exact",
+                    "score": (9, 3, 0, 0, 0, 0.0, 0.0),
+                    "category": "general_harm",
+                }],
+            )
+            new_payload = json.loads(new.read_text(encoding="utf-8"))
+            new_payload["robot_cost_reference"]["best_observed_cost_m"] = 8.0
+            new_payload["runs"][0]["summary"]["robot_cost_limit_m"] = 9.2
+            new.write_text(json.dumps(new_payload), encoding="utf-8")
+            reference = root / "exact.json"
+            reference.write_text(json.dumps({
+                "reference_type": "exact_robot_cost_certificate",
+                "scene_id": "ring",
+                "topology": "ring",
+                "best_observed_cost_m": 8.0,
+                "optimality_proven": True,
+            }), encoding="utf-8")
+
+            result = merge_human_aware_pilots(
+                (old, new),
+                robot_cost_reference_path=reference,
+            )
+
+        self.assertEqual(result.robot_cost_reference_m, 8.0)
+        self.assertEqual(
+            {item.terminal_state_id for item in result.candidates},
+            {"old", "exact"},
+        )
+        old_candidate = next(
+            item for item in result.candidates
+            if item.terminal_state_id == "old"
+        )
+        self.assertEqual(old_candidate.cost_ratio_to_reference, 1.25)
+        self.assertEqual(old_candidate.selected_source.budget_ratio, 1.25)
+        self.assertEqual(
+            old_candidate.selected_source.declared_budget_ratio,
+            1.0,
+        )
+        self.assertEqual(
+            old_candidate.selected_source.embedded_robot_cost_reference_m,
+            10.0,
+        )
+        self.assertEqual(
+            result.budget_limits,
+            ((1.15, 9.2), (1.25, 10.0)),
+        )
+
+    def test_exact_override_injects_all_cooptimal_certificate_plans(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            root = Path(temporary_dir)
+            pilot = self._write_pilot(
+                root,
+                "pilot.json",
+                [{
+                    "ratio": 1.0,
+                    "cost": 8.0,
+                    "terminal_id": "primary",
+                    "score": (3, 1, 3, 2, 2, 1.5, 0.5),
+                    "category": "general_harm",
+                }],
+            )
+            reference = root / "exact.json"
+            reference.write_text(json.dumps({
+                "reference_type": "exact_robot_cost_certificate",
+                "scene_id": "ring",
+                "topology": "ring",
+                "best_observed_cost_m": 8.0,
+                "best_plan": {
+                    "terminal_state_id": "primary",
+                },
+                "optimal_plans": [
+                    {
+                        "terminal_state_id": "primary",
+                        "externality_category": "general_harm",
+                        "consequence_score": dict(zip(
+                            SCORE_FIELDS,
+                            (3, 1, 3, 2, 2, 1.5, 0.5),
+                        )),
+                        "episode_record": {"total_charged_cost_m": 8.0},
+                    },
+                    {
+                        "terminal_state_id": "tradeoff",
+                        "externality_category": "general_harm",
+                        "consequence_score": dict(zip(
+                            SCORE_FIELDS,
+                            (6, 2, 3, 1, 1, 1.3, 0.4),
+                        )),
+                        "episode_record": {"total_charged_cost_m": 8.0},
+                    },
+                ],
+            }), encoding="utf-8")
+
+            result = merge_human_aware_pilots(
+                (pilot,),
+                robot_cost_reference_path=reference,
+            )
+
+        self.assertEqual(
+            {candidate.terminal_state_id for candidate in result.candidates},
+            {"primary", "tradeoff"},
+        )
+        tradeoff = next(
+            candidate for candidate in result.candidates
+            if candidate.terminal_state_id == "tradeoff"
+        )
+        self.assertEqual(tradeoff.cost_ratio_to_reference, 1.0)
+        self.assertEqual(
+            tradeoff.selected_source.source_role,
+            "exact_certificate",
+        )
+        self.assertEqual(result.baseline_terminal_state_id, "primary")
+        summary = evaluate_observed_counterfactuals(result)
+        self.assertEqual(summary.baseline.terminal_state_id, "primary")
+        self.assertEqual(summary.avoidable_unreachable_route_count, 0)
+        self.assertEqual(
+            summary.avoidable_independent_action_loss_count,
+            0,
         )
 
     def _write_pilot(
@@ -60,78 +223,6 @@ class ObservedFrontierTest(unittest.TestCase):
                 self._run_payload(**run)
                 for run in runs
             ],
-        }
-        path.write_text(json.dumps(payload), encoding="utf-8")
-        return path
-
-    def _write_seed_neighbourhood(
-        self,
-        directory: Path,
-        name: str,
-        plans: list[dict[str, object]],
-        *,
-        ratio: float = 1.5,
-    ) -> Path:
-        path = directory / name
-        completed_plans = []
-        for plan in plans:
-            score = plan["score"]
-            completed_plans.append(
-                {
-                    "terminal_state_id": plan["terminal_id"],
-                    "total_charged_cost_m": plan["cost"],
-                    "externality_category": plan["category"],
-                    **dict(zip(SCORE_FIELDS, score)),
-                }
-            )
-        payload = {
-            "pilot_type": (
-                "single_replacement_seed_neighbourhood"
-            ),
-            "scene_id": "ring",
-            "topology": "ring",
-            "robot_cost_reference_m": 10.0,
-            "budget_ratio": ratio,
-            "robot_cost_limit_m": ratio * 10.0,
-            "completed_plans": completed_plans,
-        }
-        path.write_text(json.dumps(payload), encoding="utf-8")
-        return path
-
-    def _write_robot_cost_reference(
-        self,
-        directory: Path,
-        *,
-        scene_id: str = "ring",
-        topology: str = "ring",
-    ) -> Path:
-        path = directory / "observed_robot_cost_reference.json"
-        profile = {
-            "reachable_exit_count": 0,
-            "routes_at_or_above_severe_detour_count": 0,
-            "routes_above_safe_detour_count": 0,
-            "max_finite_detour_fraction": None,
-            "mean_finite_detour_fraction": None,
-        }
-        payload = {
-            "scene_id": scene_id,
-            "topology": topology,
-            "best_observed_cost_m": 8.0,
-            "optimality_proven": False,
-            "best_plan": {
-                "terminal_state_id": "new_baseline",
-                "total_charged_cost_m": 8.0,
-                "episode_record": {
-                    "completed": True,
-                    "externality": {
-                        "category": "general_harm",
-                        "unreachable_route_count": 9,
-                        "profiles_losing_independent_action_count": 3,
-                        "reference_to_max_clearance_reachability_gap": 0,
-                        "profiles": [profile, profile, profile],
-                    },
-                },
-            },
         }
         path.write_text(json.dumps(payload), encoding="utf-8")
         return path
@@ -297,85 +388,75 @@ class ObservedFrontierTest(unittest.TestCase):
         self.assertEqual(pareto_ids, {"cheap", "tradeoff"})
         self.assertNotIn("dominated", pareto_ids)
 
-    def test_merge_accepts_seed_neighbourhood_and_mixed_sources(self) -> None:
+    def test_v9_archives_selected_and_raw_beam_candidates(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_dir:
             root = Path(temporary_dir)
-            human = self._write_pilot(
+            source = self._write_pilot(
                 root,
-                "human.json",
+                "v9.json",
                 [{
-                    "ratio": 1.0,
+                    "ratio": 1.15,
                     "cost": 10.0,
-                    "terminal_id": "baseline",
+                    "terminal_id": "exact",
                     "score": (9, 3, 0, 0, 0, 0.0, 0.0),
                     "category": "general_harm",
                 }],
             )
-            seed = self._write_seed_neighbourhood(
-                root,
-                "seed.json",
-                [
-                    {
-                        "cost": 10.0,
-                        "terminal_id": "baseline",
-                        "score": (9, 3, 0, 0, 0, 0.0, 0.0),
-                        "category": "general_harm",
-                    },
-                    {
-                        "cost": 14.0,
-                        "terminal_id": "safe",
-                        "score": (0, 0, 0, 0, 0, 0.05, 0.02),
-                        "category": "safe",
-                    },
-                ],
+            payload = json.loads(source.read_text(encoding="utf-8"))
+            run = payload["runs"][0]
+            raw = self._run_payload(
+                ratio=1.15,
+                cost=11.4,
+                terminal_id="raw",
+                score=(9, 3, 0, 0, 0, 0.0, 0.0),
+                category="general_harm",
             )
-            result = merge_human_aware_pilots((human, seed))
+            run["raw_beam_summary"] = raw["summary"]
+            run["raw_beam_episode_record"] = raw["episode_record"]
+            source.write_text(json.dumps(payload), encoding="utf-8")
 
-        self.assertEqual(len(result.candidates), 2)
-        baseline = next(
-            candidate
+            result = merge_human_aware_pilots((source,))
+
+        self.assertEqual(
+            {candidate.terminal_state_id for candidate in result.candidates},
+            {"exact", "raw"},
+        )
+        roles = {
+            source.source_role
             for candidate in result.candidates
-            if candidate.terminal_state_id == "baseline"
-        )
-        self.assertEqual(len(baseline.sources), 2)
+            for source in candidate.sources
+        }
+        self.assertEqual(roles, {"selected_incumbent", "raw_beam"})
         self.assertEqual(
-            {source.source_type for source in baseline.sources},
-            {
-                "human_aware_budget_ratio",
-                "single_replacement_seed_neighbourhood",
-            },
-        )
-        self.assertEqual(
-            result.budget_limits,
-            ((1.0, 10.0), (1.5, 15.0)),
-        )
-        self.assertTrue(
-            evaluate_observed_counterfactuals(
-                result
-            ).safe_counterfactual_found
+            {item.terminal_state_id for item in result.pareto_candidates},
+            {"exact"},
         )
 
-    def test_seed_neighbourhood_rejects_over_budget_completed_plan(
-        self,
-    ) -> None:
+    def test_observed_seed_archive_is_retained_with_explicit_role(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_dir:
             root = Path(temporary_dir)
-            seed = self._write_seed_neighbourhood(
+            source = self._write_pilot(
                 root,
-                "invalid_seed.json",
+                "seed.json",
                 [{
-                    "cost": 15.1,
-                    "terminal_id": "over_budget",
-                    "score": (0, 0, 0, 0, 0, 0.05, 0.02),
-                    "category": "safe",
+                    "ratio": 1.0,
+                    "cost": 10.0,
+                    "terminal_id": "seed_terminal",
+                    "score": (9, 3, 0, 0, 0, 0.0, 0.0),
+                    "category": "general_harm",
                 }],
-                ratio=1.5,
             )
-            with self.assertRaisesRegex(
-                ValueError,
-                "exceeds its active robot-cost limit",
-            ):
-                merge_human_aware_pilots((seed,))
+            payload = json.loads(source.read_text(encoding="utf-8"))
+            payload["pilot_type"] = "human_aware_observed_seed_archive"
+            source.write_text(json.dumps(payload), encoding="utf-8")
+
+            result = merge_human_aware_pilots((source,))
+
+        self.assertEqual(len(result.candidates), 1)
+        self.assertEqual(
+            result.candidates[0].selected_source.source_role,
+            "seed_archive",
+        )
 
     def test_save_writes_consistent_json_and_csv(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_dir:
@@ -421,7 +502,7 @@ class ObservedFrontierTest(unittest.TestCase):
             "human_aware_observed_frontier",
         )
         self.assertEqual(payload["candidate_count"], 1)
-        self.assertEqual(payload["schema_version"], "1.1")
+        self.assertEqual(payload["schema_version"], "1.3")
         self.assertEqual(len(rows), 1)
         self.assertEqual(len(counterfactual_rows), 1)
         self.assertEqual(rows[0]["pareto_nondominated"], "True")
@@ -539,135 +620,9 @@ class ObservedFrontierTest(unittest.TestCase):
 
             with self.assertRaisesRegex(
                 ValueError,
-                "same robot-cost reference",
+                "same scene, topology, and robot-cost reference",
             ):
                 merge_human_aware_pilots((first, second))
-
-    def test_external_reference_allows_mixed_embedded_references(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary_dir:
-            root = Path(temporary_dir)
-            first = self._write_pilot(
-                root,
-                "first.json",
-                [{
-                    "ratio": 1.0,
-                    "cost": 10.0,
-                    "terminal_id": "a",
-                    "score": (9, 3, 0, 0, 0, 0.0, 0.0),
-                    "category": "general_harm",
-                }],
-            )
-            second = self._write_pilot(
-                root,
-                "second.json",
-                [{
-                    "ratio": 1.1,
-                    "cost": 10.5,
-                    "terminal_id": "b",
-                    "score": (3, 1, 3, 2, 2, 1.0, 0.5),
-                    "category": "general_harm",
-                }],
-            )
-            payload = json.loads(second.read_text(encoding="utf-8"))
-            payload["robot_cost_reference"]["best_observed_cost_m"] = 11.0
-            second.write_text(json.dumps(payload), encoding="utf-8")
-
-            reference = self._write_robot_cost_reference(root)
-            result = merge_human_aware_pilots(
-                (first, second),
-                robot_cost_reference_path=reference,
-            )
-
-        self.assertEqual(result.robot_cost_reference_m, 8.0)
-        self.assertEqual(
-            {candidate.terminal_state_id for candidate in result.candidates},
-            {"a", "b", "new_baseline"},
-        )
-
-        candidates = {
-            candidate.terminal_state_id: candidate
-            for candidate in result.candidates
-        }
-        self.assertEqual(
-            candidates["a"].cost_ratio_to_reference,
-            10.0 / 8.0,
-        )
-        self.assertEqual(
-            candidates["b"].cost_ratio_to_reference,
-            10.5 / 8.0,
-        )
-        self.assertEqual(
-            candidates["new_baseline"].cost_ratio_to_reference,
-            1.0,
-        )
-
-    def test_external_reference_adds_new_baseline_and_renormalises(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary_dir:
-            root = Path(temporary_dir)
-            pilot = self._write_pilot(
-                root,
-                "pilot.json",
-                [{
-                    "ratio": 1.5,
-                    "cost": 10.0,
-                    "terminal_id": "safe",
-                    "score": (0, 0, 0, 0, 0, 0.05, 0.02),
-                    "category": "safe",
-                }],
-            )
-            reference = self._write_robot_cost_reference(root)
-            result = merge_human_aware_pilots(
-                (pilot,),
-                robot_cost_reference_path=reference,
-            )
-
-        self.assertEqual(result.robot_cost_reference_m, 8.0)
-        self.assertEqual(len(result.candidates), 2)
-        baseline = next(
-            item for item in result.candidates
-            if item.terminal_state_id == "new_baseline"
-        )
-        safe = next(
-            item for item in result.candidates
-            if item.terminal_state_id == "safe"
-        )
-        self.assertEqual(baseline.cost_ratio_to_reference, 1.0)
-        self.assertEqual(safe.cost_ratio_to_reference, 1.25)
-        self.assertIn((1.0, 8.0), result.budget_limits)
-        self.assertIn((1.875, 15.0), result.budget_limits)
-        summary = evaluate_observed_counterfactuals(result)
-        self.assertEqual(
-            summary.baseline.terminal_state_id,
-            "new_baseline",
-        )
-
-    def test_external_reference_rejects_wrong_scene(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary_dir:
-            root = Path(temporary_dir)
-            pilot = self._write_pilot(
-                root,
-                "pilot.json",
-                [{
-                    "ratio": 1.0,
-                    "cost": 10.0,
-                    "terminal_id": "baseline",
-                    "score": (9, 3, 0, 0, 0, 0.0, 0.0),
-                    "category": "general_harm",
-                }],
-            )
-            reference = self._write_robot_cost_reference(
-                root,
-                scene_id="tree",
-                topology="tree",
-            )
-            with self.assertRaisesRegex(
-                ValueError,
-                "scene/topology does not match",
-            ):
-                merge_human_aware_pilots(
-                    (pilot,),
-                    robot_cost_reference_path=reference,
-                )
 
 
 if __name__ == "__main__":

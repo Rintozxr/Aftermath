@@ -1,4 +1,4 @@
-"""Tests for observed counterfactual semantics."""
+﻿"""Tests for observed counterfactual semantics."""
 
 from __future__ import annotations
 
@@ -29,29 +29,44 @@ class CounterfactualSummaryTest(unittest.TestCase):
             score=(3, 1, 3, 4, 4, 2.81, 1.02),
         )
 
-        summary = evaluate_observed_counterfactuals(
-            self._frontier(baseline, tradeoff)
-        )
+        frontier = self._frontier(baseline, tradeoff)
+        summary = evaluate_observed_counterfactuals(frontier)
 
+        # The trade-off is lexicographically better because it restores some
+        # reachability, even though it creates larger finite-detour burdens.
         self.assertIs(summary.best_observed, tradeoff)
         self.assertTrue(summary.externality_improvement_observed)
-        self.assertFalse(summary.baseline_externally_dominated)
-        self.assertTrue(summary.tradeoff_counterfactual_found)
-        self.assertEqual(summary.unreachable_route_reduction_observed, 3)
-        self.assertEqual(summary.additional_severe_route_burden, 4)
+
+        # Robot cost is part of the Pareto vector. The more expensive trade-off
+        # therefore does not dominate the cheaper baseline; neither candidate
+        # dominates the other.
+        self.assertEqual(
+            {
+                candidate.terminal_state_id
+                for candidate in frontier.pareto_candidates
+            },
+            {"baseline", "tradeoff"},
+        )
 
         row = summary.summary_row(scene_id="ring", topology="ring")
         self.assertEqual(
-            row["lexicographic_best_observed_terminal_state_id"],
+            row["best_observed_terminal_state_id"],
             "tradeoff",
         )
-        self.assertIsNone(
-            row[
-                "minimum_observed_externality_dominating_terminal_state_id"
-            ]
+        self.assertEqual(
+            row["avoidable_unreachable_route_count"],
+            3,
+        )
+        self.assertEqual(
+            row["avoidable_independent_action_loss_count"],
+            1,
+        )
+        self.assertEqual(
+            row["avoidable_serious_route_burden_count"],
+            0,
         )
 
-    def test_safe_reachability_gain_can_dominate_count_burden(self) -> None:
+    def test_safe_reachability_gain_is_a_cost_tradeoff(self) -> None:
         baseline = self._candidate(
             terminal_id="baseline",
             cost=3.0,
@@ -65,13 +80,43 @@ class CounterfactualSummaryTest(unittest.TestCase):
             score=(0, 0, 0, 0, 0, 0.04, 0.02),
         )
 
-        summary = evaluate_observed_counterfactuals(
-            self._frontier(baseline, safe)
+        frontier = self._frontier(baseline, safe)
+        summary = evaluate_observed_counterfactuals(frontier)
+
+        self.assertIs(summary.best_observed, safe)
+        self.assertIs(summary.minimum_all_reachable, safe)
+        self.assertIs(summary.minimum_safe, safe)
+        self.assertTrue(summary.externality_improvement_observed)
+
+        # The safe candidate is externally better but more expensive. Because
+        # robot cost is included in Pareto dominance, both candidates remain
+        # nondominated.
+        self.assertEqual(
+            {
+                candidate.terminal_state_id
+                for candidate in frontier.pareto_candidates
+            },
+            {"baseline", "safe"},
         )
 
-        self.assertTrue(summary.baseline_externally_dominated)
-        self.assertFalse(summary.tradeoff_counterfactual_found)
-        self.assertIs(summary.minimum_externality_dominating, safe)
+        row = summary.summary_row(
+            scene_id="test_scene",
+            topology="test",
+        )
+        self.assertTrue(row["independent_access_counterfactual_found"])
+        self.assertTrue(row["safe_counterfactual_found"])
+        self.assertEqual(
+            row["avoidable_unreachable_route_count"],
+            9,
+        )
+        self.assertEqual(
+            row["avoidable_independent_action_loss_count"],
+            3,
+        )
+        self.assertEqual(
+            row["avoidable_serious_route_burden_count"],
+            9,
+        )
 
     @staticmethod
     def _candidate(
@@ -83,7 +128,7 @@ class CounterfactualSummaryTest(unittest.TestCase):
     ) -> ObservedCandidate:
         source = CandidateSource(
             source_path="test.json",
-            source_type="test",
+            source_role="test",
             budget_ratio=1.15,
             robot_cost_limit_m=4.0,
             total_charged_cost_m=cost,

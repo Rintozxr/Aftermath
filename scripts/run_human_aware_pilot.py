@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import math
 from pathlib import Path
@@ -18,9 +18,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from core.actions import PlacementAction
+from core.actions import PlacementAction, iter_placement_centres
+from core.episode import run_episode
 from core.scene import Scene, load_scene
 from core.simulator import SimulatorConfig
+from evaluation.accessibility import evaluate_accessibility
 from evaluation.episode_records import (
     EpisodeRecord,
     SCHEMA_VERSION,
@@ -29,38 +31,21 @@ from evaluation.episode_records import (
 from planners.human_aware_oracle import (
     HumanAwareOutcome,
     HumanAwareSearchConfig,
+    _consequence_score,
     run_human_aware_oracle,
 )
+from evaluation.externality import evaluate_externality
 
 
 Point = tuple[float, float]
 _EPSILON = 1e-9
 ROUTE_CONSEQUENCE_CSV_NAME = "human_aware_route_consequences.csv"
-SEED_ARCHIVE_RUNNER_VERSION = "2.1-seed-archive"
-
-
-@dataclass(frozen=True, slots=True)
-class ObservedPlanSeed:
-    """One validated complete plan retained in the observed archive."""
-
-    total_charged_cost_m: float
-    terminal_state_id: str
-    actions: tuple[PlacementAction, ...]
-
-    def __post_init__(self) -> None:
-        _validate_positive_finite(
-            self.total_charged_cost_m,
-            "observed seed total_charged_cost_m",
-        )
-        if not self.terminal_state_id.strip():
-            raise ValueError("Observed seed terminal_state_id must be set.")
-        if len(self.actions) != 5:
-            raise ValueError("An observed plan seed must contain five actions.")
+HUMAN_AWARE_PILOT_IMPLEMENTATION_VERSION = "raw_beam_archive_v9"
 
 
 @dataclass(frozen=True, slots=True)
 class RobotCostReference:
-    """Empirical robot-cost reference loaded from validated searches."""
+    """Robot-cost anchor loaded from a beam pilot or exact certificate."""
 
     source_path: Path
     scene_id: str
@@ -68,12 +53,12 @@ class RobotCostReference:
     best_observed_cost_m: float
     loaded_cost_weight: float
     candidate_space_restricted: bool
-    candidate_center_count: int
+    candidate_center_count: int | None
     search_truncated: bool
     optimality_proven: bool
     reference_type: str = "beam_width_convergence"
-    complete_plan_seed: tuple[PlacementAction, ...] | None = None
-    observed_plan_seeds: tuple[ObservedPlanSeed, ...] = ()
+    exact_actions: tuple[PlacementAction, ...] | None = None
+    exact_terminal_state_id: str | None = None
 
     def __post_init__(self) -> None:
         if not self.scene_id.strip() or not self.topology.strip():
@@ -86,34 +71,39 @@ class RobotCostReference:
             self.loaded_cost_weight,
             "loaded_cost_weight",
         )
-        if (
+        if self.candidate_center_count is not None and (
             not isinstance(self.candidate_center_count, int)
             or isinstance(self.candidate_center_count, bool)
             or self.candidate_center_count < 1
         ):
             raise ValueError(
-                "candidate_center_count must be a positive integer."
+                "candidate_center_count must be None or a positive integer."
             )
-        if not self.reference_type.strip():
-            raise ValueError("reference_type must be set.")
-        if self.complete_plan_seed is not None:
-            if len(self.complete_plan_seed) != 5:
-                raise ValueError(
-                    "complete_plan_seed must contain exactly five actions."
-                )
-            if not all(
-                isinstance(action, PlacementAction)
-                for action in self.complete_plan_seed
-            ):
-                raise TypeError(
-                    "Every complete_plan_seed item must be a PlacementAction."
-                )
-        if not all(
-            isinstance(seed, ObservedPlanSeed)
-            for seed in self.observed_plan_seeds
+        if self.reference_type not in {
+            "beam_width_convergence",
+            "exact_robot_cost_certificate",
+        }:
+            raise ValueError("Unsupported robot-cost reference_type.")
+        if self.reference_type == "exact_robot_cost_certificate" and (
+            self.candidate_space_restricted
+            or self.search_truncated
+            or not self.optimality_proven
         ):
-            raise TypeError(
-                "Every observed_plan_seeds item must be an ObservedPlanSeed."
+            raise ValueError(
+                "An exact reference must be unrestricted, untruncated, and proven."
+            )
+        if self.reference_type == "exact_robot_cost_certificate" and (
+            not self.exact_actions or self.exact_terminal_state_id is None
+        ):
+            raise ValueError(
+                "An exact reference must contain a replayable optimal plan."
+            )
+        if self.reference_type != "exact_robot_cost_certificate" and (
+            self.exact_actions is not None
+            or self.exact_terminal_state_id is not None
+        ):
+            raise ValueError(
+                "Only an exact reference may contain an exact optimal plan."
             )
 
     def to_dict(self) -> dict[str, Any]:
@@ -130,35 +120,7 @@ class RobotCostReference:
             "candidate_center_count": self.candidate_center_count,
             "search_truncated": self.search_truncated,
             "optimality_proven": self.optimality_proven,
-            "complete_plan_seed_available": (
-                self.complete_plan_seed is not None
-            ),
-            "complete_plan_seed": (
-                None
-                if self.complete_plan_seed is None
-                else [
-                    {
-                        "box_id": action.box_id,
-                        "target_center": list(action.target_center),
-                    }
-                    for action in self.complete_plan_seed
-                ]
-            ),
-            "observed_plan_seed_count": len(self.observed_plan_seeds),
-            "observed_plan_seeds": [
-                {
-                    "total_charged_cost_m": seed.total_charged_cost_m,
-                    "terminal_state_id": seed.terminal_state_id,
-                    "actions": [
-                        {
-                            "box_id": action.box_id,
-                            "target_center": list(action.target_center),
-                        }
-                        for action in seed.actions
-                    ],
-                }
-                for seed in self.observed_plan_seeds
-            ],
+            "exact_plan_available": self.exact_actions is not None,
         }
 
 
@@ -172,11 +134,8 @@ class HumanAwarePilotConfig:
     max_evaluations_per_node: int = 250
     cheapest_proposal_fraction: float = 0.50
     cost_anchor_fraction: float = 0.30
-    seed_only: bool = False
 
     def __post_init__(self) -> None:
-        if not isinstance(self.seed_only, bool):
-            raise TypeError("seed_only must be a bool.")
         if not isinstance(self.budget_ratios, tuple) or not self.budget_ratios:
             raise ValueError("budget_ratios must be a non-empty tuple.")
         for ratio in self.budget_ratios:
@@ -207,14 +166,6 @@ class HumanAwarePilotConfig:
             cost_anchor_fraction=self.cost_anchor_fraction,
         )
 
-    @property
-    def execution_mode(self) -> str:
-        return (
-            "observed_seed_archive"
-            if self.seed_only
-            else "bounded_search"
-        )
-
     def to_dict(self) -> dict[str, Any]:
         return {
             "budget_ratios": list(self.budget_ratios),
@@ -227,8 +178,6 @@ class HumanAwarePilotConfig:
                 self.cheapest_proposal_fraction
             ),
             "cost_anchor_fraction": self.cost_anchor_fraction,
-            "seed_only": self.seed_only,
-            "execution_mode": self.execution_mode,
         }
 
 
@@ -241,6 +190,10 @@ class HumanAwarePilotRun:
     outcome: HumanAwareOutcome
     episode_record: EpisodeRecord
     elapsed_seconds: float
+    raw_beam_completed: bool
+    incumbent_source: str
+    raw_beam_outcome: HumanAwareOutcome
+    raw_beam_episode_record: EpisodeRecord
 
     def __post_init__(self) -> None:
         _validate_positive_finite(self.budget_ratio, "budget_ratio")
@@ -276,6 +229,58 @@ class HumanAwarePilotRun:
             self.elapsed_seconds,
             "elapsed_seconds",
         )
+        if self.incumbent_source not in {
+            "human_aware_beam",
+            "exact_reference",
+        }:
+            raise ValueError("Unsupported incumbent_source.")
+        if self.incumbent_source == "human_aware_beam" and (
+            self.raw_beam_completed != self.outcome.completed
+        ):
+            raise ValueError(
+                "A beam incumbent must preserve raw beam completion."
+            )
+        if self.incumbent_source == "exact_reference" and (
+            not self.outcome.completed
+        ):
+            raise ValueError("An exact-reference incumbent must be complete.")
+        if self.raw_beam_completed != self.raw_beam_outcome.completed:
+            raise ValueError(
+                "raw_beam_completed must match raw_beam_outcome."
+            )
+        if not math.isclose(
+            self.raw_beam_outcome.robot_cost_limit_m,
+            self.robot_cost_limit_m,
+            rel_tol=0.0,
+            abs_tol=_EPSILON,
+        ):
+            raise ValueError(
+                "Raw beam and selected outcomes must use the same cost limit."
+            )
+        if (
+            self.raw_beam_episode_record.completed
+            != self.raw_beam_outcome.completed
+            or self.raw_beam_episode_record.terminal_state_id
+            != self.raw_beam_outcome.terminal_state_id
+        ):
+            raise ValueError(
+                "Raw beam episode record must match raw_beam_outcome."
+            )
+
+    def raw_beam_run(self) -> HumanAwarePilotRun:
+        """Return a self-describing view of the unmodified beam result."""
+
+        return HumanAwarePilotRun(
+            budget_ratio=self.budget_ratio,
+            robot_cost_limit_m=self.robot_cost_limit_m,
+            outcome=self.raw_beam_outcome,
+            episode_record=self.raw_beam_episode_record,
+            elapsed_seconds=self.elapsed_seconds,
+            raw_beam_completed=self.raw_beam_completed,
+            incumbent_source="human_aware_beam",
+            raw_beam_outcome=self.raw_beam_outcome,
+            raw_beam_episode_record=self.raw_beam_episode_record,
+        )
 
     def summary_row(
         self,
@@ -297,6 +302,8 @@ class HumanAwarePilotRun:
             ),
             "robot_cost_limit_m": self.robot_cost_limit_m,
             "completed": outcome.completed,
+            "raw_beam_completed": self.raw_beam_completed,
+            "incumbent_source": self.incumbent_source,
             "failure": (
                 outcome.failure.value
                 if outcome.failure is not None
@@ -425,7 +432,6 @@ class HumanAwarePilotResult:
         incumbents = self.incumbent_runs()
         return [
             {
-                "execution_mode": self.config.execution_mode,
                 **run.summary_row(
                     scene_id=self.scene_id,
                     topology=self.topology,
@@ -477,20 +483,17 @@ class HumanAwarePilotResult:
         """Flatten raw and cumulative-incumbent profile-by-exit results."""
 
         rows: list[dict[str, Any]] = []
-        primary_role = (
-            "observed_seed_archive"
-            if self.config.seed_only
-            else "raw_search"
-        )
         for current_run, incumbent in zip(
             self.runs,
             self.incumbent_runs(),
         ):
+            raw_run = current_run.raw_beam_run()
             rows.extend(
                 _route_consequence_rows(
-                        current_run=current_run,
-                        source_run=current_run,
-                        solution_role=primary_role,
+                    current_run=current_run,
+                    source_run=raw_run,
+                    solution_role="raw_beam",
+                    from_current_search=True,
                     scene_id=self.scene_id,
                     topology=self.topology,
                     reference=self.reference,
@@ -502,6 +505,7 @@ class HumanAwarePilotResult:
                         current_run=current_run,
                         source_run=incumbent,
                         solution_role="cumulative_incumbent",
+                        from_current_search=(incumbent is current_run),
                         scene_id=self.scene_id,
                         topology=self.topology,
                         reference=self.reference,
@@ -593,19 +597,16 @@ def _route_consequence_rows(
     current_run: HumanAwarePilotRun,
     source_run: HumanAwarePilotRun,
     solution_role: str,
+    from_current_search: bool,
     scene_id: str,
     topology: str,
     reference: RobotCostReference,
 ) -> list[dict[str, Any]]:
     """Return one row per profile and exit for a completed outcome."""
 
-    if solution_role not in {
-        "raw_search",
-        "observed_seed_archive",
-        "cumulative_incumbent",
-    }:
+    if solution_role not in {"raw_beam", "cumulative_incumbent"}:
         raise ValueError(
-            "Invalid solution_role."
+            "solution_role must be raw_beam or cumulative_incumbent."
         )
     outcome = source_run.outcome
     accessibility = outcome.accessibility
@@ -653,7 +654,7 @@ def _route_consequence_rows(
                     "solution_role": solution_role,
                     "source_budget_ratio": source_run.budget_ratio,
                     "from_current_search": (
-                        source_run is current_run
+                        from_current_search
                     ),
                     "robot_cost_reference_m": (
                         reference.best_observed_cost_m
@@ -719,29 +720,21 @@ def _route_consequence_rows(
 def load_robot_cost_reference(
     path: str | Path,
 ) -> RobotCostReference:
-    """Load a beam reference or consolidated observed-plan reference."""
+    """Load and validate a beam-convergence or exact robot-cost anchor."""
 
     source_path = Path(path)
     try:
         payload = json.loads(source_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
         raise ValueError(
-            f"Invalid JSON in beam reference: {source_path}"
+            f"Invalid JSON in robot-cost reference: {source_path}"
         ) from error
     if not isinstance(payload, dict):
-        raise ValueError("Beam reference JSON must contain an object.")
-    if payload.get("reference_type") == (
-        "observed_complete_plan_robot_cost"
-    ):
-        return _load_consolidated_robot_cost_reference(
-            source_path,
-            payload,
-        )
+        raise ValueError("Robot-cost reference JSON must contain an object.")
+    if payload.get("reference_type") == "exact_robot_cost_certificate":
+        return _load_exact_robot_cost_reference(source_path, payload)
     if payload.get("pilot_type") != "beam_width_convergence":
-        raise ValueError(
-            "Reference must be either a beam_width_convergence output "
-            "or an observed_complete_plan_robot_cost output."
-        )
+        raise ValueError("Unsupported robot-cost reference format.")
     config = _required_dict(payload, "config")
     runs = payload.get("runs")
     if not isinstance(runs, list) or not runs:
@@ -801,226 +794,175 @@ def load_robot_cost_reference(
             for summary in matching_summaries
         ),
         reference_type="beam_width_convergence",
-        complete_plan_seed=None,
     )
 
 
-def _load_consolidated_robot_cost_reference(
+def _load_exact_robot_cost_reference(
     source_path: Path,
     payload: dict[str, Any],
 ) -> RobotCostReference:
-    """Validate a consolidated reference and rebuild its seed actions."""
+    """Validate the self-contained certificate archive before anchoring runs."""
 
-    best_cost = _required_number(payload, "best_observed_cost_m")
+    if _required_bool(payload, "optimality_proven") is not True:
+        raise ValueError("Exact reference must have optimality_proven=true.")
+    if _required_bool(
+        payload,
+        "independent_frozen_replay_validated",
+    ) is not True:
+        raise ValueError("Exact reference must have a validated frozen replay.")
+    _required_int(payload, "optimal_terminal_state_count")
+    exact_cost = _required_number(payload, "exact_optimal_cost_m")
+    observed_cost = _required_number(payload, "best_observed_cost_m")
+    if not math.isclose(
+        exact_cost,
+        observed_cost,
+        rel_tol=0.0,
+        abs_tol=_EPSILON,
+    ):
+        raise ValueError("Exact and observed reference costs disagree.")
     best_plan = _required_dict(payload, "best_plan")
-    plan_cost = _required_number(
-        best_plan,
-        "total_charged_cost_m",
-    )
-    if not math.isclose(
-        plan_cost,
-        best_cost,
-        rel_tol=0.0,
-        abs_tol=_EPSILON,
-    ):
-        raise ValueError(
-            "Consolidated best_plan cost does not match "
-            "best_observed_cost_m."
-        )
+    terminal_id = _required_string(best_plan, "terminal_state_id")
     episode = _required_dict(best_plan, "episode_record")
-    if episode.get("completed") is not True:
-        raise ValueError(
-            "Consolidated best_plan episode must be complete."
-        )
-    if episode.get("failure") is not None:
-        raise ValueError(
-            "Completed consolidated episode cannot contain a failure."
-        )
-    if episode.get("completed_step_count") != 5:
-        raise ValueError(
-            "Consolidated best_plan episode must contain five steps."
-        )
-    episode_cost = _required_number(
-        episode,
-        "total_charged_cost_m",
-    )
+    if _required_bool(episode, "completed") is not True:
+        raise ValueError("Exact reference episode must be complete.")
+    if _required_string(episode, "terminal_state_id") != terminal_id:
+        raise ValueError("Exact reference terminal IDs disagree.")
     if not math.isclose(
-        episode_cost,
-        best_cost,
+        _required_number(episode, "total_charged_cost_m"),
+        exact_cost,
         rel_tol=0.0,
         abs_tol=_EPSILON,
     ):
-        raise ValueError(
-            "Consolidated episode cost does not match "
-            "best_observed_cost_m."
-        )
-
-    scene_id = _required_string(payload, "scene_id")
-    topology = _required_string(payload, "topology")
-    if episode.get("scene_id") != scene_id:
-        raise ValueError(
-            "Consolidated episode scene_id does not match the reference."
-        )
-    if episode.get("topology") != topology:
-        raise ValueError(
-            "Consolidated episode topology does not match the reference."
-        )
-
-    actions = _placement_actions_from_episode(episode)
-
-    raw_observed_plans = payload.get("observed_plans")
-    if not isinstance(raw_observed_plans, list) or not raw_observed_plans:
-        raise ValueError(
-            "Consolidated reference must contain non-empty observed_plans."
-        )
-    observed_seeds: list[ObservedPlanSeed] = []
-    seen_states: set[str] = set()
-    for index, raw_plan in enumerate(raw_observed_plans, start=1):
-        if not isinstance(raw_plan, dict):
-            raise ValueError(
-                f"Observed plan {index} must be an object."
-            )
-        observed_cost = _required_number(
-            raw_plan,
-            "total_charged_cost_m",
-        )
-        observed_episode = _required_dict(
-            raw_plan,
-            "episode_record",
-        )
-        if observed_episode.get("completed") is not True:
-            raise ValueError(
-                f"Observed plan {index} episode must be complete."
-            )
-        if observed_episode.get("scene_id") != scene_id:
-            raise ValueError(
-                f"Observed plan {index} scene_id mismatch."
-            )
-        if observed_episode.get("topology") != topology:
-            raise ValueError(
-                f"Observed plan {index} topology mismatch."
-            )
-        observed_episode_cost = _required_number(
-            observed_episode,
-            "total_charged_cost_m",
-        )
-        if not math.isclose(
-            observed_cost,
-            observed_episode_cost,
-            rel_tol=0.0,
-            abs_tol=_EPSILON,
-        ):
-            raise ValueError(
-                f"Observed plan {index} cost does not match its episode."
-            )
-        terminal_state_id = _required_string(
-            observed_episode,
-            "terminal_state_id",
-        )
-        if terminal_state_id in seen_states:
-            continue
-        seen_states.add(terminal_state_id)
-        observed_seeds.append(
-            ObservedPlanSeed(
-                total_charged_cost_m=observed_cost,
-                terminal_state_id=terminal_state_id,
-                actions=_placement_actions_from_episode(
-                    observed_episode,
-                ),
-            )
-        )
-    observed_seeds.sort(
-        key=lambda seed: (
-            seed.total_charged_cost_m,
-            seed.terminal_state_id,
-        )
+        raise ValueError("Exact reference episode cost disagrees with certificate.")
+    steps = episode.get("steps")
+    if not isinstance(steps, list) or not steps:
+        raise ValueError("Exact reference episode must contain non-empty steps.")
+    if not all(isinstance(step, dict) for step in steps):
+        raise ValueError("Every exact reference step must be an object.")
+    step_cost = math.fsum(
+        _required_number(step, "charged_cost_m") for step in steps
     )
-    if not observed_seeds or not math.isclose(
-        observed_seeds[0].total_charged_cost_m,
-        best_cost,
-        rel_tol=0.0,
-        abs_tol=_EPSILON,
-    ):
-        raise ValueError(
-            "The cheapest observed plan does not match "
-            "best_observed_cost_m."
-        )
-
-    return RobotCostReference(
-        source_path=source_path,
-        scene_id=scene_id,
-        topology=topology,
-        best_observed_cost_m=best_cost,
-        loaded_cost_weight=_required_number(
-            payload,
-            "loaded_cost_weight",
-        ),
-        candidate_space_restricted=_required_bool(
-            payload,
-            "candidate_space_restricted",
-        ),
-        candidate_center_count=_required_int(
-            payload,
-            "candidate_center_count",
-        ),
-        search_truncated=_required_bool(
-            payload,
-            "search_truncated",
-        ),
-        optimality_proven=_required_bool(
-            payload,
-            "optimality_proven",
-        ),
-        reference_type="observed_complete_plan_robot_cost",
-        complete_plan_seed=actions,
-        observed_plan_seeds=tuple(observed_seeds),
-    )
-
-
-def _placement_actions_from_episode(
-    episode: dict[str, Any],
-) -> tuple[PlacementAction, ...]:
-    """Rebuild the ordered five-action plan stored in an episode."""
-
-    raw_steps = episode.get("steps")
-    if not isinstance(raw_steps, list) or len(raw_steps) != 5:
-        raise ValueError(
-            "Consolidated episode steps must be a five-item list."
-        )
-    actions: list[PlacementAction] = []
-    for index, step in enumerate(raw_steps, start=1):
-        if not isinstance(step, dict):
-            raise ValueError(
-                f"Consolidated episode step {index} must be an object."
-            )
+    if not math.isclose(step_cost, exact_cost, rel_tol=0.0, abs_tol=_EPSILON):
+        raise ValueError("Exact reference step costs do not sum to the optimum.")
+    exact_actions: list[PlacementAction] = []
+    for step in steps:
         box_id = _required_string(step, "box_id")
-        target = step.get("target_center")
+        target_raw = step.get("target_center")
         if (
-            not isinstance(target, list)
-            or len(target) != 2
-            or any(
-                isinstance(value, bool)
-                or not isinstance(value, (int, float))
-                or not math.isfinite(float(value))
-                for value in target
+            not isinstance(target_raw, list)
+            or len(target_raw) != 2
+            or not all(
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)
+                and math.isfinite(float(value))
+                for value in target_raw
             )
         ):
             raise ValueError(
-                f"Consolidated episode step {index} has an invalid "
-                "target_center."
+                "Every exact reference step requires a finite target_center."
             )
-        actions.append(
+        exact_actions.append(
             PlacementAction(
                 box_id=box_id,
-                target_center=(float(target[0]), float(target[1])),
+                target_center=(float(target_raw[0]), float(target_raw[1])),
             )
         )
-    if len({action.box_id for action in actions}) != 5:
-        raise ValueError(
-            "Consolidated seed must move five distinct boxes."
-        )
+    candidate_count_raw = payload.get("candidate_center_count")
+    candidate_count = (
+        None
+        if candidate_count_raw is None
+        else _required_int(payload, "candidate_center_count")
+    )
+    return RobotCostReference(
+        source_path=source_path,
+        scene_id=_required_string(payload, "scene_id"),
+        topology=_required_string(payload, "topology"),
+        best_observed_cost_m=exact_cost,
+        loaded_cost_weight=_required_number(payload, "loaded_cost_weight"),
+        candidate_space_restricted=False,
+        candidate_center_count=candidate_count,
+        search_truncated=False,
+        optimality_proven=True,
+        reference_type="exact_robot_cost_certificate",
+        exact_actions=tuple(exact_actions),
+        exact_terminal_state_id=terminal_id,
+    )
 
-    return tuple(actions)
+
+def _replay_exact_reference_incumbent(
+    scene: Scene,
+    reference: RobotCostReference,
+    *,
+    robot_cost_limit_m: float,
+    raw_beam_outcome: HumanAwareOutcome,
+) -> HumanAwareOutcome:
+    """Replay and evaluate the certified plan under the current budget."""
+
+    if reference.exact_actions is None or reference.exact_terminal_state_id is None:
+        raise ValueError("Exact reference does not contain a replayable plan.")
+    replay = run_episode(
+        scene,
+        reference.exact_actions,
+        budget_m=robot_cost_limit_m,
+        config=raw_beam_outcome.simulator_config,
+    )
+    if not replay.completed or replay.terminal_state_id is None:
+        raise ValueError("Certified exact plan failed frozen replay.")
+    if replay.terminal_state_id != reference.exact_terminal_state_id:
+        raise ValueError("Certified exact plan replay terminal ID mismatch.")
+    if not math.isclose(
+        replay.total_charged_cost_m,
+        reference.best_observed_cost_m,
+        rel_tol=0.0,
+        abs_tol=_EPSILON,
+    ):
+        raise ValueError("Certified exact plan replay cost mismatch.")
+    accessibility = evaluate_accessibility(scene, replay.final_state)
+    externality = evaluate_externality(accessibility)
+    return HumanAwareOutcome(
+        completed=True,
+        initial_state=replay.initial_state,
+        final_state=replay.final_state,
+        actions=tuple(
+            step.executed_action
+            for step in replay.step_outcomes
+            if step.executed_action is not None
+        ),
+        step_outcomes=replay.step_outcomes,
+        total_charged_cost_m=replay.total_charged_cost_m,
+        terminal_state_id=replay.terminal_state_id,
+        consequence_score=_consequence_score(externality),
+        accessibility=accessibility,
+        externality=externality,
+        failure=None,
+        robot_cost_limit_m=robot_cost_limit_m,
+        search_config=raw_beam_outcome.search_config,
+        simulator_config=raw_beam_outcome.simulator_config,
+        layer_stats=raw_beam_outcome.layer_stats,
+        human_evaluation_count=raw_beam_outcome.human_evaluation_count + 1,
+        search_truncated=raw_beam_outcome.search_truncated,
+        candidate_center_count=raw_beam_outcome.candidate_center_count,
+        candidate_space_restricted=raw_beam_outcome.candidate_space_restricted,
+    )
+
+
+def _completed_outcome_sort_key(
+    outcome: HumanAwareOutcome,
+) -> tuple[object, ...]:
+    """Rank feasible outcomes by harm, then cost and terminal ID."""
+
+    if (
+        not outcome.completed
+        or outcome.consequence_score is None
+        or outcome.total_charged_cost_m is None
+        or outcome.terminal_state_id is None
+    ):
+        raise ValueError("Outcome ranking requires a complete outcome.")
+    return (
+        outcome.consequence_score,
+        outcome.total_charged_cost_m,
+        outcome.terminal_state_id,
+    )
 
 
 def run_human_aware_pilot(
@@ -1040,12 +982,20 @@ def run_human_aware_pilot(
         raise TypeError("config must be a HumanAwarePilotConfig.")
     if scene.scene_id != reference.scene_id:
         raise ValueError(
-            "Scene ID does not match the beam reference: "
+            "Scene ID does not match the robot-cost reference: "
             f"{scene.scene_id!r} != {reference.scene_id!r}."
         )
     if scene.topology != reference.topology:
         raise ValueError(
-            "Scene topology does not match the beam reference."
+            "Scene topology does not match the robot-cost reference."
+        )
+    if (
+        reference.reference_type == "exact_robot_cost_certificate"
+        and reference.candidate_center_count is None
+    ):
+        reference = replace(
+            reference,
+            candidate_center_count=sum(1 for _ in iter_placement_centres(scene)),
         )
     centres = (
         None if candidate_centres is None else tuple(candidate_centres)
@@ -1068,25 +1018,30 @@ def run_human_aware_pilot(
     runs: list[HumanAwarePilotRun] = []
     for ratio in config.budget_ratios:
         cost_limit = reference.best_observed_cost_m * ratio
-        feasible_seed_plans = tuple(
-            seed.actions
-            for seed in reference.observed_plan_seeds
-            if seed.total_charged_cost_m <= cost_limit + _EPSILON
-        )
-        if not feasible_seed_plans and reference.complete_plan_seed is not None:
-            feasible_seed_plans = (reference.complete_plan_seed,)
         started = perf_counter()
-        outcome = run_human_aware_oracle(
+        raw_beam_outcome = run_human_aware_oracle(
             scene,
             robot_cost_limit_m=cost_limit,
             search_config=config.search_config,
             simulator_config=simulator_config,
             candidate_centres=centres,
-            complete_plan_seeds=(
-                feasible_seed_plans or None
-            ),
-            seed_only=config.seed_only,
         )
+        outcome = raw_beam_outcome
+        incumbent_source = "human_aware_beam"
+        if reference.reference_type == "exact_robot_cost_certificate":
+            exact_outcome = _replay_exact_reference_incumbent(
+                scene,
+                reference,
+                robot_cost_limit_m=cost_limit,
+                raw_beam_outcome=raw_beam_outcome,
+            )
+            if (
+                not raw_beam_outcome.completed
+                or _completed_outcome_sort_key(exact_outcome)
+                < _completed_outcome_sort_key(raw_beam_outcome)
+            ):
+                outcome = exact_outcome
+                incumbent_source = "exact_reference"
         elapsed = perf_counter() - started
         runs.append(
             HumanAwarePilotRun(
@@ -1098,6 +1053,13 @@ def run_human_aware_pilot(
                     outcome,
                 ),
                 elapsed_seconds=elapsed,
+                raw_beam_completed=raw_beam_outcome.completed,
+                incumbent_source=incumbent_source,
+                raw_beam_outcome=raw_beam_outcome,
+                raw_beam_episode_record=record_human_aware_episode(
+                    scene,
+                    raw_beam_outcome,
+                ),
             )
         )
     return HumanAwarePilotResult(
@@ -1133,12 +1095,7 @@ def save_human_aware_pilot(
     route_rows = result.route_consequence_rows()
     payload = {
         "schema_version": SCHEMA_VERSION,
-        "pilot_type": (
-            "human_aware_observed_seed_archive"
-            if result.config.seed_only
-            else "human_aware_budget_ratio"
-        ),
-        "execution_mode": result.config.execution_mode,
+        "pilot_type": "human_aware_budget_ratio",
         "scene_id": result.scene_id,
         "topology": result.topology,
         "source_scene_path": _optional_path(source_scene_path),
@@ -1146,22 +1103,28 @@ def save_human_aware_pilot(
         "robot_cost_reference": result.reference.to_dict(),
         "config": result.config.to_dict(),
         "important_scope_note": (
-            "Seed-only mode replays and compares previously observed complete "
-            "plans under recalibrated robot-cost limits. It performs no new "
-            "beam search and makes no optimality claim."
-            if result.config.seed_only
-            else (
-                "Budget ratios use the lowest robot cost observed across the validated "
-                "complete plans recorded by the supplied reference; this reference is "
-                "not a proven global optimum. Results are bounded-search outcomes, not "
-                "proofs of the globally safest feasible state."
-            )
+            "Budget ratios use the declared robot-cost reference; exact "
+            "certificates are proven anchors, while legacy beam references "
+            "may remain bounded estimates and are not a proven global optimum. "
+            "Human-aware beam results are not "
+            "proofs of the globally safest feasible state. When an exact "
+            "reference is available, its independently replayed plan is a "
+            "mandatory feasible incumbent; raw_beam_completed and "
+            "incumbent_source preserve search provenance."
         ),
         "incumbent_archive": result.incumbent_archive(),
         "runs": [
             {
                 "summary": row,
                 "episode_record": run.episode_record.to_dict(),
+                "raw_beam_summary": run.raw_beam_run().summary_row(
+                    scene_id=result.scene_id,
+                    topology=result.topology,
+                    reference=result.reference,
+                ),
+                "raw_beam_episode_record": (
+                    run.raw_beam_episode_record.to_dict()
+                ),
             }
             for row, run in zip(rows, result.runs)
         ],
@@ -1298,17 +1261,19 @@ def _validate_positive_finite(
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Run an AFTERMATH human-aware budget-ratio pilot or replay a "
-            "validated observed-plan seed archive."
+            "Run an AFTERMATH human-aware budget-ratio pilot from a "
+            "saved beam or exact robot-cost reference."
         )
     )
     parser.add_argument("scene_json", type=Path)
     parser.add_argument("--scanner-config", required=True, type=Path)
     parser.add_argument(
         "--beam-reference",
+        "--robot-cost-reference",
         required=True,
         type=Path,
-        help="Path to a beam or consolidated robot-cost reference.",
+        dest="beam_reference",
+        help="Path to a beam-convergence or exact-certificate JSON output.",
     )
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument(
@@ -1341,14 +1306,6 @@ def _build_parser() -> argparse.ArgumentParser:
             "low robot-cost lower-bound anchors (default: 0.30)."
         ),
     )
-    parser.add_argument(
-        "--seed-only",
-        action="store_true",
-        help=(
-            "Replay and compare budget-feasible observed plan seeds without "
-            "generating new beam-search successors."
-        ),
-    )
     return parser
 
 
@@ -1372,7 +1329,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.cheapest_proposal_fraction
             ),
             cost_anchor_fraction=args.cost_anchor_fraction,
-            seed_only=args.seed_only,
         )
         result = run_human_aware_pilot(
             scene,
@@ -1400,6 +1356,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "budget_ratios": list(config.budget_ratios),
                 "completed": [
                     run.outcome.completed for run in result.runs
+                ],
+                "raw_beam_completed": [
+                    run.raw_beam_completed for run in result.runs
+                ],
+                "incumbent_source": [
+                    run.incumbent_source for run in result.runs
                 ],
                 "externality_categories": [
                     (
